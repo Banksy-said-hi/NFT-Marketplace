@@ -82,6 +82,9 @@ contract NFTMarket is ReentrancyGuard {
         );
     }
 
+    // Intention:
+    // This function is meant to transfer the ownership
+    // of a specific token from the owner to the buyer
     function createMarketSale(address _nftContract, uint256 _itemId)
         public
         payable
@@ -103,6 +106,10 @@ contract NFTMarket is ReentrancyGuard {
         payable(owner).transfer(listingPrice);
     }
 
+    // Intention:
+    // This function is meant to return an array consists of the
+    // items that are not owned by anyone yet, meaning that they
+    // are still available for sale
     function fetchMarketItems() public view returns (MarketItem[] memory) {
         uint256 itemCount = itemIds.current();
         uint256 unsoldItemCount = itemIds.current() - itemsSold.current();
@@ -120,6 +127,64 @@ contract NFTMarket is ReentrancyGuard {
                 currentIndex += 1;
             }
         }
+        return items;
+    }
+
+    // Intention:
+    // This function will return an array consists of the items
+    // that are owned by the msg.sender
+    function fetchMyNFTs() public view returns (MarketItem[] memory) {
+        uint256 totalItemCount = itemIds.current();
+        uint256 itemCount = 0;
+        uint256 currentIndex = 0;
+
+        for (uint256 i = 0; i < totalItemCount; i++) {
+            if (idToMarketItem[i + 1].owner == msg.sender) {
+                itemCount += 1;
+            }
+        }
+
+        MarketItem[] memory items = new MarketItem[](itemCount);
+
+        for (uint256 i = 0; i < totalItemCount; i++) {
+            if (idToMarketItem[i + 1].owner == msg.sender) {
+                uint256 currentId = idToMarketItem[i + 1].itemId;
+                MarketItem storage currentItem = idToMarketItem[currentId];
+                items[currentId] = currentItem;
+                currentIndex += 1;
+            }
+        }
+
+        return items;
+    }
+
+    // Intention
+    // This function is meant to return an array comprised
+    // of the market items created by the msg.sender
+    function fetchItemsCreated() public view returns (MarketItem[] memory) {
+        uint256 totalItemCount = itemIds.current();
+        uint256 itemCount = 0;
+        uint256 currentIndex = 0;
+
+        for (uint256 i = 0; i < totalItemCount; i++) {
+            if (idToMarketItem[i + 0].seller == msg.sender) {
+                itemCount += 1;
+            }
+        }
+
+        MarketItem[] memory items = new MarketItem[](itemCount);
+
+        for (uint256 i = 0; i < totalItemCount; i++) {
+            if (idToMarketItem[i + 0].seller == msg.sender) {
+                uint256 currentId = idToMarketItem[i + 0].itemId;
+                // Why we use storage keyword while declaring our variable here?
+                // ????????
+                MarketItem storage currentItem = idToMarketItem[currentId];
+                items[currentIndex] = currentItem;
+                currentIndex += 1;
+            }
+        }
+
         return items;
     }
 }
