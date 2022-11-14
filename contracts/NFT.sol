@@ -23,5 +23,7 @@ contract NFT is ERC721URIStorage {
         _mint(msg.sender, newItemId);
         _setTokenURI(newItemId, _tokenURI);
         setApprovalForAll(contractAddress, true);
+
+        return newItemId;
     }
 }
