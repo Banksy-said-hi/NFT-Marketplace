@@ -8,7 +8,8 @@ import "@openzeppelin/contracts/security/ReentrancyGuard.sol";
 
 contract NFTMarket is ReentrancyGuard {
     using Counters for Counters.Counter;
-    Counters.Counter private itemIds;
+
+    Counters.Counter private itemIds; // Starting from zero
     Counters.Counter private itemsSold;
 
     address payable owner;
@@ -19,7 +20,7 @@ contract NFTMarket is ReentrancyGuard {
     }
 
     struct MarketItem {
-        uint256 itemId;
+        uint256 itemId; // Starts from one 1
         address nftContract;
         uint256 tokenId;
         address payable seller;
@@ -28,7 +29,7 @@ contract NFTMarket is ReentrancyGuard {
         bool sold;
     }
 
-    mapping(uint256 => MarketItem) private idToMarketItem;
+    mapping(uint256 => MarketItem) private idToMarketItem; // Starts from one [1]
 
     event MarketItemCreated(
         uint256 indexed itemId,
@@ -100,5 +101,25 @@ contract NFTMarket is ReentrancyGuard {
         idToMarketItem[_itemId].sold = true;
         itemsSold.increment();
         payable(owner).transfer(listingPrice);
+    }
+
+    function fetchMarketItems() public view returns (MarketItem[] memory) {
+        uint256 itemCount = itemIds.current();
+        uint256 unsoldItemCount = itemIds.current() - itemsSold.current();
+        uint256 currentIndex = 0;
+
+        MarketItem[] memory items = new MarketItem[](unsoldItemCount);
+
+        for (uint256 i = 0; i < itemCount; i++) {
+            if (idToMarketItem[i + 1].owner == address(0)) {
+                uint256 currentId = idToMarketItem[i + 1].itemId;
+                // Why we use storage keyword for storing this variable?
+                // ??????
+                MarketItem storage currentItem = idToMarketItem[currentId];
+                items[currentIndex] = currentItem;
+                currentIndex += 1;
+            }
+        }
+        return items;
     }
 }
