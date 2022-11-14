@@ -13,7 +13,7 @@ contract NFTMarket is ReentrancyGuard {
     Counters.Counter private itemsSold;
 
     address payable owner;
-    uint256 listingPrice = 0.025 ether;
+    uint256 public listingPrice = 0.025 ether;
 
     constructor() {
         owner = payable(msg.sender);
