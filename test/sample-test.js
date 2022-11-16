@@ -30,10 +30,6 @@ describe("NFTMarket", function () {
 
     let items = await market.fetchMarketItems();
 
-
-    // What is this Promise.all(items.map()) is doing
-    // What is its other use cases?
-    // ???????/
     items = await Promise.all(items.map(async i => {
       const tokenUri = await nft.tokenURI(i.tokenId)
       let item = {

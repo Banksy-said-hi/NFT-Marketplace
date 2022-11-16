@@ -1,26 +1,23 @@
-// We require the Hardhat Runtime Environment explicitly here. This is optional
-// but useful for running the script in a standalone fashion through `node <script>`.
-//
-// You can also run a script with `npx hardhat run <script>`. If you do that, Hardhat
-// will compile your contracts, add the Hardhat Runtime Environment's members to the
-// global scope, and execute the script.
 const hre = require("hardhat");
+const { ethers } = require("hardhat");
 
 async function main() {
-  const currentTimestampInSeconds = Math.round(Date.now() / 1000);
-  const ONE_YEAR_IN_SECS = 365 * 24 * 60 * 60;
-  const unlockTime = currentTimestampInSeconds + ONE_YEAR_IN_SECS;
+  const NFTMarket = await ethers.getContractFactory("NFTMarket");
+  const nftmarket = await NFTMarket.deploy();
+  await nftmarket.deployed();
 
-  const lockedAmount = hre.ethers.utils.parseEther("1");
+  console.log(`NFT Market deployed to: \n ${nftmarket.address}`);
+  console.log("*************************************");
 
-  const Lock = await hre.ethers.getContractFactory("Lock");
-  const lock = await Lock.deploy(unlockTime, { value: lockedAmount });
+  const NFT = await ethers.getContractFactory("NFT");
+  const nft = await NFT.deploy(nftmarket.address);
+  await nft.deployed();
 
-  await lock.deployed();
-
-  console.log(
-    `Lock with 1 ETH and unlock timestamp ${unlockTime} deployed to ${lock.address}`
-  );
+  console.log(`NFT deployed to: \n ${nft.address}`);
+  console.log("*************************************");
+  // const provider = ethers.getDefaultProvider();
+  // console.log(provider.chainId);
+  ;
 }
 
 // We recommend this pattern to be able to use async/await everywhere
