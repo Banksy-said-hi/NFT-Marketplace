@@ -3,7 +3,7 @@ import { ethers } from "ethers";
 import { create } from 'ipfs-http-client';
 import { useRouter } from "next/router";
 import Web3Modal from "web3modal";
-import { nftaddress, nftmarketAddress } from "../config";
+import { nftaddress, nftmarketaddress } from "../config";
 import NFT from "../artifacts/contracts/NFT.sol/NFT.json";
 import Market from "../artifacts/contracts/NFTMarket.sol/NFTMarket.json";
 
@@ -41,7 +41,7 @@ export default function CreateItem () {
                 progress: (prog) => console.log(`received: ${prog}`)
             })
             const url = `https://infura-ipfs.io/ipfs/${added.path}`
-            console.log(`The file is stored at the address below: \n ${url}`);
+            console.log(`The image is stored at the address below: \n ${url}`);
             setFileUrl(url);
         } catch (e) {
             console.log(e);
@@ -53,6 +53,8 @@ export default function CreateItem () {
         if (!name || !description || !price || !fileUrl) return
         // What actually JSON.stringify does here
         // ??????
+        // What is callback in JS
+        // ???????
         const data = JSON.stringify({
             name, description, image: fileUrl
         })
@@ -60,21 +62,26 @@ export default function CreateItem () {
         try {
             const added = await client.add(data);
             const url = `https://infura-ipfs.io/ipfs/${added.path}`;
+            console.log(`The file is stored at the address below: \n ${url}`);
             createSale(url)
         } catch (error) {
             console.log("Error uploading file: ", error)
         }
     }
 
-    async function createSale() {
+    async function createSale(url) {
         const web3Modal = new Web3Modal();
         const connection = await web3Modal.connect()
-        const provider = new ethers.providers.Web3Provider(connection)
+        // What is the difference between the provider below and the one defined 
+        // at top of the script 
+        // ?????
+
+        const provider = new ethers.providers.Web3Provider(connection);
         const signer = provider.getSigner();
 
         let contract = new ethers.Contract(nftaddress, NFT.abi, signer)
         let transaction = await contract.createToken(url);
-        let tx = transaction.wait()
+        let tx = await transaction.wait()
 
         // Read more about how to read data from emitted events on JS
         // ??????
@@ -87,8 +94,12 @@ export default function CreateItem () {
         // ?????
         const price = ethers.utils.parseUnits(formInput.price, "ether");
 
-        contract = new ethers.Contract(nftmarketAddress, Market.abi, signer);
+        contract = new ethers.Contract(nftmarketaddress, Market.abi, signer)
+
         let listingPrice = await contract.getListingPrice();
+        // Specified value with the transactions must be of type string 
+        // Very important
+        // !!!!!
         listingPrice = listingPrice.toString();
         
         transaction = await contract.createMarketItem(nftaddress, tokenId, price, { value: listingPrice });

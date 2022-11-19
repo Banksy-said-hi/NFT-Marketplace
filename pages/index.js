@@ -2,10 +2,11 @@ import { ethers } from "ethers";
 import { useState, useEffect } from "react";
 import axios from "axios";
 import Web3Modal from "web3modal";
-import { nftaddress, nftmarketaddress } from "../config"
+
+import { nftaddress, nftmarketaddress } from "../config";
+
 import NFT from "../artifacts/contracts/NFT.sol/NFT.json";
 import Market from "../artifacts/contracts/NFTMarket.sol/NFTMarket.json";
-// import { loadDefaultErrorComponents } from "next/dist/server/load-components";
 
 
 export default function Home() {
@@ -17,19 +18,16 @@ export default function Home() {
   }, []);
 
   async function loadNFTs() {
-    // "https://rpc-mumbai.maticvigil.com/"
     const provider = new ethers.providers.JsonRpcProvider();
-    // console.log(provider.name);
 
     const tokenContract = new ethers.Contract(nftaddress, NFT.abi, provider);
     const marketContract = new ethers.Contract(nftmarketaddress, Market.abi, provider);
-    // console.log(provider.getCode(tokenContract));
- 
+
     const data = await marketContract.fetchMarketItems();
     const items = await Promise.all(data.map(async i => {
-      const tokenUri = await tokenContract.tokenUri(i.tokenId)
+      const tokenUri = await tokenContract.tokenURI(i.tokenId)
       const meta = await axios.get(tokenUri);
-      // (1) What actually await keyword do at  the beginning of the lines
+      // (1) What actually await keyword do at the beginning of the lines
       // ????????
       // (2) Get to know all of the ethers.utils...
       // You have to exactly know what each one does

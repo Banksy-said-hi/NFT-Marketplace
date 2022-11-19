@@ -1,22 +1,26 @@
 const hre = require("hardhat");
 const { ethers } = require("hardhat");
+require("@nomiclabs/hardhat-ethers");
+require("@nomiclabs/hardhat-waffle");
+
+// Make sure to use localhost while runnning this script to prevent chaos
+// Also pay attention to the node terminal
+// *******
+
 
 async function main() {
-  const NFTMarket = await ethers.getContractFactory("NFTMarket");
+
+  const NFTMarket = await hre.ethers.getContractFactory("NFTMarket");
   const nftmarket = await NFTMarket.deploy();
   await nftmarket.deployed();
-
-  console.log(`NFT Market deployed to: \n ${nftmarket.address}`);
+  console.log(`NFT Marketplace contract address is: \n${nftmarket.address}`);
   console.log("*************************************");
 
   const NFT = await ethers.getContractFactory("NFT");
   const nft = await NFT.deploy(nftmarket.address);
   await nft.deployed();
-
-  console.log(`NFT deployed to: \n ${nft.address}`);
+  console.log(`NFT contract address is: \n${nft.address}`);
   console.log("*************************************");
-  // const provider = ethers.getDefaultProvider();
-  // console.log(provider.chainId);
   ;
 }
 

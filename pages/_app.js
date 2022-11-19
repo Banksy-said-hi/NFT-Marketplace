@@ -6,7 +6,6 @@ function MyApp({ Component, pageProps }) {
     <div>
       <nav className="border-b p-6">
         <p className="text-4xl font-bold">NFT Marketplace</p>
-
         <div className="flex mt-4">
           <Link href="/" className="mr-12 text-pink-500">
             Home
@@ -22,7 +21,6 @@ function MyApp({ Component, pageProps }) {
           </Link>
         </div>
       </nav>
-      
       <Component {...pageProps} /> 
     </div>
   )
