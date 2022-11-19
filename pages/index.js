@@ -49,22 +49,21 @@ export default function Home() {
   }
 
   async function buyNft(nft) {
-    const web3Modal = new Web3Modal();
-    const connection = await web3Modal.connect();
-    const provider = new ethers.providers.Web3Provider(connection);
-
-    const signer = provider.getSigner();
-    const contract = new ethers.Contract(nftmarketaddress, Market.abi, signer);
-    // Why do we use parse here?
-    // ???????
-    // Why we don't use formatEther here?
-    // ????????
-    const price = ethers.utils.parseUnits(nft.price.toString(), "ether");  
-
-    const transaction = await contract.createMarketSale(nftaddress, nft.tokenId, { value: price });
-
-    await transaction.wait();
-    loadNFTs();
+    const web3Modal = new Web3Modal()
+    const connection = await web3Modal.connect()
+    const provider = new ethers.providers.Web3Provider(connection)
+    const signer = provider.getSigner()
+    const contract = new ethers.Contract(nftmarketaddress, Market.abi, signer)
+    // console.log(`Trying to buy the token number ${nft.tokenId} `);
+    // console.log(`The price is ${nft.price}`);
+    // console.log(nft.price.toString());
+    // const price = ethers.utils.parseUnits(nft.price.toString(), 'ether')
+    // Problem is located here
+    const transaction = await contract.createMarketSale(nftaddress, nft.tokenId, {
+      value: nft.price.toString()
+    })
+    await transaction.wait()
+    loadNFTs()
   }
 
 
