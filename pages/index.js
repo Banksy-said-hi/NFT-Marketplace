@@ -1,3 +1,4 @@
+
 import { ethers } from "ethers";
 import { useState, useEffect } from "react";
 import axios from "axios";
@@ -31,6 +32,9 @@ export default function Home() {
       // ????????
       // (2) Get to know all of the ethers.utils...
       // You have to exactly know what each one does
+      // ????????
+      // (3) What is nonce exaclty
+      // You have to know precisely its nature 
       // ????????
       let price = ethers.utils.formatUnits(i.price.toString(), "ether");
       let item = {
