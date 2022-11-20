@@ -57,10 +57,10 @@ export default function Home() {
     // console.log(`Trying to buy the token number ${nft.tokenId} `);
     // console.log(`The price is ${nft.price}`);
     // console.log(nft.price.toString());
-    // const price = ethers.utils.parseUnits(nft.price.toString(), 'ether')
+    const price = ethers.utils.parseUnits(nft.price.toString(), 'ether')
     // Problem is located here
     const transaction = await contract.createMarketSale(nftaddress, nft.tokenId, {
-      value: nft.price.toString()
+      value: price
     })
     await transaction.wait()
     loadNFTs()

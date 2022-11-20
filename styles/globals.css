@@ -1,3 +1,4 @@
+/* debug-twcss/styles/global.css */
 @tailwind base;
-@tailwind components;
 @tailwind utilities;
+@tailwind components;
