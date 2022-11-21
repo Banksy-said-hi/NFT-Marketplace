@@ -1,3 +1,4 @@
 Things to think about:
-- Primary and alternative color of the platform
-- Name of the platform
+- What are the primary and secondary color of the platform?
+- What is the name of the platform?
+- What is our NFT listing fee?
