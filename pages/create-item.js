@@ -9,10 +9,6 @@ import { nftaddress, nftmarketaddress } from "../config";
 import NFT from "../artifacts/contracts/NFT.sol/NFT.json";
 import Market from "../artifacts/contracts/NFTMarket.sol/NFTMarket.json";
 
-// Why do we need to do as below to connect to IPFS
-// ??????
-// What is IPFS endpoint? What they actually do for us?
-// ??????
 const projectId = "2HflEh1RkD6PNf3zJemWJkOaxeR"
 const projectSecret = "0bd137ef81a88899c21d41b4618a1b94"
 
@@ -28,8 +24,6 @@ const client = create({
     },
     });
 
-// const client = ipfsHttpClient("https://ipfs.infura.io:5001");
-
 export default function CreateItem () {
 
     const [fileUrl, setFileUrl] = useState(null);
@@ -37,13 +31,14 @@ export default function CreateItem () {
     const router = useRouter();
 
     async function onChange(e) {
+        console.log("Uploading the image to the IPFS...")
         const file = e.target.files[0];
         try {
             const added = await client.add(file, {
                 progress: (prog) => console.log(`received: ${prog}`)
             })
             const url = `https://infura-ipfs.io/ipfs/${added.path}`
-            console.log(`The image is stored at the address below: \n ${url}`);
+            console.log(`The image has been stored at IPFS with the address below: \n\n ${url}`);
             setFileUrl(url);
         } catch (e) {
             console.log(e);
@@ -51,20 +46,20 @@ export default function CreateItem () {
     }
 
     async function createItem() {
+        console.log("Creating the NFT token...")
         const { name, description, price } = formInput;
-        if (!name || !description || !price || !fileUrl) return
-        // What actually JSON.stringify does here
-        // ??????
+        if (!name || !description || !price || !fileUrl) {
+            alert("Please fill out all inputs and select your image before clicking this button");
+        }
         // What is callback in JS
         // ???????
         const data = JSON.stringify({
             name, description, image: fileUrl
         })
-
         try {
             const added = await client.add(data);
             const url = `https://infura-ipfs.io/ipfs/${added.path}`;
-            console.log(`The file is stored at the address below: \n ${url}`);
+            console.log(`The NFT token URL: \n ${url}`);
             createSale(url)
         } catch (error) {
             console.log("Error uploading file: ", error)
@@ -132,20 +127,20 @@ export default function CreateItem () {
                     className="mt-2 border rounded p-4" 
                     onChange={e => updateFormInput({...formInput, price: e.target.value})}
                 />
-                <input 
-                    type="file" 
-                    name="Asset" 
-                    className="my-4" 
-                    onChange={onChange}
+                <input
+                type="file"
+                name="Asset"
+                className="my-4"
+                onChange={onChange}
                 />
                 {
                     fileUrl && (
-                        <img className="rounded mt-4" width="350" src={fileUrl} />
+                        <img className="rounded mt-4" width="250" src={fileUrl} />
                     )
                 }
                 <button
                     onClick={createItem}
-                    className="font-bold mt-4 bg-pink-500 text-white rounded p-4 shadow-lg">Create Digital Asset
+                    className="font-bold mt-4 bg-pink-500 text-white rounded p-4 shadow-lg">Create NFT Token
                 </button>
             </div>
         </div>

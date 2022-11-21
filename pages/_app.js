@@ -11,7 +11,7 @@ function MyApp({ Component, pageProps }) {
             Home
           </Link>
           <Link href="/create-item" className="mr-12 text-pink-500">
-            Sell Digital Asset
+            Create NFT Token
           </Link>
           <Link href="/my-assets" className="mr-12 text-pink-500">
             My assets
