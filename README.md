@@ -5,4 +5,4 @@ Things to think about:
 - We need to set our own rpc endpoint ( api ) asap
 - Staking capability
 - Burning capability
-- Fractional ownership ( ERC1155 )
+- Fractional ownership ( ERC1155 )( What is token URI? )( Where should we host token's URI )
