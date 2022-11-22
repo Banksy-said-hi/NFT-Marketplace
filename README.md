@@ -5,3 +5,4 @@ Things to think about:
 - We need to set our own rpc endpoint ( api ) asap
 - Staking capability
 - Burning capability
+- Fractional ownership
