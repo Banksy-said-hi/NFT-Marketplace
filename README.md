@@ -1,8 +1,25 @@
-Things to think about:
+Things to think about !!!! 
+
 - What are the primary and secondary color of the platform?
 - What is the name of the platform?
-- What is our NFT listing fee?
-- We need to set our own rpc endpoint ( api ) asap
+- What is our NFT listing fee? ( If the owner is the only account capable of minting NFTs, we don't need to think about this issue since no other account can mint tokens  )
 - Staking capability
-- Burning capability
-- Fractional ownership ( ERC1155 )( What is token URI? )( Where should we host token's URI )
+- Burning capability ( What Media means by saying burning capability, It needs to be cleared that if they burn they their NFTs where the money should come from to reward them )
+- Fractional ownership ( There are two solutions to this intention, (1)ERC721+ERC20, (2)ERC1155
+************************************************
+
+Questions ???? 
+
+- What is token URI?
+- Where should we host token's URI
+- What is Axios? What are its usecases?
+- What is Web3Modal? What are its offered utility?
+- What is RPC Endpoint? What is api?
+- What is the nonce of the accounts? It must be related to the transactions made by single account
+- Difference between import, require, fs.readfilesync? Why using brackets for importing?
+- What is bytes32? What are its usecases?
+- What is a provider? use case of different providers? ethers.providers.jsonrpcprovider( ) or ethers.providers.web3provder( ) or ...
+- parseUnit( ) and fotmatUnit( ) definition and usecase?
+- How to read data from solidity emitted events?
+- Why the provided value for a solidity transaction in JS should be string? READ MORE ABOUT ETHERS.JS TRANSACTIONS
+- What is callback in Javascript? What is promise in JS?
