@@ -48,11 +48,8 @@ export default function CreateItem () {
     async function createItem() {
         console.log("Creating the NFT token...")
         const { name, description, price } = formInput;
-        if (!name || !description || !price || !fileUrl) {
-            alert("Please fill out all inputs and select your image before clicking this button");
-        }
-        // What is callback in JS
-        // ???????
+        if (!name || !description || !price || !fileUrl) return
+
         const data = JSON.stringify({
             name, description, image: fileUrl
         })
@@ -69,9 +66,6 @@ export default function CreateItem () {
     async function createSale(url) {
         const web3Modal = new Web3Modal();
         const connection = await web3Modal.connect()
-        // What is the difference between the provider below and the one defined 
-        // at top of the script 
-        // ?????
 
         const provider = new ethers.providers.Web3Provider(connection);
         const signer = provider.getSigner();
@@ -80,23 +74,16 @@ export default function CreateItem () {
         let transaction = await contract.createToken(url);
         let tx = await transaction.wait()
 
-        // Read more about how to read data from emitted events on JS
-        // ??????
         let event = tx.events[0]
         let value = event.args[2]
         let tokenId = value.toNumber()
 
-        // What parseUnits() does actually
-        // What is their difference?
-        // ?????
         const price = ethers.utils.parseUnits(formInput.price, "ether");
 
         contract = new ethers.Contract(nftmarketaddress, Market.abi, signer)
 
         let listingPrice = await contract.getListingPrice();
-        // Specified value with the transactions must be of type string 
-        // Very important
-        // !!!!!
+
         listingPrice = listingPrice.toString();
         
         transaction = await contract.createMarketItem(nftaddress, tokenId, price, { value: listingPrice });

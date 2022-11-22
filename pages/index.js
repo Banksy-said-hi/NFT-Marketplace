@@ -28,14 +28,7 @@ export default function Home() {
     const items = await Promise.all(data.map(async i => {
       const tokenUri = await tokenContract.tokenURI(i.tokenId)
       const meta = await axios.get(tokenUri);
-      // (1) What actually await keyword do at the beginning of the lines
-      // ????????
-      // (2) Get to know all of the ethers.utils...
-      // You have to exactly know what each one does
-      // ????????
-      // (3) What is nonce exaclty
-      // You have to know precisely its nature 
-      // ????????
+
       let price = ethers.utils.formatUnits(i.price.toString(), "ether");
       let item = {
         price,
