@@ -3,3 +3,6 @@ Things to think about:
 - What is the name of the platform?
 - What is our NFT listing fee?
 - We need to set our own rpc endpoint ( api ) asap
+- Staking capability
+- Burning capability
+- Fractional ownership ( ERC1155 )
