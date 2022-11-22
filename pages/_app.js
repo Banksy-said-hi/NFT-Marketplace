@@ -11,14 +11,17 @@ function MyApp({ Component, pageProps }) {
             Home
           </Link>
           <Link href="/create-item" className="mr-12 text-pink-500">
-            Create NFT Token
+            Create NFT 
           </Link>
-          <Link href="/my-assets" className="mr-12 text-pink-500">
-            My assets
+          <Link href="/create-fractional-item" className="mr-12 text-pink-500">
+            Create Fractional NFT 
+          </Link>
+          {/* <Link href="/my-assets" className="mr-12 text-pink-500">
+            My NFTs
           </Link>
           <Link href="/creator-dashboard" className="mr-12 text-pink-500">
             Creator Dashboard
-          </Link>
+          </Link> */}
         </div>
       </nav>
       <Component {...pageProps} /> 

@@ -21,6 +21,12 @@ async function main() {
   await nft.deployed();
   console.log(`NFT contract address is: \n${nft.address}`);
   console.log("*************************************");
+
+  const F_NFT = await ethers.getContractFactory("F_NFT");
+  const f_nft = await F_NFT.deploy();
+  await f_nft.deployed();
+  console.log(`F_NFT contract address is: \n${f_nft.address}`);
+  console.log("*************************************");
   ;
 }
 
