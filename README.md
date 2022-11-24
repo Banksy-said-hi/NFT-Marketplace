@@ -7,7 +7,8 @@ Things to think about !!!!
 - Staking capability
 - Burning capability ( What Media means by saying burning capability, It needs to be cleared that if they burn they their NFTs where the money should come from to reward them )
 - Fractional ownership ( There are two solutions to this intention, (1)ERC721+ERC20, (2)ERC1155
-- Web3Modal for creating connect button wallet and offering further features ( Read the documentation: https://docs.walletconnect.com/2.0/web3modal/about )
+- Web3Modal for creating connect button wallet and offering further features: ( https://docs.walletconnect.com/2.0/web3modal/about )
+- NFT.Storage: ( https://nft.storage/docs/how-to/mint-erc-1155/ )
 ************************************************
 
 Questions ???? 
