@@ -15,6 +15,7 @@ Questions ????
 
 - *** ERC1155 metadata schemas and how to generate it compatible with Opensea?
 - *** Pinata, nftstorage, or infura? Which one is better for hosting the image? Evaulate each one and pick the right one
+- What is http, https request?
 - difference between let, const, var in JS
 - What is RPC Endpoint? What is api?
 - What is the nonce of the accounts? It must be related to the transactions made by single account
