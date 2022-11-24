@@ -8,15 +8,14 @@ import "@openzeppelin/contracts/utils/Counters.sol";
 
 contract F_NFT is ERC1155, Ownable {
     using Counters for Counters.Counter;
-    Counters.Counter private tokenIds;
+    Counters.Counter public tokenIds;
 
     constructor() ERC1155("") {}
 
     function mint(uint256 amount, bytes memory data) public onlyOwner {
-        tokenIds.increment();
         uint256 newItemId = tokenIds.current();
-
         _mint(msg.sender, newItemId, amount, data);
+        tokenIds.increment();
     }
 
     // function mintBatch(
