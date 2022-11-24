@@ -11,7 +11,9 @@ Things to think about !!!!
 Questions ???? 
 
 - What is token URI?
-- Where should we host token's URI
+- *** ERC1155 metadata schemas and how to generate it compatible with Opensea?
+- *** How to set metadata of a ERC1155 token while minting?
+- *** Pinata, nftstorage, or infura? Which one is better for hosting the image? Evaulate each one and pick the right one
 - What is Axios? What are its usecases?
 - What is Web3Modal? What are its offered utility?
 - What is RPC Endpoint? What is api?
