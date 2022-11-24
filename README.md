@@ -13,8 +13,7 @@ Things to think about !!!!
 
 Questions ???? 
 
-- *** ERC1155 metadata schemas and how to generate it compatible with Opensea?
-- *** Pinata, nftstorage, or infura? Which one is better for hosting the image? Evaulate each one and pick the right one
+- *** How to set URI of a ERC1155 token while minting it?
 - What is http, https request?
 - difference between let, const, var in JS
 - What is RPC Endpoint? What is api?
