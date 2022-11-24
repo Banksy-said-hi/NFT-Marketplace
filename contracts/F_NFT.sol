@@ -10,20 +10,15 @@ contract F_NFT is ERC1155, Ownable {
     using Counters for Counters.Counter;
     Counters.Counter public tokenIds;
 
+    mapping(uint256 => uint256) public idToQuantity;
+
     constructor() ERC1155("") {}
 
-    function mint(uint256 amount, bytes memory data) public onlyOwner {
-        uint256 newItemId = tokenIds.current();
-        _mint(msg.sender, newItemId, amount, data);
+    function mint(uint256 _amount, bytes memory _data) public onlyOwner {
+        // TokenIds starts from 0
+        uint256 newTokenId = tokenIds.current();
+        _mint(msg.sender, newTokenId, _amount, _data);
+        idToQuantity[newTokenId] = _amount;
         tokenIds.increment();
     }
-
-    // function mintBatch(
-    //     address to,
-    //     uint256[] memory ids,
-    //     uint256[] memory amounts,
-    //     bytes memory data
-    // ) public onlyOwner {
-    //     _mintBatch(to, ids, amounts, data);
-    // }
 }

@@ -1,3 +1,3 @@
-export const nftaddress = '0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9'
-export const f_nftaddress = '0x5FC8d32690cc91D4c39d9d3abcBD16989F875707'
-export const nftmarketaddress = '0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9'
+export const nftaddress = '0x0B306BF915C4d645ff596e518fAf3F9669b97016'
+export const f_nftaddress = '0x959922bE3CAee4b8Cd9a407cc3ac1C251C2007B1'
+export const nftmarketaddress = '0x9A676e781A523b5d0C0e43731313A708CB607508'
