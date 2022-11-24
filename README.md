@@ -13,7 +13,7 @@ Things to think about !!!!
 
 Questions ???? 
 
-- *** How to set URI of a ERC1155 token while minting it?
+- **How to set URI of a ERC1155 token while minting it?**
 - What is http, https request?
 - difference between let, const, var in JS
 - What is RPC Endpoint? What is api?
