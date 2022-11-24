@@ -3,6 +3,7 @@ Things to think about !!!!
 - What are the primary and secondary color of the platform?
 - What is the name of the platform?
 - What is our NFT listing fee? ( If the owner is the only account capable of minting NFTs, we don't need to think about this issue since no other account can mint tokens  )
+- Dedicated gateways ( Pinata ) for faster data fetching from IPFS
 - Staking capability
 - Burning capability ( What Media means by saying burning capability, It needs to be cleared that if they burn they their NFTs where the money should come from to reward them )
 - Fractional ownership ( There are two solutions to this intention, (1)ERC721+ERC20, (2)ERC1155
@@ -10,9 +11,7 @@ Things to think about !!!!
 
 Questions ???? 
 
-- What is token URI?
 - *** ERC1155 metadata schemas and how to generate it compatible with Opensea?
-- *** How to set metadata of a ERC1155 token while minting?
 - *** Pinata, nftstorage, or infura? Which one is better for hosting the image? Evaulate each one and pick the right one
 - What is Axios? What are its usecases?
 - What is Web3Modal? What are its offered utility?
