@@ -9,6 +9,7 @@ Things to think about !!!!
 - Fractional ownership ( There are two solutions to this intention, (1)ERC721+ERC20, (2)ERC1155
 - Web3Modal for creating connect button wallet and offering further features: ( https://docs.walletconnect.com/2.0/web3modal/about )
 - NFT.Storage: ( https://nft.storage/docs/how-to/mint-erc-1155/ )
+- Verify your contracts ( https://hardhat.org/hardhat-runner/docs/guides/verifying )
 ************************************************
 
 Questions ???? 
