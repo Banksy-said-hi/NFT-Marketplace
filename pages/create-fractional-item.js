@@ -29,10 +29,8 @@ export default function CreateNFT () {
 
     const [ formInput, updateFormInput ] = useState({ quantity: "", name: "", description: "" });
     const [ fileUrl, setFileUrl ] = useState(null);
-    const [ nfts, setNfts ] = useState([]);
-    // const [ loadingState, setLoadingState ] = useState("not loaded");
+    // const [ nfts, setNfts ] = useState([]);
 
-    // const [ address, setAddress ] = useState(null);
     // const router = useRouter();
 
     useEffect(() => {
@@ -62,9 +60,8 @@ export default function CreateNFT () {
         const data = JSON.stringify({
             name, description, image: fileUrl, properties: {}
         })
-
-        console.log(data);
-
+        // console.log(data);
+        console.log(`Metadata was created for ${name}`);
         try {
             const added = await client.add(data);
             const url = `https://infura-ipfs.io/ipfs/${added.path}`;
@@ -76,17 +73,23 @@ export default function CreateNFT () {
     }   
 
     async function createToken(_url) {
-        const web3Modal = new Web3Modal();
-        const connection = await web3Modal.connect()
-
-        const provider = new ethers.providers.Web3Provider(connection);
-        const signer = provider.getSigner();
-
-        let contract = new ethers.Contract(f_nftaddress, F_NFT.abi, signer);
-        let transaction = await contract.mint(formInput.quantity, []);
-        await transaction.wait();
-
-        loadNFTs()
+        console.log("Wokring on minting...")
+        try {
+            const web3Modal = new Web3Modal();
+            const connection = await web3Modal.connect()
+    
+            const provider = new ethers.providers.Web3Provider(connection);
+            const signer = provider.getSigner();
+    
+            let contract = new ethers.Contract(f_nftaddress, F_NFT.abi, signer);
+            let transaction = await contract.mint(formInput.quantity, []);
+            const receipt = await transaction.wait();
+            console.log(`${formInput.quantity} ERC1155 Tokens was successfully minted for ${formInput.name}`);
+            console.log(`Transaction hash: \n ${transaction.hash}`);
+            console.log(`Consumed gas fee: \n ${receipt.gasUsed}`)
+        } catch(e) {
+            console.log(e);
+        }
     }
 
 
@@ -100,22 +103,20 @@ export default function CreateNFT () {
 
         let contract = new ethers.Contract(f_nftaddress, F_NFT.abi, signer);
         let transaction = await contract.tokenIds();
-        let tokenId = transaction.toNumber()
+        let tokenId = transaction.toNumber();
 
-        console.log(`Current tokenid : ${tokenId}`);
+        console.log(`${tokenId} ERC1155 tokens have been created`);
 
-        for (let i=0; i < tokenId; i++) {
-            let tx = await contract.balanceOf(address, i);
-            let quantity = await tx.toNumber();
-            let token = {
-                id: i,
-                quantity
-            }
-            nfts.push(token)
-            console.log(token)
-        }
-
-        // setLoadingState("loaded");
+        // for (let i=0; i < tokenId; i++) {
+        //     let tx = await contract.balanceOf(address, i);
+        //     let quantity = await tx.toNumber();
+        //     let token = {
+        //         id: i,
+        //         quantity
+        //     }
+        //     nfts.push(token)
+        //     console.log(token)
+        // }
     }
 
 
@@ -153,16 +154,16 @@ export default function CreateNFT () {
                         onClick={createMetadata}
                         className="font-bold mt-4 mb-10 bg-pink-500 text-white rounded p-4 shadow-lg">Create {formInput.quantity} Tokens
                     </button>
-                    {
-                        nfts.map((nft, i) => (
-                            <div key={i} className="border shadow rounded-xl py-3 px-3 my-4 bg-blue-200">
-                                <p>Token ID: {nft.id}</p>
-                                <p>Token Quantity: {nft.quantity}</p>
-                            </div>
-                        ))
-                    }
                 </div>
             </div>
+            {/* {
+                nfts.map((nft, i) => (
+                    <div key={i} className="border shadow rounded-xl py-3 px-3 my-4 bg-blue-200">
+                        <p>Token ID: {nft.id}</p>
+                        <p>Token Quantity: {nft.quantity}</p>
+                    </div>
+                ))
+            } */}
         </div>
     )
 }
