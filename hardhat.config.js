@@ -1,6 +1,10 @@
 // require("@nomicfoundation/hardhat-toolbox");
 // require("@nomicfoundation/hardhat-chai-matchers");
+require("dotenv").config();
 require("@nomiclabs/hardhat-ethers");
+require("@nomiclabs/hardhat-etherscan");
+
+const { POLYGONSCAN_API_KEY } = process.env;
 
 const fs = require("fs");
 const privateKey = fs.readFileSync(".secret").toString();
@@ -24,5 +28,8 @@ module.exports = {
       {version: "0.8.4"},
       {version: "0.8.9"}
     ]
+  },
+  etherscan: {
+    apiKey: POLYGONSCAN_API_KEY,
   }
 };

@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { ethers } from "ethers";
 import { create } from 'ipfs-http-client';
-// import { useRouter } from "next/router";
+import { useRouter } from "next/router";
 import Web3Modal from "web3modal";
+import { useAccount } from "wagmi";
 
 import { f_nftaddress } from "../config";
 
 import F_NFT from "../artifacts/contracts/F_NFT.sol/F_NFT.json";
+import { Router } from "next/router";
 
 const projectId = "2HflEh1RkD6PNf3zJemWJkOaxeR"
 const projectSecret = "0bd137ef81a88899c21d41b4618a1b94"
@@ -29,13 +31,16 @@ export default function CreateNFT () {
 
     const [ formInput, updateFormInput ] = useState({ quantity: "", name: "", description: "" });
     const [ fileUrl, setFileUrl ] = useState(null);
+    const { isConnected } = useAccount()
+    const router = useRouter()
     // const [ nfts, setNfts ] = useState([]);
 
     // const router = useRouter();
 
     useEffect(() => {
-        loadNFTs()
-    }, []);
+        // loadNFTs()
+        if (!isConnected) router.replace("/")
+    }, [isConnected]);
 
     async function onChange(e) {
         console.log("Uploading the image to the IPFS...")
@@ -45,7 +50,7 @@ export default function CreateNFT () {
                 progress: (prog) => console.log(`received: ${prog}`)
             })
             const url = `https://infura-ipfs.io/ipfs/${added.path}`
-            console.log(`IPFS URI: \n\n ${url}`);
+            console.log(`Image's URI: \n\n ${url}`);
             setFileUrl(url);
         } catch (e) {
             console.log(e);
@@ -65,7 +70,7 @@ export default function CreateNFT () {
         try {
             const added = await client.add(data);
             const url = `https://infura-ipfs.io/ipfs/${added.path}`;
-            console.log(`The NFT token URI: \n ${url}`);
+            // console.log(`The NFT token's URI: \n ${url}`);
             createToken(url)
         } catch (error) {
             console.log("Error uploading file: ", error)
@@ -82,11 +87,15 @@ export default function CreateNFT () {
             const signer = provider.getSigner();
     
             let contract = new ethers.Contract(f_nftaddress, F_NFT.abi, signer);
-            let transaction = await contract.mint(formInput.quantity, []);
-            const receipt = await transaction.wait();
-            console.log(`${formInput.quantity} ERC1155 Tokens was successfully minted for ${formInput.name}`);
+
+            const tokenId = await contract.tokenIds();
+
+            let transaction = await contract.mint(formInput.quantity, _url, []);
+            let receipt = await transaction.wait();
+            console.log(`${formInput.quantity} Tokens was minted for ${formInput.name}`);
             console.log(`Transaction hash: \n ${transaction.hash}`);
-            console.log(`Consumed gas fee: \n ${receipt.gasUsed}`)
+            console.log(`Consumed gas fee: \n ${receipt.gasUsed}`);
+            console.log(`Token's URI: \n ${_url}`);
         } catch(e) {
             console.log(e);
         }
@@ -152,7 +161,7 @@ export default function CreateNFT () {
                     }
                     <button
                         onClick={createMetadata}
-                        className="font-bold mt-4 mb-10 bg-pink-500 text-white rounded p-4 shadow-lg">Create {formInput.quantity} Tokens
+                        className="font-bold mt-4 mb-10 bg-pink-500 text-white rounded p-4 shadow-lg">Create {formInput.quantity} Token
                     </button>
                 </div>
             </div>
