@@ -8,7 +8,6 @@ import { useAccount } from "wagmi";
 import { f_nftaddress } from "../config";
 
 import F_NFT from "../artifacts/contracts/F_NFT.sol/F_NFT.json";
-import { Router } from "next/router";
 
 const projectId = "2HflEh1RkD6PNf3zJemWJkOaxeR"
 const projectSecret = "0bd137ef81a88899c21d41b4618a1b94"
@@ -25,7 +24,9 @@ const client = create({
     },
     });
 
-
+// wagmi integration should also work fine while minting the nft s
+// Meaning that the wallet that has approved the pop up from a mobile 
+// should be the owner of the nft, 
 
 export default function CreateNFT () {
 
@@ -34,8 +35,6 @@ export default function CreateNFT () {
     const { isConnected } = useAccount()
     const router = useRouter()
     // const [ nfts, setNfts ] = useState([]);
-
-    // const router = useRouter();
 
     useEffect(() => {
         // loadNFTs()
@@ -65,12 +64,10 @@ export default function CreateNFT () {
         const data = JSON.stringify({
             name, description, image: fileUrl, properties: {}
         })
-        // console.log(data);
         console.log(`Metadata was created for ${name}`);
         try {
             const added = await client.add(data);
             const url = `https://infura-ipfs.io/ipfs/${added.path}`;
-            // console.log(`The NFT token's URI: \n ${url}`);
             createToken(url)
         } catch (error) {
             console.log("Error uploading file: ", error)
@@ -78,7 +75,7 @@ export default function CreateNFT () {
     }   
 
     async function createToken(_url) {
-        console.log("Wokring on minting...")
+        console.log("Minting...")
         try {
             const web3Modal = new Web3Modal();
             const connection = await web3Modal.connect()
@@ -88,7 +85,7 @@ export default function CreateNFT () {
     
             let contract = new ethers.Contract(f_nftaddress, F_NFT.abi, signer);
 
-            const tokenId = await contract.tokenIds();
+            // const tokenId = await contract.tokenIds();
 
             let transaction = await contract.mint(formInput.quantity, _url, []);
             let receipt = await transaction.wait();
