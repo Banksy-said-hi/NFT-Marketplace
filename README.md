@@ -7,15 +7,18 @@ Things to think about !!!!
 - Staking capability
 - Burning capability ( What Media means by saying burning capability, It needs to be cleared that if they burn they their NFTs where the money should come from to reward them )
 - Fractional ownership ( There are two solutions to this intention, (1)ERC721+ERC20, (2)ERC1155
-- Web3Modal for creating connect button wallet and offering further features: ( https://docs.walletconnect.com/2.0/web3modal/about )
+- **Wagmi** for connecting user to teh dapp
 - NFT.Storage: ( https://nft.storage/docs/how-to/mint-erc-1155/ )
 - Verify your contracts ( https://hardhat.org/hardhat-runner/docs/guides/verifying )
+- Success sound alert after the nft is minted successfully
+
 ************************************************
 
 Questions ???? 
 
 - **How to set URI of a ERC1155 token while minting it?**
 - What is http, https request?
+- What is SDK?
 - difference between let, const, var in JS
 - What is RPC Endpoint? What is api?
 - What is the nonce of the accounts? It must be related to the transactions made by single account
