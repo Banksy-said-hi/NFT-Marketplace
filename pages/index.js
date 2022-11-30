@@ -1,10 +1,7 @@
-
 import { ethers } from "ethers";
-import { useConnect } from "wagmi";
+import { useConnect, useDisconnect, useAccount } from "wagmi";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
-import { useAccount } from "wagmi";
-
 
 // import { useState, useEffect } from "react";
 // import axios from "axios";
@@ -18,13 +15,30 @@ import Market from "../artifacts/contracts/NFTMarket.sol/NFTMarket.json";
 
 
 export default function Home() {
-  const { connectors, connect } = useConnect()
-  const { isConnected } = useAccount();
-  const router = useRouter()
+  return (
+    <div>
+      Sina
+    </div>
+  );
+}
 
-  useEffect(() => {
-    if (isConnected) router.replace("/create-fractional-item");
-  }, [isConnected]);
+
+  // const { connectors, connect } = useConnect()
+  // const { address, isConnected } = useAccount();
+  // const { disconnect } = useDisconnect()
+  // const router = useRouter()
+
+  // useEffect(() => {
+  //   if (isConnected) router.replace("/create-fractional-item");
+  // }, [isConnected]);
+
+  // if (isConnected)
+  //   return (
+  //     <div>
+  //       Connected to {address}
+  //     </div>
+  //   )
+
   // const [ nfts, setNfts ] = useState([]);
   // const [ loadingState, setLoadingState ] = useState("not-loaded");
   // const { isOpen, open, close } = useConnectModal()
@@ -82,43 +96,29 @@ export default function Home() {
   // if (loadingState == "Loaded" && !nfts.length) return (
   //   <h1 className="px-20 py-10 text-3xl">No items in marketplace</h1>
   // )
-
-  return (
-    <div className="button">
-      {connectors.map((connector) => (
-        <button
-          key={connector.id}
-          onClick={() => connect({ connector })}
-        >
-          {connector.name}
-        </button>
-      ))}
-    </div>
-  )
-}
-    // <div className="flex justify-center">
-    //   <div className="px-4" style={{ maxWidth: "1600px"}}>
-    //     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
-    //       {
-    //         nfts.map((nft, i) => (
-    //           <div key={i} className="border shadow rounded-xl overflow-hidden">
-    //             <img src={nft.image}/>
-    //             <div className="p-4">
-    //               <p style={{ height: "64px" }} className="text-2xl font-semibold">{nft.name}</p>
-    //               <div style={{ height: "70px", overflow: "hidden" }}>
-    //                 <p className="text-gray-400">{nft.description}</p>
-    //               </div>
-    //             </div>
-    //             <div className="p-4 bg-black">
-    //               <p className="text-2xl mb-4 font-bold text-white">{nft.price} MATIC</p>
-    //               <button className="w-full bg-pink-500 text-white font-bold py-2 px-12 rounded" onClick={() => buyNft(nft)}>Buy</button>
-    //             </div>
-    //           </div>
-    //         ))
-    //       }
-    //     </div>
-    //   </div>
-    // </div>
+  // <div className="flex justify-center">
+  //   <div className="px-4" style={{ maxWidth: "1600px"}}>
+  //     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+  //       {
+  //         nfts.map((nft, i) => (
+  //           <div key={i} className="border shadow rounded-xl overflow-hidden">
+  //             <img src={nft.image}/>
+  //             <div className="p-4">
+  //               <p style={{ height: "64px" }} className="text-2xl font-semibold">{nft.name}</p>
+  //               <div style={{ height: "70px", overflow: "hidden" }}>
+  //                 <p className="text-gray-400">{nft.description}</p>
+  //               </div>
+  //             </div>
+  //             <div className="p-4 bg-black">
+  //               <p className="text-2xl mb-4 font-bold text-white">{nft.price} MATIC</p>
+  //               <button className="w-full bg-pink-500 text-white font-bold py-2 px-12 rounded" onClick={() => buyNft(nft)}>Buy</button>
+  //             </div>
+  //           </div>
+  //         ))
+  //       }
+  //     </div>
+  //   </div>
+  // </div>
 
 
 

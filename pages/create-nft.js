@@ -32,14 +32,16 @@ export default function CreateNFT () {
 
     const [ formInput, updateFormInput ] = useState({ quantity: "", name: "", description: "" });
     const [ fileUrl, setFileUrl ] = useState(null);
-    const { isConnected } = useAccount()
+    const { address, isConnected } = useAccount()
     const router = useRouter()
     // const [ nfts, setNfts ] = useState([]);
 
-    useEffect(() => {
-        // loadNFTs()
-        if (!isConnected) router.replace("/")
-    }, [isConnected]);
+    console.log(address);
+
+    // useEffect(() => {
+    //     // loadNFTs()
+    //     if (!isConnected) router.replace("/")
+    // }, [isConnected]);
 
     async function onChange(e) {
         console.log("Uploading the image to the IPFS...")
