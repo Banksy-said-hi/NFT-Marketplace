@@ -6,8 +6,7 @@ Things to think about !!!!
 - Dedicated gateways ( Pinata ) for faster data fetching from IPFS
 - Staking capability
 - Burning capability ( What Media means by saying burning capability, It needs to be cleared that if they burn they their NFTs where the money should come from to reward them )
-- Fractional ownership ( There are two solutions to this intention, (1)ERC721+ERC20, (2)ERC1155
-- **Wagmi** for connecting user to teh dapp
+- **Wagmi** for handling connect wallet button + awesome **RainbowKit** tool
 - NFT.Storage: ( https://nft.storage/docs/how-to/mint-erc-1155/ )
 - Verify your contracts ( https://hardhat.org/hardhat-runner/docs/guides/verifying )
 - Success sound alert after the nft is minted successfully
