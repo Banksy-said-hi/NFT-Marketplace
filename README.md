@@ -15,7 +15,6 @@ Things to think about !!!!
 
 Questions ???? 
 
-- **How to set URI of a ERC1155 token while minting it?**
 - What is http, https request?
 - What is SDK?
 - difference between let, const, var in JS
