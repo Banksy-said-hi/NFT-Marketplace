@@ -9,7 +9,10 @@ import { getDefaultWallets, RainbowKitProvider } from '@rainbow-me/rainbowkit';
 import { chain, configureChains, createClient, WagmiConfig } from "wagmi";
 
 import { publicProvider } from "wagmi/providers/public";
-import { alchemyProvider } from 'wagmi/providers/alchemy';
+// import { alchemyProvider } from 'wagmi/providers/alchemy';
+
+// Add a url for the polygon Mumbai network according to the 
+// RainbowKit documentation
 
 // You may want to use Alchemy provider later beside publicProvider( )
 // alchemyProvider({ apiKey: process.env.ALCHEMY_ID }),
@@ -38,13 +41,15 @@ function MyApp({ Component, pageProps }) {
           <nav className="border-b p-6">
             <p className="text-4xl font-bold">NFT Marketplace</p>
             <div className="flex mt-4">
-              <Link href="/" className="mr-12 text-pink-500">
-                (1) Wallet Connection
-              </Link>
-              <Link href="/create-nft" className="mr-12 text-pink-500">
-                (2) NFT Creation
-              </Link>
-              <ConnectButton/>
+              <div className="grow flex">
+                <Link href="/" className="mr-12 text-pink-500">
+                  Home
+                </Link>
+                <Link href="/create-nft" className="mr-12 text-pink-500">
+                  Create your NFT
+                </Link>
+              </div>
+              <ConnectButton className="grow-0" chainStatus="name" accountStatus="full" />
             </div>
           </nav>
           <Component {...pageProps} /> 

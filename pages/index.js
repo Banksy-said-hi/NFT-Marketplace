@@ -3,6 +3,7 @@ import { useConnect, useDisconnect, useAccount } from "wagmi";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
 
+
 // import { useState, useEffect } from "react";
 // import axios from "axios";
 // import Web3Modal from "web3modal";
@@ -17,7 +18,7 @@ import Market from "../artifacts/contracts/NFTMarket.sol/NFTMarket.json";
 export default function Home() {
   return (
     <div>
-      Sina
+      Hello World
     </div>
   );
 }
