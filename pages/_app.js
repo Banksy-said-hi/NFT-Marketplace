@@ -42,10 +42,10 @@ function MyApp({ Component, pageProps }) {
             <p className="text-4xl font-bold">NFT Marketplace</p>
             <div className="flex mt-4">
               <div className="grow flex">
-                <Link href="/" className="mr-12 text-pink-500">
+                <Link href="/" className="mr-12 text-pink-500 hover:text-sky-700">
                   Home
                 </Link>
-                <Link href="/create-nft" className="mr-12 text-pink-500">
+                <Link href="/create-nft" className="mr-12 text-pink-500 hover:text-sky-700">
                   Create your NFT
                 </Link>
               </div>
