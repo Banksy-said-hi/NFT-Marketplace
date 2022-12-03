@@ -4,6 +4,7 @@ import { create } from 'ipfs-http-client';
 import { useRouter } from "next/router";
 import Web3Modal from "web3modal";
 import { useAccount } from "wagmi";
+import { useContractRead } from 'wagmi'
 
 import { f_nftaddress } from "../config";
 
@@ -36,8 +37,26 @@ export default function CreateNFT () {
     const router = useRouter()
     // const [ nfts, setNfts ] = useState([]);
 
-    console.log(address);
 
+    const { data, isError, isLoading } = useContractRead({
+        address: f_nftaddress,
+        abi: F_NFT.abi,
+        functionName: 'tokenIds',
+        onError(error) {
+            console.log('Error', error)
+        },
+        onSettled(data, error) {
+            console.log(`Current token id: ${data}`)
+        },
+    })
+
+
+
+    //   // Reading from the contract
+    // const readGreeting = async () => {
+    //     const greeting = await contract.tokenIds()
+    //     console.log(`Greeting: ${greeting}`)
+    // }
     // useEffect(() => {
     //     // loadNFTs()
     //     if (!isConnected) router.replace("/")
