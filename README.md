@@ -3,8 +3,9 @@ Things to think about !!!!
 - What are the primary and secondary color of the platform?
 - What is the name of the platform?
 - What is our NFT listing fee? ( If the owner is the only account capable of minting NFTs, we don't need to think about this issue since no other account can mint tokens  )
-- Dedicated gateways ( Pinata ) for faster data fetching from IPFS
-- Staking capability
+- Do we certainly need Dedicated gateways ( Pinata ) for faster data fetching? Or is it unnecessary?
+- How to fetch all NFTs of an account by Alchemy od any other tool
+- Draw a clear roadmap of the platform's Staking capability
 - Burning capability ( What Media means by saying burning capability, It needs to be cleared that if they burn they their NFTs where the money should come from to reward them )
 - **Wagmi** for handling connect wallet button + awesome **RainbowKit** tool ( Add an icon for Polygon Mumbai network ) ( https://www.rainbowkit.com/docs/custom-chains )
 - NFT.Storage: ( https://nft.storage/docs/how-to/mint-erc-1155/ )
