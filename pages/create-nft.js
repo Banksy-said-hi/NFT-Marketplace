@@ -3,8 +3,7 @@ import { ethers } from "ethers";
 import { create } from 'ipfs-http-client';
 import { useRouter } from "next/router";
 import Web3Modal from "web3modal";
-import { useAccount } from "wagmi";
-import { useContractRead } from 'wagmi'
+import { useContractRead, useContractWrite, usePrepareContractWrite, useWaitForTransaction } from 'wagmi'
 
 import { f_nftaddress } from "../config";
 
@@ -33,12 +32,11 @@ export default function CreateNFT () {
 
     const [ formInput, updateFormInput ] = useState({ quantity: "", name: "", description: "" });
     const [ fileUrl, setFileUrl ] = useState(null);
-    const { address, isConnected } = useAccount()
-    const router = useRouter()
-    // const [ nfts, setNfts ] = useState([]);
+    const [ tokenUrl, setTokenUrl ] = useState(null);
+    // const { address, isConnected } = useAccount()
+    // const router = useRouter()
 
-
-    const { data, isError, isLoading } = useContractRead({
+    useContractRead({
         address: f_nftaddress,
         abi: F_NFT.abi,
         functionName: 'tokenIds',
@@ -46,21 +44,22 @@ export default function CreateNFT () {
             console.log('Error', error)
         },
         onSettled(data, error) {
-            console.log(`Current token id: ${data}`)
+            console.log(`Current token id is: ${data}`)
         },
     })
 
 
+    const { config } = usePrepareContractWrite({
+        address: f_nftaddress,
+        abi: F_NFT.abi,
+        functionName: 'mint',
+        args: [101, "", []]
+        // args: [formInput.quantity.toString(), tokenUrl, []],
+    })
+    const { data, write } = useContractWrite(config)
+    const { isLoading, isSuccess } = useWaitForTransaction({hash: data?.hash});
 
-    //   // Reading from the contract
-    // const readGreeting = async () => {
-    //     const greeting = await contract.tokenIds()
-    //     console.log(`Greeting: ${greeting}`)
-    // }
-    // useEffect(() => {
-    //     // loadNFTs()
-    //     if (!isConnected) router.replace("/")
-    // }, [isConnected]);
+
 
     async function onChange(e) {
         console.log("Uploading the image to the IPFS...")
@@ -70,7 +69,7 @@ export default function CreateNFT () {
                 progress: (prog) => console.log(`received: ${prog}`)
             })
             const url = `https://infura-ipfs.io/ipfs/${added.path}`
-            console.log(`Image's URI: \n\n ${url}`);
+            console.log(`Image's URL: \n\n ${url}`);
             setFileUrl(url);
         } catch (e) {
             console.log(e);
@@ -85,72 +84,69 @@ export default function CreateNFT () {
         const data = JSON.stringify({
             name, description, image: fileUrl, properties: {}
         })
-        console.log(`Metadata was created for ${name}`);
+        console.log(`Metadata created for ${name}`);
         try {
             const added = await client.add(data);
             const url = `https://infura-ipfs.io/ipfs/${added.path}`;
-            createToken(url)
+            setTokenUrl(url);
+            write()
         } catch (error) {
             console.log("Error uploading file: ", error)
         }
     }   
 
-    async function createToken(_url) {
-        console.log("Minting...")
-        try {
-            const web3Modal = new Web3Modal();
-            const connection = await web3Modal.connect()
+
+    // async function createToken() {
+    //     console.log("Minting...");
+
+    //     //   onSuccess(data) {
+    //     //     console.log('Success', data)
+    //     //   },
+    //     //   onError(error) {
+    //     //     console.log('Error', error)
+    //     //   },
+    //     console.log(isLoading);
+    //     console.log(isSuccess);
+    // }
+
+
+
+
+
+
+
+
+
+    //     try {
+    //         const web3Modal = new Web3Modal();
+    //         const connection = await web3Modal.connect()
     
-            const provider = new ethers.providers.Web3Provider(connection);
-            const signer = provider.getSigner();
+    //         const provider = new ethers.providers.Web3Provider(connection);
+    //         const signer = provider.getSigner();
     
-            let contract = new ethers.Contract(f_nftaddress, F_NFT.abi, signer);
+    //         let contract = new ethers.Contract(f_nftaddress, F_NFT.abi, signer);
 
-            // const tokenId = await contract.tokenIds();
+    //         // const tokenId = await contract.tokenIds();
 
-            let transaction = await contract.mint(formInput.quantity, _url, []);
-            let receipt = await transaction.wait();
-            console.log(`${formInput.quantity} Tokens was minted for ${formInput.name}`);
-            console.log(`Transaction hash: \n ${transaction.hash}`);
-            console.log(`Consumed gas fee: \n ${receipt.gasUsed}`);
-            console.log(`Token's URI: \n ${_url}`);
-        } catch(e) {
-            console.log(e);
-        }
-    }
+    //         let transaction = await contract.mint(formInput.quantity, _url, []);
+    //         let receipt = await transaction.wait();
+    //         console.log(`${formInput.quantity} Tokens was minted for ${formInput.name}`);
+    //         console.log(`Transaction hash: \n ${transaction.hash}`);
+    //         console.log(`Consumed gas fee: \n ${receipt.gasUsed}`);
+    //         console.log(`Token's URI: \n ${_url}`);
+    //     } catch(e) {
+    //         console.log(e);
+    //     }
+    // }
 
 
-    async function loadNFTs() {
-        const web3Modal = new Web3Modal();
-        const connection = await web3Modal.connect()
 
-        const provider = new ethers.providers.Web3Provider(connection);
-        const signer = provider.getSigner();
-        const address = await signer.getAddress();
-
-        let contract = new ethers.Contract(f_nftaddress, F_NFT.abi, signer);
-        let transaction = await contract.tokenIds();
-        let tokenId = transaction.toNumber();
-
-        console.log(`${tokenId} ERC1155 tokens have been created`);
-
-        // for (let i=0; i < tokenId; i++) {
-        //     let tx = await contract.balanceOf(address, i);
-        //     let quantity = await tx.toNumber();
-        //     let token = {
-        //         id: i,
-        //         quantity
-        //     }
-        //     nfts.push(token)
-        //     console.log(token)
-        // }
-    }
 
 
     return (
         <div>
             <div className="flex justify-center">
-                <div className="w-1/2 flex flex-col pb-12">
+                <div className="flex flex-col pb-12">
                     <input
                         type="file"
                         name="Asset"
@@ -179,18 +175,19 @@ export default function CreateNFT () {
                     }
                     <button
                         onClick={createMetadata}
-                        className="font-bold mt-4 mb-10 bg-pink-500 text-white rounded p-4 shadow-lg">Create {formInput.quantity} Token
+                        className="font-bold mt-4 mb-10 bg-pink-500 text-white rounded p-4 shadow-lg">Mint {formInput.quantity} Token
                     </button>
+                    <button className="font-bold mt-4 mb-10 bg-blue-500 text-white rounded p-4 shadow-lg" disabled={!write} onClick={() => write?.()}>Mint</button>
+                    {/* <p>{isLoading}</p>
+                    <p>{isSuccess.}</p> */}
+                    {/* <p>{data}</p> */}
+                    {isLoading && <div>Check Wallet</div>}
+                    {isSuccess && <div>Transaction: {JSON.stringify(data)}</div>}
                 </div>
+                {/* <div>
+                    <button disabled={!write} onClick={() => write()}>Mint</button>
+                </div> */}
             </div>
-            {/* {
-                nfts.map((nft, i) => (
-                    <div key={i} className="border shadow rounded-xl py-3 px-3 my-4 bg-blue-200">
-                        <p>Token ID: {nft.id}</p>
-                        <p>Token Quantity: {nft.quantity}</p>
-                    </div>
-                ))
-            } */}
         </div>
     )
 }
