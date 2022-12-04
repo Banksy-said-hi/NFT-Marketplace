@@ -13,8 +13,8 @@ contract F_NFT is ERC1155, Ownable {
     mapping(uint256 => uint256) public idToQuantity;
     mapping(uint256 => string) private uris;
 
-    // Provide a name for this contract
-    // Opensea needs to fetch a name
+    string public name = "My Beautiful NFT Generator";
+
     constructor() ERC1155("") {}
 
     function mint(
@@ -30,18 +30,9 @@ contract F_NFT is ERC1155, Ownable {
         tokenIds.increment();
     }
 
-    function uri(uint256 _tokenId)
-        public
-        view
-        override
-        returns (string memory)
-    {
+    function uri(
+        uint256 _tokenId
+    ) public view override returns (string memory) {
         return (uris[_tokenId]);
     }
-
-    // function setTokenUri(uint256 _tokenId, )
-    //     public
-    //     onlyOwner
-    // {
-    // }
 }

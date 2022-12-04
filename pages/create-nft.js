@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { ethers } from "ethers";
+// import { ethers } from "ethers";
 import { create } from 'ipfs-http-client';
-import { useRouter } from "next/router";
+// import { useRouter } from "next/router";
 import { useDebounce } from 'use-debounce'
-import Web3Modal from "web3modal";
+// import Web3Modal from "web3modal";
 import { useContractRead, useContractWrite, usePrepareContractWrite, useWaitForTransaction } from 'wagmi'
 
 import { f_nftaddress } from "../config";
@@ -23,11 +23,7 @@ const client = create({
     headers: {
         authorization: auth,
     },
-    });
-
-// wagmi integration should also work fine while minting the nft s
-// Meaning that the wallet that has approved the pop up from a mobile 
-// should be the owner of the nft, 
+});
 
 export default function CreateNFT () {
 
@@ -36,13 +32,12 @@ export default function CreateNFT () {
     const [ description, setDescription ] = useState(null);
     const [ quantity, setQuantity ] = useState(null);
 
-    // const [ formInput, updateFormInput ] = useState({ quantity: "", name: "", description: "" });
     const [ imageUrl, setImageUrl ] = useState(null);
     const [ tokenUrl, setTokenUrl ] = useState(null);
 
     const [ metadataButton, setMetadataButton ] = useState("Create Metadata");
 
-    const debouncedQuantity = useDebounce(quantity, 500)
+    // const debouncedQuantity = useDebounce(quantity, 500)
 
     // const [ param, setParam ] = useState();
     // const { address, isConnected } = useAccount()
@@ -74,7 +69,7 @@ export default function CreateNFT () {
         address: f_nftaddress,
         abi: F_NFT.abi,
         functionName: 'mint',
-        args: [ parseInt(quantity), "", []],
+        args: [ parseInt(quantity), tokenUrl, []],
         enabled: Boolean(quantity),
     })
     const { data, write } = useContractWrite(config)
@@ -92,35 +87,23 @@ export default function CreateNFT () {
             const url = `https://infura-ipfs.io/ipfs/${added.path}`
             console.log(`Image's URL: \n\n ${url}`);
             setImageUrl(url);
-            // createMetadata(url)
         } catch (e) {
             console.log(e);
         }
     }
 
     async function createMetadata() {
-        // const { name, description, quantity } = formInput;
-        // console.log(`Creating metadata for ${name}...`);
-        console.log(`ImageUrl exists: ${imageUrl}`);
-        console.log(`Name exists: ${name}`);
-        console.log(`Description exists: ${description}`);
-        console.log(`Quantity exists: ${quantity}`);
-        console.log(`Artist exists: ${artist}`);
-
         if (!quantity || !description || !name || !imageUrl) return
-
-        const metadata = JSON.stringify({
-            name, description, image: imageUrl, properties: { artist }
-        })
-
+        // Artist name should be added one Opensea compatiblity is reached
+        const metadata = JSON.stringify({ name, description, image: imageUrl })
         console.log(`Metadata created: \n\n ${metadata}`);
 
         try {
             const added = await client.add(metadata);
             const url = `https://infura-ipfs.io/ipfs/${added.path}`;
             setTokenUrl(url);
-            setMetadataButton("Metadata created! Now mint")
             console.log(`Token URL: \n\n ${url}`);
+            setMetadataButton("Metadata created! Now mint")
         } catch (error) {
             console.log("Error uploading file: ", error)
         }
@@ -154,13 +137,13 @@ export default function CreateNFT () {
                     <input 
                         placeholder="Number of tokens" 
                         className="mt-2 border rounded p-4" 
-                        onChange={(e) => setQuantity(e.target.value)} 
+                        onChange={e => setQuantity(e.target.value)}
                     />
                     <button 
                         className="font-bold mt-4 mb-10 bg-blue-500 text-white rounded p-4 shadow-lg"
                         onClick={createMetadata}
                     >
-                        (1) {metadataButton}
+                        {metadataButton}
                     </button>
                     {/* <input 
                         placeholder="Quantity" 
@@ -176,8 +159,6 @@ export default function CreateNFT () {
                     {/* <p>{isLoading}</p>
                     <p>{isSuccess.}</p> */}
                     {/* <p>{data}</p> */}
-                    {/* {isLoading && <div>Check Wallet</div>}
-                    {isSuccess && <div>Transaction: {JSON.stringify(data)}</div>} */}
                     {
                         imageUrl && ( <img className="rounded mt-4" width="250" src={imageUrl} />)
                     }
@@ -188,8 +169,10 @@ export default function CreateNFT () {
                             e.preventDefault()
                             write?.()
                         }}>
-                        (2) Mint
+                        Mint
                     </button>
+                    {isLoading && <div>Transaction in process</div>}
+                    {isSuccess && <div>Transaction: {JSON.stringify(data)}</div>}
                 </div>
             </div>
         </div>

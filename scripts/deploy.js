@@ -9,17 +9,17 @@ require("@nomiclabs/hardhat-waffle");
 
 
 async function main() {
-  const NFTMarket = await hre.ethers.getContractFactory("NFTMarket");
-  const nftmarket = await NFTMarket.deploy();
-  await nftmarket.deployed();
-  console.log("*************************************");
-  console.log(`NFT Marketplace is deployed on the address below: \n \n ${nftmarket.address} \n `);
+  // const NFTMarket = await hre.ethers.getContractFactory("NFTMarket");
+  // const nftmarket = await NFTMarket.deploy();
+  // await nftmarket.deployed();
+  // console.log("*************************************");
+  // console.log(`NFT Marketplace is deployed on the address below: \n \n ${nftmarket.address} \n `);
 
-  console.log("*************************************");
-  const NFT = await ethers.getContractFactory("NFT");
-  const nft = await NFT.deploy(nftmarket.address);
-  await nft.deployed();
-  console.log(`NFT minting smart contract is deployed on the address below: \n \n ${nft.address} \n `);
+  // console.log("*************************************");
+  // const NFT = await ethers.getContractFactory("NFT");
+  // const nft = await NFT.deploy(nftmarket.address);
+  // await nft.deployed();
+  // console.log(`NFT minting smart contract is deployed on the address below: \n \n ${nft.address} \n `);
 
   console.log("*************************************");
   const F_NFT = await ethers.getContractFactory("F_NFT");
