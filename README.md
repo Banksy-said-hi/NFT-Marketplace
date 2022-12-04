@@ -17,6 +17,7 @@ Things to think about !!!!
 Questions ???? 
 
 - What is http, https request?
+- What useDebounce( ) does on our script?
 - What is SDK?
 - difference between let, const, var in JS
 - What is RPC Endpoint? What is api?
