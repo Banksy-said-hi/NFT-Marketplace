@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-// import { ethers } from "ethers";
 import { create } from 'ipfs-http-client';
-// import { useRouter } from "next/router";
 import { useDebounce } from 'use-debounce'
-// import Web3Modal from "web3modal";
 import { useContractRead, useContractWrite, usePrepareContractWrite, useWaitForTransaction } from 'wagmi'
+// import { ethers } from "ethers";
+// import { useRouter } from "next/router";
+
 
 import { f_nftaddress } from "../config";
 
@@ -27,8 +27,9 @@ const client = create({
 
 export default function CreateNFT () {
 
-    const [ name, setName ] = useState(null)
-    const [ artist, setArtist ] = useState(null)
+    const [ name, setName ] = useState(null);
+    const [ artist, setArtist ] = useState(null);
+    const [ year, setYear ] = useState(null);
     const [ description, setDescription ] = useState(null);
     const [ quantity, setQuantity ] = useState(null);
 
@@ -37,14 +38,7 @@ export default function CreateNFT () {
 
     const [ metadataButton, setMetadataButton ] = useState("Create Metadata");
 
-    // const debouncedQuantity = useDebounce(quantity, 500)
-
-    // const [ param, setParam ] = useState();
-    // const { address, isConnected } = useAccount()
-    // const router = useRouter()
-    // const debouncedFormData = useDebounce(formInput, 500)
-    // const debouncedFormData2 = useDebounce(formInput, 500)
-
+    const debouncedQuantity = useDebounce(quantity, 500)
 
     useContractRead({
         address: f_nftaddress,
@@ -57,12 +51,6 @@ export default function CreateNFT () {
             console.log(`Current token id is: ${data}`)
         },
     })
-
-        // args: [
-        //     (BigInt(debouncedFormData.quantity) * BigInt(10 ** 18)).toString(),
-        //     debouncedFormData2.tokenUrl,
-        //     [],
-        // ],
 
 
     const { config } = usePrepareContractWrite({
@@ -93,11 +81,18 @@ export default function CreateNFT () {
     }
 
     async function createMetadata() {
-        if (!quantity || !description || !name || !imageUrl) return
+        if (!quantity || !description || !artist || !year || !name || !imageUrl) return
         // Artist name should be added one Opensea compatiblity is reached
-        const metadata = JSON.stringify({ name, description, image: imageUrl })
+        const metadata = JSON.stringify({ 
+            name, 
+            description, 
+            image: imageUrl,
+            properties: {
+                Artist: artist,
+                Year: year
+            }
+        })
         console.log(`Metadata created: \n\n ${metadata}`);
-
         try {
             const added = await client.add(metadata);
             const url = `https://infura-ipfs.io/ipfs/${added.path}`;
@@ -125,7 +120,12 @@ export default function CreateNFT () {
                         onChange={e => setName(e.target.value)}
                     />
                     <input 
-                        placeholder="Artist Name" 
+                        placeholder="Creation Year" 
+                        className="mt-2 border rounded p-4" 
+                        onChange={e => setYear(e.target.value)}
+                    />
+                    <input 
+                        placeholder="Artist" 
                         className="mt-2 border rounded p-4" 
                         onChange={e => setArtist(e.target.value)}
                     />
