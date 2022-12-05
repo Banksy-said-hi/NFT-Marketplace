@@ -2,15 +2,20 @@ Things to think about !!!!
 
 - What are the primary and secondary color of the platform?
 - What is the name of the platform?
-- What is our NFT listing fee? ( If the owner is the only account capable of minting NFTs, we don't need to think about this issue since no other account can mint tokens  )
-- Do we certainly need Dedicated gateways ( Pinata ) for faster data fetching? Or is it unnecessary?
-- How to fetch all NFTs of an account by Alchemy od any other tool
+
 - Draw a clear roadmap of the platform's Staking capability
 - Burning capability ( What Media means by saying burning capability, It needs to be cleared that if they burn they their NFTs where the money should come from to reward them )
-- **Wagmi** for handling connect wallet button + awesome **RainbowKit** tool ( Add an icon for Polygon Mumbai network ) ( https://www.rainbowkit.com/docs/custom-chains )
-- NFT.Storage: ( https://nft.storage/docs/how-to/mint-erc-1155/ )
-- Verify your contracts ( https://hardhat.org/hardhat-runner/docs/guides/verifying )
-- Success sound alert after the nft is minted successfully
+
+- Do we certainly need Dedicated gateways ( Pinata ) for faster data fetching? Or is it unnecessary?
+- NFT.Storage: ( https://nft.storage/docs/how-to/mint-erc-1155/ ) ( Decide between infura, alchemy, nft.storage, Pinata, ... )
+
+- How to fetch all NFTs of an account by Alchemy or any other tool( Alchemy(slack), look up the available solutions ) 
+
+- **Wagmi**, **RainbowKit**
+
+- Success sound alert after the nft is minted successfully ( Bonus )
+
+- Learn how to create another branch for the repository when you want to change an important section of the app with another choice like replacing Web3Modal with Wagmi ( To prevent affecting the main app ) ( Ask Roham )
 
 ************************************************
 
