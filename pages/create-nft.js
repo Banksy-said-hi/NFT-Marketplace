@@ -29,6 +29,11 @@ export default function CreateNFT () {
 
     const [ name, setName ] = useState(null);
     const [ artist, setArtist ] = useState(null);
+    const [ field, setField] = useState(null);
+    const [ type, setType ] = useState(null);
+    const [ style, setStyle ] = useState(null);
+    const [ country, setCountry] = useState(null);
+    const [ technique, setTechnique] = useState(null);
     const [ year, setYear ] = useState(null);
     const [ description, setDescription ] = useState(null);
     const [ quantity, setQuantity ] = useState(null);
@@ -81,15 +86,20 @@ export default function CreateNFT () {
     }
 
     async function createMetadata() {
-        if (!quantity || !description || !artist || !year || !name || !imageUrl) return
+        if (!country || !type || !field || !style || !technique || !quantity || !description || !artist || !year || !name || !imageUrl) return
         // Artist name should be added one Opensea compatiblity is reached
         const metadata = JSON.stringify({ 
             name, 
             description, 
             image: imageUrl,
             properties: {
+                Field: field,
                 Artist: artist,
-                Year: year
+                Type: type,
+                Style: style,
+                Technique: technique,
+                Year: year,
+                Country: country
             }
         })
         console.log(`Metadata created: \n\n ${metadata}`);
@@ -103,11 +113,11 @@ export default function CreateNFT () {
             console.log("Error uploading file: ", error)
         }
     }   
-
+//bg-teal-50
     return (
         <div>
-            <div className="flex justify-center">
-                <div className="flex flex-col pb-12">
+            <div className="flex bg-cyan-100">
+                <div className="flex flex-col pb-12 w-1/3 mr-50 ml-10">
                     <input 
                         type="file" 
                         name="Asset" 
@@ -115,30 +125,55 @@ export default function CreateNFT () {
                         onChange={onChange}
                     />
                     <input 
-                        placeholder="Artwork Name" 
-                        className="mt-2 border rounded p-4" 
+                        placeholder="Name" 
+                        className="mt-1 border rounded p-4 h-1.5" 
                         onChange={e => setName(e.target.value)}
                     />
                     <input 
-                        placeholder="Creation Year" 
-                        className="mt-2 border rounded p-4" 
-                        onChange={e => setYear(e.target.value)}
+                        placeholder="Field" 
+                        className="mt-1 border rounded p-4 h-1.5" 
+                        onChange={e => setField(e.target.value)}
                     />
                     <input 
                         placeholder="Artist" 
-                        className="mt-2 border rounded p-4" 
+                        className="mt-1 border rounded p-4 h-1.5" 
                         onChange={e => setArtist(e.target.value)}
                     />
-                    <textarea
-                        placeholder="Artwork Description" 
-                        className="mt-2 border rounded p-4" 
-                        onChange={e => setDescription(e.target.value)}
-                    /> 
+                    <input 
+                        placeholder="Type" 
+                        className="mt-1 border rounded p-4 h-1.5" 
+                        onChange={e => setType(e.target.value)}
+                    />
+                    <input 
+                        placeholder="Style" 
+                        className="mt-1 border rounded p-4 h-1.5" 
+                        onChange={e => setStyle(e.target.value)}
+                    />
+                    <input 
+                        placeholder="Technique" 
+                        className="mt-1 border rounded p-4 h-1.5" 
+                        onChange={e => setTechnique(e.target.value)}
+                    />
+                    <input 
+                        placeholder="Year" 
+                        className="mt-1 border rounded p-4 h-1.5" 
+                        onChange={e => setYear(e.target.value)}
+                    />
+                    <input 
+                        placeholder="Country" 
+                        className="mt-1 border rounded p-4 h-1.5" 
+                        onChange={e => setCountry(e.target.value)}
+                    />
                     <input 
                         placeholder="Number of tokens" 
-                        className="mt-2 border rounded p-4" 
+                        className="mt-1 border rounded p-4 h-1.5" 
                         onChange={e => setQuantity(e.target.value)}
                     />
+                    <textarea
+                        placeholder="Description" 
+                        className="mt-1 border rounded p-4" 
+                        onChange={e => setDescription(e.target.value)}
+                    /> 
                     <button 
                         className="font-bold mt-4 mb-10 bg-blue-500 text-white rounded p-4 shadow-lg"
                         onClick={createMetadata}
@@ -159,9 +194,7 @@ export default function CreateNFT () {
                     {/* <p>{isLoading}</p>
                     <p>{isSuccess.}</p> */}
                     {/* <p>{data}</p> */}
-                    {
-                        imageUrl && ( <img className="rounded mt-4" width="250" src={imageUrl} />)
-                    }
+
                     <button 
                         className="font-bold mt-4 mb-10 bg-pink-500 text-white rounded p-4 shadow-lg" 
                         disabled={!write}
@@ -173,6 +206,11 @@ export default function CreateNFT () {
                     </button>
                     {isLoading && <div>Transaction in process</div>}
                     {isSuccess && <div>Transaction: {JSON.stringify(data)}</div>}
+                </div>
+                <div className="flex mr-10 w-2/3">
+                    {
+                        imageUrl && ( <img className="rounded-lg content-center justify-center scale-75 border-4 border-solid border-blue-500" src={imageUrl} />)
+                    }
                 </div>
             </div>
         </div>
