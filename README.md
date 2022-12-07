@@ -17,6 +17,8 @@ Things to think about !!!!
 
 - Learn how to create another branch for the repository when you want to change an important section of the app with another choice like replacing Web3Modal with Wagmi ( To prevent affecting the main app ) ( Ask Roham )
 
+- **Dynamic NFTs**
+
 ************************************************
 
 Questions ???? 
