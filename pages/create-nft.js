@@ -117,7 +117,7 @@ export default function CreateNFT () {
     return (
         <div>
             <div className="flex bg-cyan-100">
-                <div className="flex flex-col pb-12 w-1/3 mr-50 ml-10">
+                <div className="flex flex-col pb-12 w-1/3 mr-50 ml-20">
                     <input 
                         type="file" 
                         name="Asset" 
@@ -207,7 +207,7 @@ export default function CreateNFT () {
                     {isLoading && <div>Transaction in process</div>}
                     {isSuccess && <div>Transaction: {JSON.stringify(data)}</div>}
                 </div>
-                <div className="flex mr-10 w-2/3">
+                <div className="flex mx-10 w-2/3">
                     {
                         imageUrl && ( <img className="rounded-lg content-center justify-center scale-75 border-4 border-solid border-blue-500" src={imageUrl} />)
                     }
