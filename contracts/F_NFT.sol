@@ -6,14 +6,14 @@ import "@openzeppelin/contracts/token/ERC1155/extensions/ERC1155URIStorage.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/utils/Counters.sol";
 
-contract F_NFT is ERC1155, Ownable {
+contract F_NFT is ERC1155 {
     using Counters for Counters.Counter;
     Counters.Counter public tokenIds;
 
     mapping(uint256 => uint256) public idToQuantity;
     mapping(uint256 => string) private uris;
 
-    string public name = "My Beautiful NFT Generator";
+    string public name = "Maleki NFT Generator";
 
     constructor() ERC1155("") {}
 
@@ -21,7 +21,7 @@ contract F_NFT is ERC1155, Ownable {
         uint256 _amount,
         string memory _uri,
         bytes memory _data
-    ) public onlyOwner {
+    ) public {
         // TokenIds starts from 0
         uint256 newTokenId = tokenIds.current();
         _mint(msg.sender, newTokenId, _amount, _data);
