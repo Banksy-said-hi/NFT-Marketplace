@@ -19,7 +19,7 @@ Things to think about !!!!
 
 - **Dynamic NFTs**
 
-- ** Host the project on a domain to allow them mint their nft s to the polygon mainnent ** ( unstoppbale domain, technichal requirement )
+- **Host the project on a domain to allow them mint their nft s to the polygon mainnent** ( unstoppbale domain, technichal requirement )
 
 
 
