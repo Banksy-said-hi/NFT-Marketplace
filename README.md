@@ -17,10 +17,19 @@ Things to think about !!!!
 
 - Learn how to create another branch for the repository when you want to change an important section of the app with another choice like replacing Web3Modal with Wagmi ( To prevent affecting the main app ) ( Ask Roham )
 
+- **Dynamic NFTs**
+
+- **Host the project on a domain to allow them mint their nft s to the polygon mainnent** ( unstoppbale domain, technichal requirement )
+
+- **Look up disadvantages of using WAGMI as the wallet**
+
+
+
 ************************************************
 
 Questions ???? 
 
+- **What are React hooks? Try to fully grasp the concept**
 - What is http, https request?
 - What useDebounce( ) does on our script?
 - What is SDK?
