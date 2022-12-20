@@ -29,6 +29,7 @@ Things to think about !!!!
 
 Questions ???? 
 
+- **What are React hooks? Try to fully grasp the concept**
 - What is http, https request?
 - What useDebounce( ) does on our script?
 - What is SDK?
