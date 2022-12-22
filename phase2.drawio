@@ -1,71 +1,131 @@
 <mxfile host="65bd71144e">
     <diagram id="ZyWgkQTn7l_Bis8ufTQH" name="Page-1">
-        <mxGraphModel dx="1853" dy="1271" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2336" pageHeight="1654" math="0" shadow="0">
+        <mxGraphModel dx="2486" dy="1514" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2336" pageHeight="1654" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <mxCell id="2" value="SUBPHASE 0" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fontSize=25;rounded=0;shadow=1;sketch=0;glass=0;swimlaneLine=1;strokeWidth=3;" vertex="1" parent="1">
-                    <mxGeometry x="80" y="120" width="520" height="180" as="geometry"/>
+                <mxCell id="2" value="SUBPHASE 0 - Host &amp; Domain" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=80;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fontSize=30;rounded=1;shadow=1;sketch=0;glass=0;swimlaneLine=1;strokeWidth=3;fillColor=#0050ef;fontColor=#ffffff;strokeColor=#001DBC;gradientColor=none;swimlaneFillColor=default;" parent="1" vertex="1">
+                    <mxGeometry x="208" y="244" width="520" height="200" as="geometry"/>
                 </mxCell>
-                <mxCell id="3" value="Preparing the project to be hosted publicly" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=18;" vertex="1" parent="2">
-                    <mxGeometry y="30" width="520" height="30" as="geometry"/>
+                <mxCell id="3" value="Preparing the script to be hosted online" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=20;" parent="2" vertex="1">
+                    <mxGeometry y="80" width="520" height="30" as="geometry"/>
                 </mxCell>
-                <mxCell id="7" value="Some visual improvements" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=18;" vertex="1" parent="2">
-                    <mxGeometry y="60" width="520" height="30" as="geometry"/>
+                <mxCell id="45" value="Adding dropdown feature to inputs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=20;" vertex="1" parent="2">
+                    <mxGeometry y="110" width="520" height="30" as="geometry"/>
                 </mxCell>
-                <mxCell id="4" value="Hosting the project on a test domain" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=18;" vertex="1" parent="2">
-                    <mxGeometry y="90" width="520" height="30" as="geometry"/>
+                <mxCell id="7" value="Improving transaction state displaying" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=20;" parent="2" vertex="1">
+                    <mxGeometry y="140" width="520" height="30" as="geometry"/>
                 </mxCell>
-                <mxCell id="5" value="Going over the main functionalities many times to find bugs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=18;" vertex="1" parent="2">
-                    <mxGeometry y="120" width="520" height="30" as="geometry"/>
+                <mxCell id="4" value="Hosting the project on a test domain" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=20;" parent="2" vertex="1">
+                    <mxGeometry y="170" width="520" height="30" as="geometry"/>
                 </mxCell>
-                <mxCell id="6" value="Pushing updates to the live project" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=18;" vertex="1" parent="2">
-                    <mxGeometry y="150" width="520" height="30" as="geometry"/>
+                <mxCell id="8" value="SUBPHASE 1 - Balance ( LISTING )" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=80;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fontSize=30;rounded=1;shadow=1;sketch=0;glass=0;swimlaneLine=1;strokeWidth=3;fillColor=#0050ef;fontColor=#ffffff;strokeColor=#001DBC;swimlaneFillColor=default;" parent="1" vertex="1">
+                    <mxGeometry x="208" y="661" width="600" height="200" as="geometry"/>
                 </mxCell>
-                <mxCell id="8" value="SUBPHASE 1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fontSize=25;rounded=0;shadow=1;sketch=0;glass=0;swimlaneLine=1;strokeWidth=3;" vertex="1" parent="1">
-                    <mxGeometry x="760" y="120" width="520" height="180" as="geometry"/>
+                <mxCell id="12" value="Users can inspect all of their NFT s" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=20;" parent="8" vertex="1">
+                    <mxGeometry y="80" width="600" height="30" as="geometry"/>
                 </mxCell>
-                <mxCell id="9" value="Developing a section for NFT balance of each user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=18;" vertex="1" parent="8">
-                    <mxGeometry y="30" width="520" height="30" as="geometry"/>
+                <mxCell id="11" value="Showing picture and information of each owned NFT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=20;" parent="8" vertex="1">
+                    <mxGeometry y="110" width="600" height="30" as="geometry"/>
                 </mxCell>
-                <mxCell id="10" value="How many tokens does the user have minted so far?" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=18;" vertex="1" parent="8">
-                    <mxGeometry y="60" width="520" height="30" as="geometry"/>
+                <mxCell id="44" value="Each NFT can be listed for a fixed price" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=20;" vertex="1" parent="8">
+                    <mxGeometry y="140" width="600" height="30" as="geometry"/>
                 </mxCell>
-                <mxCell id="11" value="Showing picture and information of each owned NFT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=18;" vertex="1" parent="8">
-                    <mxGeometry y="90" width="520" height="30" as="geometry"/>
+                <mxCell id="13" value="Pushing updates to the online project" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=20;" parent="8" vertex="1">
+                    <mxGeometry y="170" width="600" height="30" as="geometry"/>
                 </mxCell>
-                <mxCell id="12" value="Each user can see all of his NFT s" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=18;" vertex="1" parent="8">
-                    <mxGeometry y="120" width="520" height="30" as="geometry"/>
-                </mxCell>
-                <mxCell id="13" value="Pushing the updates to the live project" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=18;" vertex="1" parent="8">
-                    <mxGeometry y="150" width="520" height="30" as="geometry"/>
-                </mxCell>
-                <mxCell id="14" style="edgeStyle=none;html=1;fontSize=20;" edge="1" parent="1" source="7" target="10">
+                <mxCell id="68" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;strokeWidth=3;" edge="1" parent="1" source="16" target="66">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="16" value="SUBPHASE 2" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fontSize=25;rounded=0;shadow=1;sketch=0;glass=0;swimlaneLine=1;strokeWidth=3;" vertex="1" parent="1">
-                    <mxGeometry x="1440" y="120" width="520" height="150" as="geometry"/>
+                <mxCell id="16" value="SUBPHASE 2 - Gallery ( BUYING )" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=80;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fontSize=30;rounded=1;shadow=1;sketch=0;glass=0;swimlaneLine=1;strokeWidth=3;fillColor=#0050ef;fontColor=#ffffff;strokeColor=#001DBC;swimlaneFillColor=default;" parent="1" vertex="1">
+                    <mxGeometry x="208" y="1134" width="604" height="200" as="geometry"/>
                 </mxCell>
-                <mxCell id="17" value="Developing a section for showing for sale NFTs " style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=18;" vertex="1" parent="16">
-                    <mxGeometry y="30" width="520" height="30" as="geometry"/>
+                <mxCell id="17" value="Developing a section for showing &quot;FOR SALE&quot; NFTs " style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=20;" parent="16" vertex="1">
+                    <mxGeometry y="80" width="604" height="30" as="geometry"/>
                 </mxCell>
-                <mxCell id="18" value="Showing essential information about each listed NFT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=18;" vertex="1" parent="16">
-                    <mxGeometry y="60" width="520" height="30" as="geometry"/>
+                <mxCell id="18" value="Showing essential information about each listed NFT" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=20;" parent="16" vertex="1">
+                    <mxGeometry y="110" width="604" height="30" as="geometry"/>
                 </mxCell>
-                <mxCell id="25" value="Each NFT can be bought for a fixed price" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=18;" vertex="1" parent="16">
-                    <mxGeometry y="90" width="520" height="30" as="geometry"/>
+                <mxCell id="25" value="Each NFT can be bought for a fixed price" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=20;" parent="16" vertex="1">
+                    <mxGeometry y="140" width="604" height="30" as="geometry"/>
                 </mxCell>
-                <mxCell id="19" value="Pushing the updates to the live project" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=18;" vertex="1" parent="16">
-                    <mxGeometry y="120" width="520" height="30" as="geometry"/>
+                <mxCell id="19" value="Pushing the updates to the online project" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;fontSize=20;" parent="16" vertex="1">
+                    <mxGeometry y="170" width="604" height="30" as="geometry"/>
                 </mxCell>
-                <mxCell id="22" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=20;" edge="1" parent="1" source="10" target="18">
+                <mxCell id="31" value="&lt;font style=&quot;font-size: 27px;&quot;&gt;45 hours&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fontSize=27;fillColor=#1ba1e2;fontColor=#ffffff;strokeColor=#006EAF;" vertex="1" parent="1">
+                    <mxGeometry x="738" y="254" width="160" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="49" value="&lt;font style=&quot;font-size: 27px;&quot;&gt;12 days&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fontSize=27;fillColor=#1ba1e2;fontColor=#ffffff;strokeColor=#006EAF;" vertex="1" parent="1">
+                    <mxGeometry x="738" y="354" width="160" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="50" style="edgeStyle=none;html=1;fontSize=12;strokeWidth=3;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.656;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="3" target="51">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="1248" y="339" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="53" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;strokeWidth=3;" edge="1" parent="1" source="51" target="52">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="29" value="&lt;span&gt;&lt;font style=&quot;font-size: 15px&quot;&gt;Once this section is completed, there is seperate page for showing all of the NFTs owned by the logged in user. Also, they can list any NFT they want&lt;/font&gt;&lt;/span&gt;" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;rounded=0;shadow=1;glass=0;sketch=0;fontSize=18;strokeWidth=3;" vertex="1" parent="1">
-                    <mxGeometry x="745" y="350" width="550" height="100" as="geometry"/>
+                <mxCell id="51" value="Payment" style="rounded=1;whiteSpace=wrap;html=1;fontSize=22;fillColor=#008a00;fontColor=#ffffff;strokeColor=#005700;" vertex="1" parent="1">
+                    <mxGeometry x="1208" y="304" width="200" height="80" as="geometry"/>
                 </mxCell>
-                <mxCell id="30" value="&lt;span&gt;&lt;font style=&quot;font-size: 15px&quot;&gt;Once this section is completed, there is seperate page for showing all of the for sale NFTs. They can be bought by the logged in user, resulting in moving the target NFT on his balance section&lt;/font&gt;&lt;/span&gt;" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;rounded=0;shadow=1;glass=0;sketch=0;fontSize=18;strokeWidth=3;" vertex="1" parent="1">
-                    <mxGeometry x="1425" y="320" width="550" height="100" as="geometry"/>
+                <mxCell id="69" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=30;strokeWidth=3;" edge="1" parent="1" source="52">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="207" y="784" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="2208" y="544"/>
+                            <mxPoint x="128" y="544"/>
+                            <mxPoint x="128" y="784"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="52" value="Uploading the developed code to the shared repository" style="rounded=1;whiteSpace=wrap;html=1;fontSize=22;fillColor=#0050ef;fontColor=#ffffff;strokeColor=#001DBC;" vertex="1" parent="1">
+                    <mxGeometry x="1648" y="304" width="560" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="54" value="&lt;font style=&quot;font-size: 27px;&quot;&gt;80 hours&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fontSize=27;fillColor=#1ba1e2;fontColor=#ffffff;strokeColor=#006EAF;" vertex="1" parent="1">
+                    <mxGeometry x="818" y="670" width="160" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="55" value="&lt;font style=&quot;font-size: 27px;&quot;&gt;14 days&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fontSize=27;fillColor=#1ba1e2;fontColor=#ffffff;strokeColor=#006EAF;" vertex="1" parent="1">
+                    <mxGeometry x="818" y="771" width="160" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="56" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;strokeWidth=3;" edge="1" parent="1" source="57" target="58">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="57" value="Payment" style="rounded=1;whiteSpace=wrap;html=1;fontSize=22;fillColor=#008a00;fontColor=#ffffff;strokeColor=#005700;" vertex="1" parent="1">
+                    <mxGeometry x="1218" y="721" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="71" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=30;strokeWidth=3;" edge="1" parent="1" source="58">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="208" y="1264" as="targetPoint"/>
+                        <Array as="points">
+                            <mxPoint x="2208" y="1014"/>
+                            <mxPoint x="128" y="1014"/>
+                            <mxPoint x="128" y="1264"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="58" value="Uploading the developed code to the shared repository" style="rounded=1;whiteSpace=wrap;html=1;fontSize=22;fillColor=#0050ef;fontColor=#ffffff;strokeColor=#001DBC;" vertex="1" parent="1">
+                    <mxGeometry x="1648" y="721" width="560" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="61" style="edgeStyle=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;strokeWidth=3;" edge="1" parent="1" target="57">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="810" y="761" as="sourcePoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="63" value="&lt;font style=&quot;font-size: 27px;&quot;&gt;80 hours&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fontSize=27;fillColor=#1ba1e2;fontColor=#ffffff;strokeColor=#006EAF;" vertex="1" parent="1">
+                    <mxGeometry x="822" y="1144" width="160" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="64" value="&lt;font style=&quot;font-size: 27px;&quot;&gt;14 days&lt;/font&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fontSize=27;fillColor=#1ba1e2;fontColor=#ffffff;strokeColor=#006EAF;" vertex="1" parent="1">
+                    <mxGeometry x="824" y="1244" width="160" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="65" style="edgeStyle=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;strokeWidth=3;" edge="1" parent="1" source="66" target="67">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="66" value="Payment" style="rounded=1;whiteSpace=wrap;html=1;fontSize=22;fillColor=#008a00;fontColor=#ffffff;strokeColor=#005700;" vertex="1" parent="1">
+                    <mxGeometry x="1218" y="1194" width="200" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="67" value="Uploading the developed code to the shared repository" style="rounded=1;whiteSpace=wrap;html=1;fontSize=22;fillColor=#0050ef;fontColor=#ffffff;strokeColor=#001DBC;" vertex="1" parent="1">
+                    <mxGeometry x="1648" y="1194" width="560" height="80" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>
