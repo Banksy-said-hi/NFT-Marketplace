@@ -23,8 +23,7 @@ Things to think about !!!!
 
 - **Look up disadvantages of using WAGMI as the wallet**
 
-
-
+- Learn how to use **Flowbite** in your script
 ************************************************
 
 Questions ???? 
