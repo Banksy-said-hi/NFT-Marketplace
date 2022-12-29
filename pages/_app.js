@@ -40,7 +40,7 @@ function MyApp({ Component, pageProps }) {
     <WagmiConfig client={wagmiClient}>
       <RainbowKitProvider chains={chains}>
         <nav className="border-b p-6 bg-cyan-400">
-          <p className="text-5xl text-white-40">MVP</p>
+          <p className="text-5xl text-white-40">خواسته</p>
           <div className="flex mt-5">
             <div className="grow flex">
               <Link href="/" className="mr-12 text-cyan-100 hover:text-blue-600">
@@ -48,6 +48,9 @@ function MyApp({ Component, pageProps }) {
               </Link>
               <Link href="/create-nft" className="mr-12 text-cyan-100 hover:text-blue-600">
                 Create your NFT
+              </Link>
+              <Link href="/test" className="mr-12 text-cyan-100 hover:text-blue-600">
+                Test
               </Link>
             </div>
             <ConnectButton className="grow-0" chainStatus="name" accountStatus="full" />

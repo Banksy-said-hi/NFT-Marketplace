@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
+import { Listbox, Transition } from '@headlessui/react';
+import { CheckIcon, ChevronUpDownIcon } from '@heroicons/react/20/solid'
 import { create } from 'ipfs-http-client';
 import { useDebounce } from 'use-debounce'
-import { useContractRead, useContractWrite, usePrepareContractWrite, useWaitForTransaction } from 'wagmi'
-// import { ethers } from "ethers";
-// import { useRouter } from "next/router";
+import { useContractRead, useContractWrite, usePrepareContractWrite, useWaitForTransaction } from 'wagmi';
+
 
 
 import { f_nftaddress } from "../config";
@@ -25,12 +26,19 @@ const client = create({
     },
 });
 
+const fields = [
+    { name: 'Painting' },
+    { name: 'Sculpture' },
+    { name: 'Photography' },
+]
+
 export default function CreateNFT () {
+
+    const [ field, setField ] = useState("Field");
+    const [ type, setType ] = useState("Type");
 
     const [ name, setName ] = useState(null);
     const [ artist, setArtist ] = useState(null);
-    const [ field, setField] = useState(null);
-    const [ type, setType ] = useState(null);
     const [ style, setStyle ] = useState(null);
     const [ country, setCountry] = useState(null);
     const [ technique, setTechnique] = useState(null);
@@ -87,17 +95,16 @@ export default function CreateNFT () {
 
     async function createMetadata() {
         if (!country || !type || !field || !style || !technique || !quantity || !description || !artist || !year || !name || !imageUrl) return
-        // Artist name should be added one Opensea compatiblity is reached
         const metadata = JSON.stringify({ 
             name, 
             description, 
             image: imageUrl,
             properties: {
-                Field: field,
+                Field: field.name,
+                Technique: technique.name,
+                Type: type.name,
+                Style: style.name,
                 Artist: artist,
-                Type: type,
-                Style: style,
-                Technique: technique,
                 Year: year,
                 Country: country
             }
@@ -113,11 +120,14 @@ export default function CreateNFT () {
             console.log("Error uploading file: ", error)
         }
     }   
-//bg-teal-50
+
+
+
     return (
         <div>
+            <p>{field.name}</p>
             <div className="flex bg-cyan-100">
-                <div className="flex flex-col pb-12 w-1/3 mr-50 ml-20">
+                <div className="flex flex-col ml-10">
                     <input 
                         type="file" 
                         name="Asset" 
@@ -126,19 +136,76 @@ export default function CreateNFT () {
                     />
                     <input 
                         placeholder="Name" 
-                        className="mt-1 border rounded p-4 h-1.5" 
+                        className="mt-1 widthborder rounded p-4 h-1.5" 
                         onChange={e => setName(e.target.value)}
-                    />
-                    <input 
-                        placeholder="Field" 
-                        className="mt-1 border rounded p-4 h-1.5" 
-                        onChange={e => setField(e.target.value)}
                     />
                     <input 
                         placeholder="Artist" 
                         className="mt-1 border rounded p-4 h-1.5" 
                         onChange={e => setArtist(e.target.value)}
                     />
+                    <input 
+                        placeholder="Year" 
+                        className="mt-1 border rounded p-4 h-1.5" 
+                        onChange={e => setYear(e.target.value)}
+                    />
+                    <input 
+                        placeholder="Country" 
+                        className="mt-1 border rounded p-4 h-1.5" 
+                        onChange={e => setCountry(e.target.value)}
+                    />
+
+                    <Listbox value={field} onChange={setField}>
+                        <div className="relative my-3">
+                            <Listbox.Label className="mx-5">Field</Listbox.Label>
+                            <Listbox.Button className="relative w-3/4 cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
+                                <span className="block truncate">{field.name}</span>
+                                <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+                                    <ChevronUpDownIcon
+                                        className="h-5 w-5 text-gray-400"
+                                        aria-hidden="true"
+                                    />
+                                </span>
+                            </Listbox.Button>
+                            <Transition
+                                as={Fragment}
+                                leave="transition ease-in duration-100"
+                                leaveFrom="opacity-100"
+                                leaveTo="opacity-0"
+                            >
+                                <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+                                    {fields.map((field, fieldIdx) => (
+                                        <Listbox.Option
+                                        key={fieldIdx}
+                                        className={({ active }) =>
+                                            `relative cursor-default select-none py-2 pl-10 pr-4 ${
+                                            active ? 'bg-amber-100 text-amber-900' : 'text-gray-900'
+                                            }`
+                                        }
+                                        value={field}
+                                        >
+                                        {({ selected }) => (
+                                            <>
+                                            <span
+                                                className={`block truncate ${
+                                                selected ? 'font-medium' : 'font-normal'
+                                                }`}
+                                            >
+                                                {field.name}
+                                            </span>
+                                            {selected ? (
+                                                <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600">
+                                                <CheckIcon className="h-5 w-5" aria-hidden="true" />
+                                                </span>
+                                            ) : null}
+                                            </>
+                                        )}
+                                        </Listbox.Option>
+                                    ))}
+                                </Listbox.Options>
+                            </Transition>
+                        </div>
+                    </Listbox>
                     <input 
                         placeholder="Type" 
                         className="mt-1 border rounded p-4 h-1.5" 
@@ -154,16 +221,8 @@ export default function CreateNFT () {
                         className="mt-1 border rounded p-4 h-1.5" 
                         onChange={e => setTechnique(e.target.value)}
                     />
-                    <input 
-                        placeholder="Year" 
-                        className="mt-1 border rounded p-4 h-1.5" 
-                        onChange={e => setYear(e.target.value)}
-                    />
-                    <input 
-                        placeholder="Country" 
-                        className="mt-1 border rounded p-4 h-1.5" 
-                        onChange={e => setCountry(e.target.value)}
-                    />
+
+
                     <input 
                         placeholder="Number of tokens" 
                         className="mt-1 border rounded p-4 h-1.5" 
@@ -207,11 +266,11 @@ export default function CreateNFT () {
                     {isLoading && <div>Transaction in process</div>}
                     {isSuccess && <div>Transaction: {JSON.stringify(data)}</div>}
                 </div>
-                <div className="flex mx-10 w-2/3">
+                {/* <div className="flex mx-10 w-2/3">
                     {
                         imageUrl && ( <img className="rounded-lg content-center justify-center scale-75 border-4 border-solid border-blue-500" src={imageUrl} />)
                     }
-                </div>
+                </div> */}
             </div>
         </div>
     )
