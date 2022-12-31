@@ -5,8 +5,6 @@ import { create } from 'ipfs-http-client';
 import { useDebounce } from 'use-debounce'
 import { useContractRead, useContractWrite, usePrepareContractWrite, useWaitForTransaction } from 'wagmi';
 
-
-
 import { f_nftaddress } from "../config";
 
 import F_NFT from "../artifacts/contracts/F_NFT.sol/F_NFT.json";
@@ -32,10 +30,30 @@ const fields = [
     { name: 'Photography' },
 ]
 
+const painting_Types = [
+    { name: 'Portrait Painting'},
+    { name: 'Landscape Painting'},
+    { name: 'Still Life'},
+    { name: 'Abstract Painting'},
+    { name: 'History Painting'},
+    { name: 'Religious Painting'},
+    { name: 'Allegory Painting'},
+] 
+
+const photography_Types = [
+    { name: 'Landscape Photography'},
+    { name: 'Portrait Photography'},
+    { name: 'Documentary Photography'},
+    { name: 'Street Photography'},
+    { name: 'Still Life Photography'},
+    { name: 'Abstract Photography'},
+    { name: 'Surreal Photography'},
+] 
+
 export default function CreateNFT () {
 
-    const [ field, setField ] = useState("Field");
-    const [ type, setType ] = useState("Type");
+    const [ field, setField ] = useState("Not Selected");
+    const [ type, setType ] = useState("Not Selected");
 
     const [ name, setName ] = useState(null);
     const [ artist, setArtist ] = useState(null);
@@ -101,9 +119,9 @@ export default function CreateNFT () {
             image: imageUrl,
             properties: {
                 Field: field.name,
-                Technique: technique.name,
+                Technique: technique,
                 Type: type.name,
-                Style: style.name,
+                Style: style,
                 Artist: artist,
                 Year: year,
                 Country: country
@@ -125,7 +143,8 @@ export default function CreateNFT () {
 
     return (
         <div>
-            <p>{field.name}</p>
+            <p>Selected field: {field.name}</p>
+            <p>Selected type: {type.name}</p>
             <div className="flex bg-cyan-100">
                 <div className="flex flex-col ml-10">
                     <input 
@@ -154,6 +173,11 @@ export default function CreateNFT () {
                         className="mt-1 border rounded p-4 h-1.5" 
                         onChange={e => setCountry(e.target.value)}
                     />
+                    <input 
+                        placeholder="Number of tokens" 
+                        className="mt-1 border rounded p-4 h-1.5" 
+                        onChange={e => setQuantity(e.target.value)}
+                    />
 
                     <Listbox value={field} onChange={setField}>
                         <div className="relative my-3">
@@ -161,18 +185,10 @@ export default function CreateNFT () {
                             <Listbox.Button className="relative w-3/4 cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
                                 <span className="block truncate">{field.name}</span>
                                 <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-                                    <ChevronUpDownIcon
-                                        className="h-5 w-5 text-gray-400"
-                                        aria-hidden="true"
-                                    />
+                                    <ChevronUpDownIcon className="h-5 w-5 text-gray-400" aria-hidden="true"/>
                                 </span>
                             </Listbox.Button>
-                            <Transition
-                                as={Fragment}
-                                leave="transition ease-in duration-100"
-                                leaveFrom="opacity-100"
-                                leaveTo="opacity-0"
-                            >
+                            <Transition as={Fragment} leave="transition ease-in duration-100" leaveFrom="opacity-100" leaveTo="opacity-0">
                                 <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
                                     {fields.map((field, fieldIdx) => (
                                         <Listbox.Option
@@ -206,11 +222,64 @@ export default function CreateNFT () {
                             </Transition>
                         </div>
                     </Listbox>
-                    <input 
-                        placeholder="Type" 
-                        className="mt-1 border rounded p-4 h-1.5" 
-                        onChange={e => setType(e.target.value)}
-                    />
+
+                    {field.name == "Sculpture" && <input placeholder="Type" className="mt-1 border rounded p-4 h-1.5" onChange={e => setType(e.target.value)}/>}
+
+                    {field.name == "Photography" &&
+                    <Listbox value={type} onChange={setType}>
+                        <div className="relative my-3">
+                            <Listbox.Label className="mx-5">Type</Listbox.Label>
+                            <Listbox.Button className="relative w-3/4 cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
+                                <span className="block truncate">{type.name}</span>
+                                <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+                                    <ChevronUpDownIcon
+                                        className="h-5 w-5 text-gray-400"
+                                        aria-hidden="true"
+                                    />
+                                </span>
+                            </Listbox.Button>
+                            <Transition
+                                as={Fragment}
+                                leave="transition ease-in duration-100"
+                                leaveFrom="opacity-100"
+                                leaveTo="opacity-0"
+                            >
+                                <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+                                    {photography_Types.map((type, typeIdx) => (
+                                        <Listbox.Option
+                                        key={typeIdx}
+                                        className={({ active }) =>
+                                            `relative cursor-default select-none py-2 pl-10 pr-4 ${
+                                            active ? 'bg-amber-100 text-amber-900' : 'text-gray-900'
+                                            }`
+                                        }
+                                        value={type}
+                                        >
+                                        {({ selected }) => (
+                                            <>
+                                            <span
+                                                className={`block truncate ${
+                                                selected ? 'font-medium' : 'font-normal'
+                                                }`}
+                                            >
+                                                {type.name}
+                                            </span>
+                                            {selected ? (
+                                                <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600">
+                                                <CheckIcon className="h-5 w-5" aria-hidden="true" />
+                                                </span>
+                                            ) : null}
+                                            </>
+                                        )}
+                                        </Listbox.Option>
+                                    ))}
+                                </Listbox.Options>
+                            </Transition>
+                        </div>
+                    </Listbox>
+                    }
+
+
                     <input 
                         placeholder="Style" 
                         className="mt-1 border rounded p-4 h-1.5" 
@@ -223,11 +292,7 @@ export default function CreateNFT () {
                     />
 
 
-                    <input 
-                        placeholder="Number of tokens" 
-                        className="mt-1 border rounded p-4 h-1.5" 
-                        onChange={e => setQuantity(e.target.value)}
-                    />
+
                     <textarea
                         placeholder="Description" 
                         className="mt-1 border rounded p-4" 
@@ -239,20 +304,6 @@ export default function CreateNFT () {
                     >
                         {metadataButton}
                     </button>
-                    {/* <input 
-                        placeholder="Quantity" 
-                        className="mt-2 border rounded p-4" 
-                        onChange={e => updateFormInput({ ...formInput, quantity: e.target.value })}
-                    />
-
-                    {/* <button
-                        onClick={createMetadata}
-                        className="font-bold mt-4 mb-10 bg-pink-500 text-white rounded p-4 shadow-lg">Mint {formInput.quantity} Token
-                    </button> */}
-                    {/* <button className="font-bold mt-4 mb-10 bg-blue-500 text-white rounded p-4 shadow-lg" disabled={!write} onClick={() => write?.()}>Mint</button> */}
-                    {/* <p>{isLoading}</p>
-                    <p>{isSuccess.}</p> */}
-                    {/* <p>{data}</p> */}
 
                     <button 
                         className="font-bold mt-4 mb-10 bg-pink-500 text-white rounded p-4 shadow-lg" 
