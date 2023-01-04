@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useState } from "react";
-import { Listbox, Transition } from '@headlessui/react';
+import { Listbox, Transition, Dialog } from '@headlessui/react';
 import { CheckIcon, ChevronUpDownIcon } from '@heroicons/react/20/solid'
 import { create } from 'ipfs-http-client';
 import { useDebounce } from 'use-debounce'
@@ -88,10 +88,10 @@ const photography_Types = [
 
 export default function CreateNFT () {
 
-    const [ field, setField ] = useState("Not Selected");
-    const [ type, setType ] = useState("Not Selected");
-    const [ style, setStyle ] = useState("Not Selected");
-    const [ technique, setTechnique] = useState("Not Selected");
+    const [ field, setField ] = useState({ name: 'Choose Field' });
+    const [ type, setType ] = useState({ name: 'Choose Type' });
+    const [ style, setStyle ] = useState({ name: 'Choose Style' });
+    const [ technique, setTechnique] = useState({ name: 'Choose Technique' });
 
     const [ name, setName ] = useState(null);
     const [ artist, setArtist ] = useState(null);
@@ -103,9 +103,19 @@ export default function CreateNFT () {
     const [ imageUrl, setImageUrl ] = useState(null);
     const [ tokenUrl, setTokenUrl ] = useState(null);
 
-    const [ metadataButton, setMetadataButton ] = useState("Create Metadata");
+    const [ mintButton, setMintButton ] = useState("Mint");
+
+    const [isOpen, setIsOpen] = useState(false)
 
     const debouncedQuantity = useDebounce(quantity, 500)
+
+    function closeModal() {
+        setIsOpen(false)
+    }
+    
+    function openModal() {
+        setIsOpen(true)
+    }
 
     useContractRead({
         address: f_nftaddress,
@@ -146,18 +156,20 @@ export default function CreateNFT () {
             console.log(e);
         }
     }
-
+    // Create metadata button does not work
+    // Return statements should be more precise for existense check
+    // After the createmetadata button is clicked, It should be checked that whether jpeg file and all other information are provided
     async function createMetadata() {
-        if (!country || !type || !field || !style || !technique || !quantity || !description || !artist || !year || !name || !imageUrl) return
+        // if (!country || !type || !field || !style || !technique || !quantity || !description || !artist || !year || !name || !imageUrl) return
         const metadata = JSON.stringify({ 
             name, 
             description, 
             image: imageUrl,
             properties: {
                 Field: field.name,
-                Technique: technique,
+                Technique: technique.name,
                 Type: type.name,
-                Style: style,
+                Style: style.name,
                 Artist: artist,
                 Year: year,
                 Country: country
@@ -169,9 +181,11 @@ export default function CreateNFT () {
             const url = `https://infura-ipfs.io/ipfs/${added.path}`;
             setTokenUrl(url);
             console.log(`Token URL: \n\n ${url}`);
-            setMetadataButton("Metadata created! Now mint")
+            console.log("Metadata created! Minting...")
+            write()
+            console.log("Successfully minted!")
         } catch (error) {
-            console.log("Error uploading file: ", error)
+            console.log("Error happened: ", error)
         }
     }   
 
@@ -179,46 +193,32 @@ export default function CreateNFT () {
 
     return (
         <div>
-            <p>Selected field: {field.name}</p>
-            <p>Selected type: {type.name}</p>
             <div className="flex bg-cyan-100">
-                <div className="flex flex-col ml-10">
-                    <input 
-                        type="file" 
-                        name="Asset" 
-                        className="mt-20" 
-                        onChange={onChange}
-                    />
+                <div className="flex flex-col ml-10 mr-5 my-10 w-3/5">
                     <input 
                         placeholder="Name" 
-                        className="mt-1 widthborder rounded p-4 h-1.5" 
+                        className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300" 
                         onChange={e => setName(e.target.value)}
                     />
                     <input 
                         placeholder="Artist" 
-                        className="mt-1 border rounded p-4 h-1.5" 
+                        className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300" 
                         onChange={e => setArtist(e.target.value)}
                     />
                     <input 
                         placeholder="Year" 
-                        className="mt-1 border rounded p-4 h-1.5" 
+                        className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300" 
                         onChange={e => setYear(e.target.value)}
                     />
                     <input 
                         placeholder="Country" 
-                        className="mt-1 border rounded p-4 h-1.5" 
+                        className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300" 
                         onChange={e => setCountry(e.target.value)}
-                    />
-                    <input 
-                        placeholder="Number of tokens" 
-                        className="mt-1 border rounded p-4 h-1.5" 
-                        onChange={e => setQuantity(e.target.value)}
                     />
 
                     <Listbox value={field} onChange={setField}>
-                        <div className="relative my-3">
-                            <Listbox.Label className="mx-5">Field</Listbox.Label>
-                            <Listbox.Button className="relative w-3/4 cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
+                        <div className="relative my-1">
+                            <Listbox.Button className="relative cursor-default w-full rounded-lg bg-white py-2 pl-3 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
                                 <span className="block truncate">{field.name}</span>
                                 <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
                                     <ChevronUpDownIcon className="h-5 w-5 text-gray-400" aria-hidden="true"/>
@@ -262,9 +262,8 @@ export default function CreateNFT () {
                     {field.name == "Painting" && 
                     <div>
                         <Listbox value={type} onChange={setType}>
-                        <div className="relative my-3">
-                            <Listbox.Label className="mx-5">Type</Listbox.Label>
-                            <Listbox.Button className="relative w-3/4 cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
+                        <div className="relative my-1">
+                            <Listbox.Button className="relative w-full cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
                                 <span className="block truncate">{type.name}</span>
                                 <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
                                     <ChevronUpDownIcon
@@ -314,8 +313,7 @@ export default function CreateNFT () {
                         </Listbox>
                         <Listbox value={style} onChange={setStyle}>
                             <div className="relative my-3">
-                                <Listbox.Label className="mx-5">Style</Listbox.Label>
-                                <Listbox.Button className="relative w-3/4 cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
+                                <Listbox.Button className="relative w-full cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
                                     <span className="block truncate">{style.name}</span>
                                     <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
                                         <ChevronUpDownIcon
@@ -365,8 +363,7 @@ export default function CreateNFT () {
                         </Listbox>
                         <Listbox value={technique} onChange={setTechnique}>
                             <div className="relative my-3">
-                                <Listbox.Label className="mx-5">Technique</Listbox.Label>
-                                <Listbox.Button className="relative w-3/4 cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
+                                <Listbox.Button className="relative w-full cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
                                     <span className="block truncate">{technique.name}</span>
                                     <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
                                         <ChevronUpDownIcon
@@ -422,8 +419,7 @@ export default function CreateNFT () {
                     {field.name == "Photography" &&
                     <Listbox value={type} onChange={setType}>
                         <div className="relative my-3">
-                            <Listbox.Label className="mx-5">Type</Listbox.Label>
-                            <Listbox.Button className="relative w-3/4 cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
+                            <Listbox.Button className="relative w-full cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
                                 <span className="block truncate">{type.name}</span>
                                 <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
                                     <ChevronUpDownIcon
@@ -473,50 +469,113 @@ export default function CreateNFT () {
                     </Listbox>
                     }
 
-
-                    {/* <input 
-                        placeholder="Style" 
-                        className="mt-1 border rounded p-4 h-1.5" 
-                        onChange={e => setStyle(e.target.value)}
-                    />
-                    <input 
-                        placeholder="Technique" 
-                        className="mt-1 border rounded p-4 h-1.5" 
-                        onChange={e => setTechnique(e.target.value)}
-                    /> */}
-
-
-
                     <textarea
                         placeholder="Description" 
-                        className="mt-1 border rounded p-4" 
+                        className="mt-1 border rounded p-3 ring-1 ring-blue-300" 
                         onChange={e => setDescription(e.target.value)}
                     /> 
+
+                    <input 
+                        placeholder="Number of tokens" 
+                        className="my-4 border rounded p-3 h-1.5 ring-1 ring-blue-300" 
+                        onChange={e => setQuantity(e.target.value)}
+                    />          
                     <button 
-                        className="font-bold mt-4 mb-10 bg-blue-500 text-white rounded p-4 shadow-lg"
+                        className="text-white text-lg bg-gradient-to-br my-10 w-full from-green-400 to-blue-600 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-green-200 dark:focus:ring-green-800 font-medium rounded-lg px-5 py-2.5 text-center"
                         onClick={createMetadata}
                     >
-                        {metadataButton}
+                        {mintButton}
                     </button>
 
-                    <button 
+                    {/* <button onClick={(e) => {
+                        e.preventDefault()
+                        write?.() 
+                        }}>
+                        Mint
+                    </button> */}
+                    {/* <button 
                         className="font-bold mt-4 mb-10 bg-pink-500 text-white rounded p-4 shadow-lg" 
-                        disabled={!write}
+                        // disabled={!write}
                         onClick={(e) => {
                             e.preventDefault()
                             write?.()
                         }}>
                         Mint
-                    </button>
-                    {isLoading && <div>Transaction in process</div>}
+                    </button> */}
+                    {isLoading && <div class="p-4 mb-4 text-green-700 bg-green-100 rounded-lg dark:bg-gray-800 dark:text-green-400" role="alert"><span class="font-medium">Please be patient!</span> Your transaction is in process ...</div> }
+                    {/* <div>Transaction in process</div>} */}
                     {isSuccess && <div>Transaction: {JSON.stringify(data)}</div>}
+                    {/* <h2>{data}</h2> */}
                 </div>
-                {/* <div className="flex mx-10 w-2/3">
-                    {
-                        imageUrl && ( <img className="rounded-lg content-center justify-center scale-75 border-4 border-solid border-blue-500" src={imageUrl} />)
-                    }
-                </div> */}
+                
+                {
+                imageUrl ? <img className="rounded mr-10 ml-5 my-10 w-full h-auto content-center justify-center scale-down-50" src={imageUrl}/> : 
+                <div className="flex items-center justify-center ml-5 mr-10 my-10 w-full">
+                    <label className="flex flex-col items-center justify-center h-screen w-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600">
+                        <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                            <svg aria-hidden="true" className="w-10 h-10 mb-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                            <p className="mb-2 text-sm text-gray-500 dark:text-gray-400"><span className="font-semibold">Click to upload</span> or drag and drop</p>
+                            <p className="text-xs text-gray-500 dark:text-gray-400">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
+                        </div>
+                        <input id="dropzone-file" type="file" className="hidden" onChange={onChange}/>
+                    </label>
+                </div>
+                }
+
+                {/* <Transition appear show={isOpen} as={Fragment}>
+                    <Dialog as="div" className="relative z-10" onClose={closeModal}>
+                        <Transition.Child
+                            as={Fragment}
+                            enter="ease-out duration-300"
+                            enterFrom="opacity-0"
+                            enterTo="opacity-100"
+                            leave="ease-in duration-200"
+                            leaveFrom="opacity-100"
+                            leaveTo="opacity-0"
+                        >
+                <div className="fixed inset-0 bg-black bg-opacity-25" />
+                    </Transition.Child>
+                <div className="fixed inset-0 overflow-y-auto">
+
+                <div className="flex min-h-full items-center justify-center p-4 text-center">
+                    <Transition.Child
+                        as={Fragment}
+                        enter="ease-out duration-300"
+                        enterFrom="opacity-0 scale-95"
+                        enterTo="opacity-100 scale-100"
+                        leave="ease-in duration-200"
+                        leaveFrom="opacity-100 scale-100"
+                        leaveTo="opacity-0 scale-95"
+                    >
+                <Dialog.Panel className="w-full max-w-md transform overflow-hidden rounded-2xl bg-white p-6 text-left align-middle shadow-xl transition-all">
+                    <Dialog.Title
+                        as="h3"
+                        className="text-lg font-medium leading-6 text-gray-900"
+                    >
+                    Minting successful
+                </Dialog.Title>
+                <div className="mt-2">
+                    <p className="text-sm text-gray-500">
+                        Yout transaction has been completed. Thanks for your patience!
+                    </p>
+                </div>
+
+                <div className="mt-4">
+                    <button
+                      type="button"
+                      className="inline-flex justify-center rounded-md border border-transparent bg-blue-100 px-4 py-2 text-sm font-medium text-blue-900 hover:bg-blue-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                      onClick={closeModal}
+                    >
+                      Got it, thanks!
+                    </button>
+                </div>
+                </Dialog.Panel>
+              </Transition.Child>
             </div>
+          </div>
+        </Dialog>
+      </Transition> */}
         </div>
+    </div>
     )
 }
