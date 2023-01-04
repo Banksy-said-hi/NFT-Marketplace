@@ -1,8 +1,11 @@
 import { ethers } from "ethers";
 import { useConnect, useDisconnect, useAccount } from "wagmi";
 import { useRouter } from "next/router";
-import { useEffect } from "react";
+import { useState } from "react";
+import { useContractRead, useContractWrite, usePrepareContractWrite, useWaitForTransaction } from 'wagmi';
 
+import { f_nftaddress } from "../config";
+import F_NFT from "../artifacts/contracts/F_NFT.sol/F_NFT.json";
 
 // import { useState, useEffect } from "react";
 // import axios from "axios";
@@ -16,9 +19,25 @@ import Market from "../artifacts/contracts/NFTMarket.sol/NFTMarket.json";
 
 
 export default function Home() {
+
+  const [mintedTokens, setMintedTokens] = useState(null);
+
+  useContractRead({
+    address: f_nftaddress,
+    abi: F_NFT.abi,
+    functionName: 'tokenIds',
+    onError(error) {
+        console.log('Error', error)
+    },
+    onSettled(data, error) {
+        console.log(`Current token id is: ${data}`)
+        setMintedTokens(data.toNumber());
+    },
+  })
+
   return (
     <div>
-      Hello World
+      <h1 className="grid place-items-center h-full text-5xl my-20 py-10"><b>{mintedTokens}</b> NFTs have been created so far</h1>
     </div>
   );
 }
