@@ -12,11 +12,6 @@ import F_NFT from "../artifacts/contracts/F_NFT.sol/F_NFT.json";
 // import Web3Modal from "web3modal";
 // import { useConnected, ConnectButton, useConnectModal } from '@web3modal/react'
 
-import { nftaddress, nftmarketaddress } from "../config";
-
-import NFT from "../artifacts/contracts/NFT.sol/NFT.json";
-import Market from "../artifacts/contracts/NFTMarket.sol/NFTMarket.json";
-
 
 export default function Home() {
 
