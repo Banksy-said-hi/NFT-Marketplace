@@ -106,17 +106,7 @@ export default function CreateNFT () {
     const [ minting, setMinting ] = useState(false);
     const [ hintMessage, setHintMessage ] = useState("CONNECT YOUR WALLET AND UPLOAD THE IMAGE");
 
-    // const [isOpen, setIsOpen] = useState(false)
-
     const debouncedQuantity = useDebounce(quantity, 500)
-
-    // function closeModal() {
-    //     setIsOpen(false)
-    // }
-    
-    // function openModal() {
-    //     setIsOpen(true)
-    // }
 
     useContractRead({
         address: f_nftaddress,
@@ -144,7 +134,7 @@ export default function CreateNFT () {
 
 
     async function onChange(e) {
-        setHintMessage("UPLOADING THE IMAGE...")
+        setHintMessage("PLEASE WAIT! UPLOADING THE IMAGE...")
         console.log("Uploading the image to IPFS...")
         const file = e.target.files[0];
         try {
@@ -152,16 +142,19 @@ export default function CreateNFT () {
                 progress: (prog) => console.log(`received: ${prog}`)
             })
             const url = `https://infura-ipfs.io/ipfs/${added.path}`
+
             console.log(`Image's URL: \n\n ${url}`);
+
             setImageUrl(url);
             setHintMessage("IMAGE SUCCESSFULLY UPLOADED :)")
+
             setTimeout(() => {setHintMessage("FILL OUT THE FORM AND MINT ;)")}, 6000);
         } catch (e) {
             console.log(e);
             setHintMessage("AN ERROR HAPPENED :( CHECK THE CONSOLE")
         }
     }
-    // Create metadata button does not work
+
     // Return statements should be more precise for existense check
     // After the createmetadata button is clicked, It should be checked that whether jpeg file and all other information are provided
     async function createMetadata() {
@@ -188,21 +181,17 @@ export default function CreateNFT () {
             setHintMessage("TRYING TO UPLOAD METADATA TO IPFS")
             const added = await client.add(metadata);
             const url = `https://infura-ipfs.io/ipfs/${added.path}`;
+
             setTokenUrl(url);
-            setHintMessage("DONE")
+            setHintMessage("IMAGE IS PINNED ON IPFS")
+
             console.log(`Token URL: \n\n ${url}`);
             console.log("Token's Metadata created!")
             console.log("Minting...")
-            // Ask roham what this question mark means?
-            // ?????
-            write?.()
-            setHintMessage("MINTING...");
 
-            while(!isSuccess) {
-                return
-            } 
-            setHintMessage("MINTING IS DONE!")
-            // setTimeout(() => {setMinting(false)}, 25000)
+            setHintMessage("MINTING...");
+            mint()
+
         } catch (error) {
             console.log("Error happened: ", error);
             setHintMessage("AN ERROR HAPPENED! CHECK CONSOLE")
@@ -210,6 +199,25 @@ export default function CreateNFT () {
         }
     }   
 
+    async function mint() {
+        write?.()
+        
+        
+        // .then(() => {
+        //     console.log("Minting is done");
+        //     setHintMessage("YOUR NFT IS SUCCESSFULLY CREATED")
+        //     setMinting(false)
+        // })
+    }
+
+    // async function updateStates() {
+    //     if(isSuccess) {
+    //         setMinting(false)
+    //         setHintMessage("");
+    //     }
+    // }
+
+    // Gain some information about how this function works
     const openInNewTab = url => {
         window.open(url, '_blank', 'noopener,noreferrer');
     };
@@ -502,54 +510,39 @@ export default function CreateNFT () {
                         placeholder="Number of tokens" 
                         className="my-4 border rounded p-3 h-1.5 ring-1 ring-blue-300" 
                         onChange={e => setQuantity(e.target.value)}
-                    />          
-                    <div>
-                        {minting ? 
-                        <button disabled type="button" class="py-2.5 px-5 mr-2 text-lg w-full text-gray-900 bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:outline-none focus:ring-blue-700 focus:text-blue-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700 inline-flex items-center">
-                            <svg aria-hidden="true" role="status" className="inline w-4 h-4 mr-2 text-gray-200 animate-spin dark:text-gray-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
-                                <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="#1C64F2"/>
-                            </svg>
-                        Loading...
-                        </button> :
-                        <button className="text-white text-lg bg-gradient-to-br my-10 w-full from-green-400 to-blue-600 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-green-200 dark:focus:ring-green-800 font-medium rounded-lg px-5 py-2.5 text-center" onClick={createMetadata} disabled={!imageUrl}>Mint</button>
-                        }
-                    </div>
+                    /> 
+
+                    {minting ? 
+                    <button disabled type="button" className="py-2.5 px-5 mr-2 text-lg w-full text-gray-900 bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:outline-none focus:ring-blue-700 focus:text-blue-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700 inline-flex items-center">
+                        <svg aria-hidden="true" role="status" className="inline w-4 h-4 mr-2 text-gray-200 animate-spin dark:text-gray-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
+                            <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="#1C64F2"/>
+                        </svg>
+                    Your transaction is in process ...
+                    </button> :
+                    <button className="text-white text-lg bg-gradient-to-br my-10 w-full from-green-400 to-blue-600 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-green-200 dark:focus:ring-green-800 font-medium rounded-lg px-5 py-2.5 text-center" onClick={createMetadata} disabled={!imageUrl || !quantity}>
+                        Mint
+                    </button>
+                    }
 
                     {tokenUrl && 
-
                     <button className="text-gray-900 bg-gradient-to-r w-full text-lg from-lime-200 via-lime-400 to-lime-500 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800 font-medium rounded-lg px-5 py-2.5 text-center mt-8 mb-1" onClick={() => openInNewTab(tokenUrl)}>
                         Token's Metadata
                     </button>
                     }
 
-                    {data && <button onClick={() => openInNewTab(`https://polygonscan.com/tx/${data.hash}`)}>Block Explorer</button>}
+                    {data && 
+                    <button className="text-gray-900 bg-gradient-to-r w-full text-lg from-lime-200 via-lime-400 to-lime-500 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800 font-medium rounded-lg px-5 py-2.5 text-center mt-1 mb-1" onClick={() => openInNewTab(`https://mumbai.polygonscan.com/tx/${data.hash}`)}>
+                        Polygon Block Explorer
+                    </button>
+                    }
 
-                    {/* <button type="button" class=>Lime</button> */}
+                    {/* {isLoading && 
+                    <div className="p-2 mb-4 text-green-700 bg-green-100 rounded-lg dark:bg-gray-800 dark:text-green-400" role="alert">
+                        <span className="font-medium">Please be patient!</span> 
+                    </div> 
+                    } */}
 
-                    {/* <a href="google.com"><button>Click to move</button></a> */}
-                    {/* <button onClick={(e) => {
-                        e.preventDefault()
-                        write?.() 
-                        }}>
-                        Mint
-                    </button> */}
-                    {/* <button 
-                        className="font-bold mt-4 mb-10 bg-pink-500 text-white rounded p-4 shadow-lg" 
-                        // disabled={!write}
-                        onClick={(e) => {
-                            e.preventDefault()
-                            write?.()
-                        }}>
-                        Mint
-                    </button> */}
-                    {isLoading && <div className="p-4 mb-4 text-green-700 bg-green-100 rounded-lg dark:bg-gray-800 dark:text-green-400" role="alert"><span class="font-medium">Please be patient!</span> Your transaction is in process ...</div> }
-                    {/* <div>Transaction in process</div>} */}
-                    {isSuccess && <div>Transaction: {JSON.stringify(data)}</div>}
-                    {/* <h2>{data}</h2> */}
-                    {/* <div>
-                        {tokenUrl && <button>IPFS</button>}
-                    </div> */}
                 </div>
                 
                 {
@@ -565,61 +558,7 @@ export default function CreateNFT () {
                     </label>
                 </div>
                 }
-
-                {/* <Transition appear show={isOpen} as={Fragment}>
-                    <Dialog as="div" className="relative z-10" onClose={closeModal}>
-                        <Transition.Child
-                            as={Fragment}
-                            enter="ease-out duration-300"
-                            enterFrom="opacity-0"
-                            enterTo="opacity-100"
-                            leave="ease-in duration-200"
-                            leaveFrom="opacity-100"
-                            leaveTo="opacity-0"
-                        >
-                <div className="fixed inset-0 bg-black bg-opacity-25" />
-                    </Transition.Child>
-                <div className="fixed inset-0 overflow-y-auto">
-
-                <div className="flex min-h-full items-center justify-center p-4 text-center">
-                    <Transition.Child
-                        as={Fragment}
-                        enter="ease-out duration-300"
-                        enterFrom="opacity-0 scale-95"
-                        enterTo="opacity-100 scale-100"
-                        leave="ease-in duration-200"
-                        leaveFrom="opacity-100 scale-100"
-                        leaveTo="opacity-0 scale-95"
-                    >
-                <Dialog.Panel className="w-full max-w-md transform overflow-hidden rounded-2xl bg-white p-6 text-left align-middle shadow-xl transition-all">
-                    <Dialog.Title
-                        as="h3"
-                        className="text-lg font-medium leading-6 text-gray-900"
-                    >
-                    Minting successful
-                </Dialog.Title>
-                <div className="mt-2">
-                    <p className="text-sm text-gray-500">
-                        Yout transaction has been completed. Thanks for your patience!
-                    </p>
-                </div>
-
-                <div className="mt-4">
-                    <button
-                      type="button"
-                      className="inline-flex justify-center rounded-md border border-transparent bg-blue-100 px-4 py-2 text-sm font-medium text-blue-900 hover:bg-blue-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-                      onClick={closeModal}
-                    >
-                      Got it, thanks!
-                    </button>
-                </div>
-                </Dialog.Panel>
-              </Transition.Child>
             </div>
-          </div>
-        </Dialog>
-      </Transition> */}
         </div>
-    </div>
     )
 }
