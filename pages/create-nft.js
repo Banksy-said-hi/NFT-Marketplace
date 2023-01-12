@@ -106,7 +106,7 @@ export default function CreateNFT () {
     const [ minting, setMinting ] = useState(false);
     const [ hintMessage, setHintMessage ] = useState("CONNECT YOUR WALLET AND UPLOAD THE IMAGE");
 
-    const debouncedQuantity = useDebounce(quantity, 500)
+    const debouncedQuantity = useDebounce(quantity)
 
     useContractRead({
         address: f_nftaddress,
@@ -121,14 +121,15 @@ export default function CreateNFT () {
     })
 
 
-    const { config } = usePrepareContractWrite({
-        address: f_nftaddress,
-        abi: F_NFT.abi,
-        functionName: 'mint',
-        args: [ parseInt(quantity), tokenUrl, []],
-        enabled: Boolean(quantity),
-    })
-    const { data, write } = useContractWrite(config)
+    const { config, error: prepareError, isError: isPrepareError} = usePrepareContractWrite({
+                address: f_nftaddress,
+                abi: F_NFT.abi,
+                functionName: 'mint',
+                args: [ parseInt(debouncedQuantity), tokenUrl, []],
+                enabled: Boolean(debouncedQuantity),
+            })
+    
+    const { data, error, isError, write } = useContractWrite(config)
     const { isLoading, isSuccess } = useWaitForTransaction({hash: data?.hash});
 
 
@@ -148,7 +149,7 @@ export default function CreateNFT () {
             setImageUrl(url);
             setHintMessage("IMAGE SUCCESSFULLY UPLOADED :)")
 
-            setTimeout(() => {setHintMessage("FILL OUT THE FORM AND MINT ;)")}, 6000);
+            setTimeout(() => {setHintMessage("FILL OUT THE FORM AND CREATE METADATA")}, 3000);
         } catch (e) {
             console.log(e);
             setHintMessage("AN ERROR HAPPENED :( CHECK THE CONSOLE")
@@ -158,7 +159,7 @@ export default function CreateNFT () {
     // Return statements should be more precise for existense check
     // After the createmetadata button is clicked, It should be checked that whether jpeg file and all other information are provided
     async function createMetadata() {
-        setMinting(true);
+        // setMinting(true);
         setHintMessage("CREATING METADATA...");
         // if (!country || !type || !field || !style || !technique || !quantity || !description || !artist || !year || !name || !imageUrl) return
         const metadata = JSON.stringify({ 
@@ -176,39 +177,61 @@ export default function CreateNFT () {
             }
         })
         console.log(`Metadata created: \n\n ${metadata}`);
-        setHintMessage("METADATA CREATED")
+        setHintMessage("METADATA CREATED");
         try {
             setHintMessage("TRYING TO UPLOAD METADATA TO IPFS")
             const added = await client.add(metadata);
             const url = `https://infura-ipfs.io/ipfs/${added.path}`;
-
             setTokenUrl(url);
-            setHintMessage("IMAGE IS PINNED ON IPFS")
-
+            setHintMessage("METADATA IS UPLOADED ON IPFS")
             console.log(`Token URL: \n\n ${url}`);
-            console.log("Token's Metadata created!")
-            console.log("Minting...")
-
-            setHintMessage("MINTING...");
-            mint()
-
+            setTimeout(() => {setHintMessage("ENTER THE AMOUNT AND MINT")}, 3000);
         } catch (error) {
             console.log("Error happened: ", error);
             setHintMessage("AN ERROR HAPPENED! CHECK CONSOLE")
             setMinting(false)
         }
+
+
     }   
 
+
     async function mint() {
-        write?.()
-        
-        
-        // .then(() => {
-        //     console.log("Minting is done");
-        //     setHintMessage("YOUR NFT IS SUCCESSFULLY CREATED")
-        //     setMinting(false)
-        // })
+        console.log("Minting...")
+        setHintMessage("MINTING...");
+        try {
+            write?.()
+        } catch (error) {
+            setHintMessage("AN ERROR HAPPENED! CHECK CONSOLE FOR MORE INFO")
+            console.log(error);
+        }
+        setTimeout(() => {
+            if(isSuccess) {
+                setHintMessage("YOUR NFT IS CREATED")
+            } else if(isLoading) {
+                setHintMessage("YOUR TRANSACTION IS STILL IN PROCESS")
+            }
+        }, 20000)
     }
+    // async function mint() {
+    //     // if (!quantity) {
+    //     //     console.log("Quantity does not exist")
+    //     // } else if (!tokenUrl) {
+    //     //     console.log("Token URL does not exist")
+    //     //     console.log(tokenUrl)
+    //     //     console.log(quantity)
+    //     // } else {
+    //     //     console.log("Both parameters are provided")
+    //     // }
+    //     console.log(tokenUrl)
+    //     // console.log("You have passed the mint function");
+        
+    //     // .then(() => {
+    //     //     console.log("Minting is done");
+    //     //     setHintMessage("YOUR NFT IS SUCCESSFULLY CREATED")
+    //     //     setMinting(false)
+    //     // })
+    // }
 
     // async function updateStates() {
     //     if(isSuccess) {
@@ -227,127 +250,232 @@ export default function CreateNFT () {
         <div>
             <div className="flex bg-cyan-100">
                 <div className="flex flex-col ml-10 mr-5 my-10 w-3/5">
-                    <p className="grid place-items-center border-4 border-black text-sm bg-slate-900 text-white rounded px-2 py-2 mb-8 w-full">{hintMessage}</p>
-                    <input 
-                        placeholder="Name" 
-                        className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300" 
-                        onChange={e => setName(e.target.value)}
-                    />
-                    <input 
-                        placeholder="Artist" 
-                        className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300" 
-                        onChange={e => setArtist(e.target.value)}
-                    />
-                    <input 
-                        placeholder="Year" 
-                        className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300" 
-                        onChange={e => setYear(e.target.value)}
-                    />
-                    <input 
-                        placeholder="Country" 
-                        className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300" 
-                        onChange={e => setCountry(e.target.value)}
-                    />
+                    <div className="grid place-items-center border-4 border-black text-sm bg-slate-900 text-white rounded px-2 py-2 mb-8 w-full" hidden={isSuccess}>{hintMessage}</div>
+                    <div hidden={tokenUrl}>
+                        <input 
+                            placeholder="Name" 
+                            className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300 w-full" 
+                            onChange={e => setName(e.target.value)}
+                        />
+                        <input 
+                            placeholder="Artist" 
+                            className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300 w-full" 
+                            onChange={e => setArtist(e.target.value)}
+                        />
+                        <input 
+                            placeholder="Year" 
+                            className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300 w-full" 
+                            onChange={e => setYear(e.target.value)}
+                        />
+                        <input 
+                            placeholder="Country" 
+                            className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300 w-full" 
+                            onChange={e => setCountry(e.target.value)}
+                        />
 
-                    <Listbox value={field} onChange={setField}>
-                        <div className="relative my-1">
-                            <Listbox.Button className="relative cursor-default w-full rounded-lg bg-white py-2 pl-3 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
-                                <span className="block truncate">{field.name}</span>
-                                <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-                                    <ChevronUpDownIcon className="h-5 w-5 text-gray-400" aria-hidden="true"/>
-                                </span>
-                            </Listbox.Button>
-                            <Transition as={Fragment} leave="transition ease-in duration-100" leaveFrom="opacity-100" leaveTo="opacity-0">
-                                <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
-                                    {fields.map((field, fieldIdx) => (
-                                        <Listbox.Option
-                                        key={fieldIdx}
-                                        className={({ active }) =>
-                                            `relative cursor-default select-none py-2 pl-10 pr-4 ${
-                                            active ? 'bg-amber-100 text-amber-900' : 'text-gray-900'
-                                            }`
-                                        }
-                                        value={field}
-                                        >
-                                        {({ selected }) => (
-                                            <>
-                                            <span
-                                                className={`block truncate ${
-                                                selected ? 'font-medium' : 'font-normal'
-                                                }`}
+                        <Listbox value={field} onChange={setField}>
+                            <div className="relative my-1">
+                                <Listbox.Button className="relative cursor-default w-full rounded-lg bg-white py-2 pl-3 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
+                                    <span className="block truncate">{field.name}</span>
+                                    <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+                                        <ChevronUpDownIcon className="h-5 w-5 text-gray-400" aria-hidden="true"/>
+                                    </span>
+                                </Listbox.Button>
+                                <Transition as={Fragment} leave="transition ease-in duration-100" leaveFrom="opacity-100" leaveTo="opacity-0">
+                                    <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+                                        {fields.map((field, fieldIdx) => (
+                                            <Listbox.Option
+                                            key={fieldIdx}
+                                            className={({ active }) =>
+                                                `relative cursor-default select-none py-2 pl-10 pr-4 ${
+                                                active ? 'bg-amber-100 text-amber-900' : 'text-gray-900'
+                                                }`
+                                            }
+                                            value={field}
                                             >
-                                                {field.name}
-                                            </span>
-                                            {selected ? (
-                                                <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600">
-                                                <CheckIcon className="h-5 w-5" aria-hidden="true" />
+                                            {({ selected }) => (
+                                                <>
+                                                <span
+                                                    className={`block truncate ${
+                                                    selected ? 'font-medium' : 'font-normal'
+                                                    }`}
+                                                >
+                                                    {field.name}
                                                 </span>
-                                            ) : null}
-                                            </>
-                                        )}
-                                        </Listbox.Option>
-                                    ))}
-                                </Listbox.Options>
-                            </Transition>
-                        </div>
-                    </Listbox>
+                                                {selected ? (
+                                                    <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600">
+                                                    <CheckIcon className="h-5 w-5" aria-hidden="true" />
+                                                    </span>
+                                                ) : null}
+                                                </>
+                                            )}
+                                            </Listbox.Option>
+                                        ))}
+                                    </Listbox.Options>
+                                </Transition>
+                            </div>
+                        </Listbox>
 
-                    {field.name == "Painting" && 
-                    <div>
+                        {field.name == "Painting" && 
+                        <div>
+                            <Listbox value={type} onChange={setType}>
+                            <div className="relative my-1">
+                                <Listbox.Button className="relative w-full cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
+                                    <span className="block truncate">{type.name}</span>
+                                    <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+                                        <ChevronUpDownIcon
+                                            className="h-5 w-5 text-gray-400"
+                                            aria-hidden="true"
+                                        />
+                                    </span>
+                                </Listbox.Button>
+                                <Transition
+                                    as={Fragment}
+                                    leave="transition ease-in duration-100"
+                                    leaveFrom="opacity-100"
+                                    leaveTo="opacity-0"
+                                >
+                                    <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+                                        {painting_Types.map((type, typeIdx) => (
+                                            <Listbox.Option
+                                            key={typeIdx}
+                                            className={({ active }) =>
+                                                `relative cursor-default select-none py-2 pl-10 pr-4 ${
+                                                active ? 'bg-amber-100 text-amber-900' : 'text-gray-900'
+                                                }`
+                                            }
+                                            value={type}
+                                            >
+                                            {({ selected }) => (
+                                                <>
+                                                <span
+                                                    className={`block truncate ${
+                                                    selected ? 'font-medium' : 'font-normal'
+                                                    }`}
+                                                >
+                                                    {type.name}
+                                                </span>
+                                                {selected ? (
+                                                    <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600">
+                                                    <CheckIcon className="h-5 w-5" aria-hidden="true" />
+                                                    </span>
+                                                ) : null}
+                                                </>
+                                            )}
+                                            </Listbox.Option>
+                                        ))}
+                                    </Listbox.Options>
+                                </Transition>
+                            </div>
+                            </Listbox>
+                            <Listbox value={style} onChange={setStyle}>
+                                <div className="relative my-3">
+                                    <Listbox.Button className="relative w-full cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
+                                        <span className="block truncate">{style.name}</span>
+                                        <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+                                            <ChevronUpDownIcon
+                                                className="h-5 w-5 text-gray-400"
+                                                aria-hidden="true"
+                                            />
+                                        </span>
+                                    </Listbox.Button>
+                                    <Transition
+                                        as={Fragment}
+                                        leave="transition ease-in duration-100"
+                                        leaveFrom="opacity-100"
+                                        leaveTo="opacity-0"
+                                    >
+                                        <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+                                            {painting_Styles.map((style, styleIdx) => (
+                                                <Listbox.Option
+                                                key={styleIdx}
+                                                className={({ active }) =>
+                                                    `relative cursor-default select-none py-2 pl-10 pr-4 ${
+                                                    active ? 'bg-amber-100 text-amber-900' : 'text-gray-900'
+                                                    }`
+                                                }
+                                                value={style}
+                                                >
+                                                {({ selected }) => (
+                                                    <>
+                                                    <span
+                                                        className={`block truncate ${
+                                                        selected ? 'font-medium' : 'font-normal'
+                                                        }`}
+                                                    >
+                                                        {style.name}
+                                                    </span>
+                                                    {selected ? (
+                                                        <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600">
+                                                        <CheckIcon className="h-5 w-5" aria-hidden="true" />
+                                                        </span>
+                                                    ) : null}
+                                                    </>
+                                                )}
+                                                </Listbox.Option>
+                                            ))}
+                                        </Listbox.Options>
+                                    </Transition>
+                                </div>
+                            </Listbox>
+                            <Listbox value={technique} onChange={setTechnique}>
+                                <div className="relative my-3">
+                                    <Listbox.Button className="relative w-full cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
+                                        <span className="block truncate">{technique.name}</span>
+                                        <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
+                                            <ChevronUpDownIcon
+                                                className="h-5 w-5 text-gray-400"
+                                                aria-hidden="true"
+                                            />
+                                        </span>
+                                    </Listbox.Button>
+                                    <Transition
+                                        as={Fragment}
+                                        leave="transition ease-in duration-100"
+                                        leaveFrom="opacity-100"
+                                        leaveTo="opacity-0"
+                                    >
+                                        <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+                                            {painting_Techniques.map((technique, techniqueIdx) => (
+                                                <Listbox.Option
+                                                key={techniqueIdx}
+                                                className={({ active }) =>
+                                                    `relative cursor-default select-none py-2 pl-10 pr-4 ${
+                                                    active ? 'bg-amber-100 text-amber-900' : 'text-gray-900'
+                                                    }`
+                                                }
+                                                value={technique}
+                                                >
+                                                {({ selected }) => (
+                                                    <>
+                                                    <span
+                                                        className={`block truncate ${
+                                                        selected ? 'font-medium' : 'font-normal'
+                                                        }`}
+                                                    >
+                                                        {technique.name}
+                                                    </span>
+                                                    {selected ? (
+                                                        <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600">
+                                                        <CheckIcon className="h-5 w-5" aria-hidden="true" />
+                                                        </span>
+                                                    ) : null}
+                                                    </>
+                                                )}
+                                                </Listbox.Option>
+                                            ))}
+                                        </Listbox.Options>
+                                    </Transition>
+                                </div>
+                            </Listbox>
+                        </div>
+                        }
+
+                        {field.name == "Photography" &&
                         <Listbox value={type} onChange={setType}>
-                        <div className="relative my-1">
-                            <Listbox.Button className="relative w-full cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
-                                <span className="block truncate">{type.name}</span>
-                                <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-                                    <ChevronUpDownIcon
-                                        className="h-5 w-5 text-gray-400"
-                                        aria-hidden="true"
-                                    />
-                                </span>
-                            </Listbox.Button>
-                            <Transition
-                                as={Fragment}
-                                leave="transition ease-in duration-100"
-                                leaveFrom="opacity-100"
-                                leaveTo="opacity-0"
-                            >
-                                <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
-                                    {painting_Types.map((type, typeIdx) => (
-                                        <Listbox.Option
-                                        key={typeIdx}
-                                        className={({ active }) =>
-                                            `relative cursor-default select-none py-2 pl-10 pr-4 ${
-                                            active ? 'bg-amber-100 text-amber-900' : 'text-gray-900'
-                                            }`
-                                        }
-                                        value={type}
-                                        >
-                                        {({ selected }) => (
-                                            <>
-                                            <span
-                                                className={`block truncate ${
-                                                selected ? 'font-medium' : 'font-normal'
-                                                }`}
-                                            >
-                                                {type.name}
-                                            </span>
-                                            {selected ? (
-                                                <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600">
-                                                <CheckIcon className="h-5 w-5" aria-hidden="true" />
-                                                </span>
-                                            ) : null}
-                                            </>
-                                        )}
-                                        </Listbox.Option>
-                                    ))}
-                                </Listbox.Options>
-                            </Transition>
-                        </div>
-                        </Listbox>
-                        <Listbox value={style} onChange={setStyle}>
                             <div className="relative my-3">
                                 <Listbox.Button className="relative w-full cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
-                                    <span className="block truncate">{style.name}</span>
+                                    <span className="block truncate">{type.name}</span>
                                     <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
                                         <ChevronUpDownIcon
                                             className="h-5 w-5 text-gray-400"
@@ -362,15 +490,15 @@ export default function CreateNFT () {
                                     leaveTo="opacity-0"
                                 >
                                     <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
-                                        {painting_Styles.map((style, styleIdx) => (
+                                        {photography_Types.map((type, typeIdx) => (
                                             <Listbox.Option
-                                            key={styleIdx}
+                                            key={typeIdx}
                                             className={({ active }) =>
                                                 `relative cursor-default select-none py-2 pl-10 pr-4 ${
                                                 active ? 'bg-amber-100 text-amber-900' : 'text-gray-900'
                                                 }`
                                             }
-                                            value={style}
+                                            value={type}
                                             >
                                             {({ selected }) => (
                                                 <>
@@ -379,7 +507,7 @@ export default function CreateNFT () {
                                                     selected ? 'font-medium' : 'font-normal'
                                                     }`}
                                                 >
-                                                    {style.name}
+                                                    {type.name}
                                                 </span>
                                                 {selected ? (
                                                     <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600">
@@ -394,148 +522,55 @@ export default function CreateNFT () {
                                 </Transition>
                             </div>
                         </Listbox>
-                        <Listbox value={technique} onChange={setTechnique}>
-                            <div className="relative my-3">
-                                <Listbox.Button className="relative w-full cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
-                                    <span className="block truncate">{technique.name}</span>
-                                    <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-                                        <ChevronUpDownIcon
-                                            className="h-5 w-5 text-gray-400"
-                                            aria-hidden="true"
-                                        />
-                                    </span>
-                                </Listbox.Button>
-                                <Transition
-                                    as={Fragment}
-                                    leave="transition ease-in duration-100"
-                                    leaveFrom="opacity-100"
-                                    leaveTo="opacity-0"
-                                >
-                                    <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
-                                        {painting_Techniques.map((technique, techniqueIdx) => (
-                                            <Listbox.Option
-                                            key={techniqueIdx}
-                                            className={({ active }) =>
-                                                `relative cursor-default select-none py-2 pl-10 pr-4 ${
-                                                active ? 'bg-amber-100 text-amber-900' : 'text-gray-900'
-                                                }`
-                                            }
-                                            value={technique}
-                                            >
-                                            {({ selected }) => (
-                                                <>
-                                                <span
-                                                    className={`block truncate ${
-                                                    selected ? 'font-medium' : 'font-normal'
-                                                    }`}
-                                                >
-                                                    {technique.name}
-                                                </span>
-                                                {selected ? (
-                                                    <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600">
-                                                    <CheckIcon className="h-5 w-5" aria-hidden="true" />
-                                                    </span>
-                                                ) : null}
-                                                </>
-                                            )}
-                                            </Listbox.Option>
-                                        ))}
-                                    </Listbox.Options>
-                                </Transition>
-                            </div>
-                        </Listbox>
+                        }
+
+                        <textarea
+                            placeholder="Description" 
+                            className="mt-1 border rounded p-3 ring-1 ring-blue-300 w-full" 
+                            onChange={e => setDescription(e.target.value)}
+                        /> 
+
                     </div>
-                    }
 
-                    {field.name == "Photography" &&
-                    <Listbox value={type} onChange={setType}>
-                        <div className="relative my-3">
-                            <Listbox.Button className="relative w-full cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
-                                <span className="block truncate">{type.name}</span>
-                                <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-                                    <ChevronUpDownIcon
-                                        className="h-5 w-5 text-gray-400"
-                                        aria-hidden="true"
-                                    />
-                                </span>
-                            </Listbox.Button>
-                            <Transition
-                                as={Fragment}
-                                leave="transition ease-in duration-100"
-                                leaveFrom="opacity-100"
-                                leaveTo="opacity-0"
-                            >
-                                <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
-                                    {photography_Types.map((type, typeIdx) => (
-                                        <Listbox.Option
-                                        key={typeIdx}
-                                        className={({ active }) =>
-                                            `relative cursor-default select-none py-2 pl-10 pr-4 ${
-                                            active ? 'bg-amber-100 text-amber-900' : 'text-gray-900'
-                                            }`
-                                        }
-                                        value={type}
-                                        >
-                                        {({ selected }) => (
-                                            <>
-                                            <span
-                                                className={`block truncate ${
-                                                selected ? 'font-medium' : 'font-normal'
-                                                }`}
-                                            >
-                                                {type.name}
-                                            </span>
-                                            {selected ? (
-                                                <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-amber-600">
-                                                <CheckIcon className="h-5 w-5" aria-hidden="true" />
-                                                </span>
-                                            ) : null}
-                                            </>
-                                        )}
-                                        </Listbox.Option>
-                                    ))}
-                                </Listbox.Options>
-                            </Transition>
-                        </div>
-                    </Listbox>
-                    }
 
-                    <textarea
-                        placeholder="Description" 
-                        className="mt-1 border rounded p-3 ring-1 ring-blue-300" 
-                        onChange={e => setDescription(e.target.value)}
-                    /> 
-
-                    <input 
-                        placeholder="Number of tokens" 
-                        className="my-4 border rounded p-3 h-1.5 ring-1 ring-blue-300" 
-                        onChange={e => setQuantity(e.target.value)}
-                    /> 
-
-                    {minting ? 
-                    <button disabled type="button" className="py-2.5 px-5 mr-2 text-lg w-full text-gray-900 bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:outline-none focus:ring-blue-700 focus:text-blue-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700 inline-flex items-center">
-                        <svg aria-hidden="true" role="status" className="inline w-4 h-4 mr-2 text-gray-200 animate-spin dark:text-gray-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
-                            <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="#1C64F2"/>
-                        </svg>
-                    Your transaction is in process ...
-                    </button> :
-                    <button className="text-white text-lg bg-gradient-to-br my-10 w-full from-green-400 to-blue-600 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-green-200 dark:focus:ring-green-800 font-medium rounded-lg px-5 py-2.5 text-center" onClick={createMetadata} disabled={!imageUrl || !quantity}>
-                        Mint
-                    </button>
+                    {tokenUrl ?
+                    <div>
+                        <input 
+                            placeholder="Number of tokens" 
+                            className="my-4 border rounded w-full p-5 h-1.5 ring-1 ring-blue-300" 
+                            onChange={e => setQuantity(e.target.value)}
+                            hidden={data}
+                        />
+                        <button className="text-white text-lg bg-gradient-to-br mb-10 w-full from-green-400 to-blue-600 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-green-200 dark:focus:ring-green-800 font-medium rounded-lg px-5 py-2.5 text-center" onClick={mint} hidden={data}>
+                            Mint
+                        </button>
+                    </div> :
+                    <button className="text-white text-lg bg-gradient-to-br my-10 w-full from-green-400 to-blue-600 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-green-200 dark:focus:ring-green-800 font-medium rounded-lg px-5 py-2.5 text-center" onClick={createMetadata} disabled={!imageUrl}>
+                        Create Metadata
+                    </button>        
                     }
 
                     {tokenUrl && 
-                    <button className="text-gray-900 bg-gradient-to-r w-full text-lg from-lime-200 via-lime-400 to-lime-500 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800 font-medium rounded-lg px-5 py-2.5 text-center mt-8 mb-1" onClick={() => openInNewTab(tokenUrl)}>
+                    <button className="text-gray-900 bg-gradient-to-r w-full text-lg from-lime-200 via-lime-400 to-lime-500 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800 font-medium rounded-lg px-5 py-2.5 text-center mt-8 mb-1 inline-flex items-center" onClick={() => openInNewTab(tokenUrl)}>
                         Token's Metadata
+                        <svg aria-hidden="true" class="w-5 h-5 ml-2 -mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
                     </button>
                     }
 
                     {data && 
-                    <button className="text-gray-900 bg-gradient-to-r w-full text-lg from-lime-200 via-lime-400 to-lime-500 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800 font-medium rounded-lg px-5 py-2.5 text-center mt-1 mb-1" onClick={() => openInNewTab(`https://mumbai.polygonscan.com/tx/${data.hash}`)}>
+                    <button className="text-gray-900 bg-gradient-to-r w-full text-lg from-lime-200 via-lime-400 to-lime-500 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800 font-medium rounded-lg px-5 py-2.5 text-center mt-1 mb-1 inline-flex items-center" onClick={() => openInNewTab(`https://mumbai.polygonscan.com/tx/${data.hash}`)}>
                         Polygon Block Explorer
+                        <svg aria-hidden="true" class="w-5 h-5 ml-2 -mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
                     </button>
                     }
+
+
+
+                    {/* {(isPrepareError || isError) && 
+                    (
+                        <div>Error: {(prepareError || error)?.message}</div>
+                    )
+                    } */}
 
                     {/* {isLoading && 
                     <div className="p-2 mb-4 text-green-700 bg-green-100 rounded-lg dark:bg-gray-800 dark:text-green-400" role="alert">
