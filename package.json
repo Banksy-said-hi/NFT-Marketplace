@@ -13,6 +13,7 @@
     "@heroicons/react": "^2.0.13",
     "@openzeppelin/contracts": "^4.8.0",
     "@rainbow-me/rainbowkit": "^0.8.0",
+    "@web3-react/ledger-connector": "^6.1.9",
     "@web3modal/ethereum": "^2.0.0-beta.7",
     "@web3modal/react": "^2.0.0-beta.7",
     "axios": "^1.1.3",
