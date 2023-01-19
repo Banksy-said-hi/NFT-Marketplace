@@ -103,7 +103,7 @@ export default function CreateNFT () {
     const [ imageUrl, setImageUrl ] = useState(null);
     const [ tokenUrl, setTokenUrl ] = useState(null);
 
-    const [ minting, setMinting ] = useState(false);
+    // const [ minting, setMinting ] = useState(false);
     const [ hintMessage, setHintMessage ] = useState("CONNECT YOUR WALLET AND UPLOAD THE IMAGE");
 
     const debouncedQuantity = useDebounce(quantity)
@@ -250,7 +250,9 @@ export default function CreateNFT () {
         <div>
             <div className="flex bg-cyan-100">
                 <div className="flex flex-col ml-10 mr-5 my-10 w-3/5">
+                    {!isSuccess && 
                     <div className="grid place-items-center border-4 border-black text-sm bg-slate-900 text-white rounded px-2 py-2 mb-8 w-full" hidden={isSuccess}>{hintMessage}</div>
+                    }
                     <div hidden={tokenUrl}>
                         <input 
                             placeholder="Name" 
@@ -537,7 +539,7 @@ export default function CreateNFT () {
                     <div>
                         <input 
                             placeholder="Number of tokens" 
-                            className="my-4 border rounded w-full p-5 h-1.5 ring-1 ring-blue-300" 
+                            className="mt-4 mb-1 border rounded w-full p-5 h-1.5 ring-1 ring-blue-300" 
                             onChange={e => setQuantity(e.target.value)}
                             hidden={data}
                         />
@@ -551,7 +553,7 @@ export default function CreateNFT () {
                     }
 
                     {tokenUrl && 
-                    <button className="text-gray-900 bg-gradient-to-r w-full text-lg from-lime-200 via-lime-400 to-lime-500 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800 font-medium rounded-lg px-5 py-2.5 text-center mt-8 mb-1 inline-flex items-center" onClick={() => openInNewTab(tokenUrl)}>
+                    <button className="text-gray-900 bg-gradient-to-r w-full text-lg from-lime-200 via-lime-400 to-lime-500 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800 font-medium rounded-lg px-5 py-2.5 text-center mb-1 inline-flex items-center" onClick={() => openInNewTab(tokenUrl)}>
                         Token's Metadata
                         <svg aria-hidden="true" class="w-5 h-5 ml-2 -mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
                     </button>
@@ -563,20 +565,6 @@ export default function CreateNFT () {
                         <svg aria-hidden="true" class="w-5 h-5 ml-2 -mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
                     </button>
                     }
-
-
-
-                    {/* {(isPrepareError || isError) && 
-                    (
-                        <div>Error: {(prepareError || error)?.message}</div>
-                    )
-                    } */}
-
-                    {/* {isLoading && 
-                    <div className="p-2 mb-4 text-green-700 bg-green-100 rounded-lg dark:bg-gray-800 dark:text-green-400" role="alert">
-                        <span className="font-medium">Please be patient!</span> 
-                    </div> 
-                    } */}
 
                 </div>
                 
