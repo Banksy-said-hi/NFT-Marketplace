@@ -10,11 +10,11 @@ import { getDefaultWallets, RainbowKitProvider } from '@rainbow-me/rainbowkit';
 
 import { chain, configureChains, createClient, WagmiConfig } from "wagmi";
 
-// import { LedgerConnector } from '@wagmi/connectors/ledger'
 
 import { InjectedConnector } from 'wagmi/connectors/injected'
 
 // import { alchemyProvider } from 'wagmi/providers/alchemy';
+// import { LedgerConnector } from '@wagmi/connectors/ledger'
 
 // Add a url for the polygon Mumbai network according to the 
 // RainbowKit documentation
