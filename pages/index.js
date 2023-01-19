@@ -5,12 +5,7 @@ import { useState } from "react";
 import { useContractRead, useContractWrite, usePrepareContractWrite, useWaitForTransaction } from 'wagmi';
 
 import { f_nftaddress } from "../config";
-import F_NFT from "../artifacts/contracts/F_NFT.sol/F_NFT.json";
-
-// import { useState, useEffect } from "react";
-// import axios from "axios";
-// import Web3Modal from "web3modal";
-// import { useConnected, ConnectButton, useConnectModal } from '@web3modal/react'
+import F_NFT from "../utils/F_NFT.json";
 
 
 export default function Home() {
