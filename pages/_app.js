@@ -1,7 +1,7 @@
 import Link from "next/link";
 import '../styles/globals.css';
 import '@rainbow-me/rainbowkit/styles.css';
-import { alchemyProvider } from 'wagmi/providers/alchemy';
+
 import { publicProvider } from "wagmi/providers/public";
 
 import { ConnectButton } from '@rainbow-me/rainbowkit';
@@ -10,6 +10,8 @@ import { getDefaultWallets, RainbowKitProvider } from '@rainbow-me/rainbowkit';
 
 import { chain, configureChains, createClient, WagmiConfig } from "wagmi";
 
+// import { LedgerConnector } from '@wagmi/connectors/ledger'
+
 import { InjectedConnector } from 'wagmi/connectors/injected'
 
 // import { alchemyProvider } from 'wagmi/providers/alchemy';
@@ -17,12 +19,18 @@ import { InjectedConnector } from 'wagmi/connectors/injected'
 // Add a url for the polygon Mumbai network according to the 
 // RainbowKit documentation
 
+import { mainnet } from '@wagmi/core/chains'
+
 const { chains, provider } = configureChains(
   [ chain.polygonMumbai ],
   [
    publicProvider()
   ]
 )
+
+// const connectors = new LedgerConnector({
+//   chains,
+// })
 
 const { connectors } = getDefaultWallets({
   appName: 'NFT Marketplace',
