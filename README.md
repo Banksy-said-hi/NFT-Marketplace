@@ -26,6 +26,8 @@ Things to think about !!!!
 - Learn how to use **Flowbite** & **Headless UI** for a better UI improvement
 
 - Connect wallet should accept Ledger
+
+- Fix the image inside a square 
 ************************************************
 
 Questions ???? 
