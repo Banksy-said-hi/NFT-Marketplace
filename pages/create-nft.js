@@ -7,7 +7,7 @@ import { useContractRead, useContractWrite, usePrepareContractWrite, useWaitForT
 
 import { f_nftaddress } from "../config";
 
-import F_NFT from "../artifacts/contracts/F_NFT.sol/F_NFT.json";
+import F_NFT from "../utils/F_NFT.json";
 
 const projectId = "2HflEh1RkD6PNf3zJemWJkOaxeR"
 const projectSecret = "0bd137ef81a88899c21d41b4618a1b94"
