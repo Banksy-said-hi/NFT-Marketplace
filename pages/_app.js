@@ -10,15 +10,15 @@ import { getDefaultWallets, RainbowKitProvider } from '@rainbow-me/rainbowkit';
 
 import { chain, configureChains, createClient, WagmiConfig } from "wagmi";
 
-import { InjectedConnector } from 'wagmi/connectors/injected'
+// import { InjectedConnector } from 'wagmi/connectors/injected'
 
 // import { alchemyProvider } from 'wagmi/providers/alchemy';
-import { LedgerConnector } from '@wagmi/connectors/ledger'
+// import { LedgerConnector } from '@wagmi/connectors/ledger'
 
 // Add a url for the polygon Mumbai network according to the 
 // RainbowKit documentation
 
-import { mainnet } from '@wagmi/core/chains'
+// import { mainnet } from '@wagmi/core/chains'
 
 const { chains, provider } = configureChains(
   [ chain.polygonMumbai ],
@@ -31,18 +31,15 @@ const { chains, provider } = configureChains(
 //   chains,
 // })
 
-const connector = new LedgerConnector({
-  chains,
-})
 
-// const { connectors } = getDefaultWallets({
-//   appName: 'NFT Marketplace',
-//   chains
-// });
+const { connectors } = getDefaultWallets({
+  appName: 'NFT Marketplace',
+  chains
+});
 
 const wagmiClient = createClient({
   autoConnect: true,
-  connector,
+  connectors,
   provider
 })
 
