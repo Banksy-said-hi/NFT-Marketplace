@@ -58,9 +58,9 @@ function MyApp({ Component, pageProps }) {
               <Link href="/create-nft" className="mr-12 text-cyan-100 hover:text-blue-600">
                 Create your NFT
               </Link>
-              <Link href="/test" className="mr-12 text-cyan-100 hover:text-blue-600">
+              {/* <Link href="/test" className="mr-12 text-cyan-100 hover:text-blue-600">
                 Test
-              </Link>
+              </Link> */}
             </div>
             <ConnectButton className="grow-0" chainStatus="name" accountStatus="full" />
           </div>
