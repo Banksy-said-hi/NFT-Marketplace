@@ -28,6 +28,13 @@ Things to think about !!!!
 - Connect wallet should accept Ledger
 
 - **Fix the image inside a square**
+
+- **Deploy the image on Polygon mainnet**
+
+- **Add ledger support for wallet connect**
+
+- **Resolve the drop down overlap**
+
 ************************************************
 
 Questions ???? 
