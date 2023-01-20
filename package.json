@@ -29,7 +29,7 @@
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "use-debounce": "^9.0.2",
-    "wagmi": "^0.8.8",
+    "wagmi": "^0.8.10",
     "web3modal": "^1.9.9"
   },
   "devDependencies": {
