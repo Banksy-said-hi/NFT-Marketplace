@@ -27,7 +27,7 @@ Things to think about !!!!
 
 - Connect wallet should accept Ledger
 
-- Fix the image inside a square 
+- **Fix the image inside a square**
 ************************************************
 
 Questions ???? 
