@@ -26,6 +26,15 @@ Things to think about !!!!
 - Learn how to use **Flowbite** & **Headless UI** for a better UI improvement
 
 - Connect wallet should accept Ledger
+
+- **Fix the image inside a square**
+
+- **Deploy the image on Polygon mainnet**
+
+- **Add ledger support for wallet connect**
+
+- **Resolve the drop down overlap**
+
 ************************************************
 
 Questions ???? 
