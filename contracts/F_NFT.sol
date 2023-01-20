@@ -13,7 +13,7 @@ contract F_NFT is ERC1155 {
     mapping(uint256 => uint256) public idToQuantity;
     mapping(uint256 => string) private uris;
 
-    string public name = "Maleki NFT Generator";
+    string public name = "KHAASTEH";
 
     constructor() ERC1155("") {}
 
