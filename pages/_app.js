@@ -1,20 +1,25 @@
 import Link from "next/link";
 import '../styles/globals.css';
 import '@rainbow-me/rainbowkit/styles.css';
-import { polygon } from '@wagmi/core/chains'
+
+import { polygon } from '@wagmi/core/chains';
 
 import { publicProvider } from "wagmi/providers/public";
 
 import { ConnectButton } from '@rainbow-me/rainbowkit';
 
-import { getDefaultWallets, RainbowKitProvider } from '@rainbow-me/rainbowkit';
+import { connectorsForWallets, RainbowKitProvider } from '@rainbow-me/rainbowkit';
 
-import { chain, configureChains, createClient, WagmiConfig } from "wagmi";
+import { ledgerWallet } from '@rainbow-me/rainbowkit/wallets';
 
-// import { LedgerConnector } from '@wagmi/connectors/ledger'
+import {
+  injectedWallet,
+  metaMaskWallet,
+  walletConnectWallet,
+} from '@rainbow-me/rainbowkit/wallets';
 
+import { configureChains, createClient, WagmiConfig } from "wagmi";
 
-// import { InjectedConnector } from 'wagmi/connectors/injected'
 
 // import { alchemyProvider } from 'wagmi/providers/alchemy';
 // import { LedgerConnector } from '@wagmi/connectors/ledger'
@@ -22,27 +27,34 @@ import { chain, configureChains, createClient, WagmiConfig } from "wagmi";
 // Add a url for the polygon Mumbai network according to the 
 // RainbowKit documentation
 
-// import { mainnet } from '@wagmi/core/chains'
 
 const { chains, provider } = configureChains(
   [ polygon ],
-  [
-   publicProvider()
-  ]
+  [ publicProvider() ]
 )
 
-// const connectors = new LedgerConnector({
-//   chains,
-// })
+const connectors = connectorsForWallets([
+  {
+    groupName: 'Recommended',
+    wallets: [
+      injectedWallet({ chains }),
+      metaMaskWallet({ chains }),
+    ]
+  },
+  {
+    groupName: 'Mobile Wallets ( QRCode )',
+    wallets: [
+      walletConnectWallet({ chains }),
+    ]
+  },
+  {
+    groupName: "Special for Mr.Maleki",
+    wallets: [
+      ledgerWallet({chains})
+    ]
+  }
+])
 
-// const connector = new LedgerConnector({
-//   chains,
-// })
-
-const { connectors } = getDefaultWallets({
-  appName: 'NFT Marketplace',
-  chains
-});
 
 const wagmiClient = createClient({
   autoConnect: true,
