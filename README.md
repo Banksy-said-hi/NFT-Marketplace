@@ -19,19 +19,11 @@ Things to think about !!!!
 
 - **Dynamic NFTs**
 
-- **Host the project on a domain to allow them mint their nft s to the polygon mainnent** ( unstoppbale domain, technichal requirement )
-
 - **Look up disadvantages of using WAGMI as the wallet**
 
 - Learn how to use **Flowbite** & **Headless UI** for a better UI improvement
 
-- Connect wallet should accept Ledger
-
-- **Fix the image inside a square**
-
 - **Deploy the image on Polygon mainnet**
-
-- **Add ledger support for wallet connect**
 
 - **Resolve the drop down overlap**
 
