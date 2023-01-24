@@ -1,29 +1,22 @@
 Things to think about !!!! 
 
-- What are the primary and secondary color of the platform?
-- What is the name of the platform?
-
 - Draw a clear roadmap of the platform's Staking capability
+
 - Burning capability ( What Media means by saying burning capability, It needs to be cleared that if they burn they their NFTs where the money should come from to reward them )
 
 - Do we certainly need Dedicated gateways ( Pinata ) for faster data fetching? Or is it unnecessary?
+
 - NFT.Storage: ( https://nft.storage/docs/how-to/mint-erc-1155/ ) ( Decide between infura, alchemy, nft.storage, Pinata, ... )
 
 - How to fetch all NFTs of an account by Alchemy or any other tool( Alchemy(slack), look up the available solutions ) 
 
-- **Wagmi**, **RainbowKit**
-
-- Success sound alert after the nft is minted successfully ( Bonus )
-
 - Learn how to create another branch for the repository when you want to change an important section of the app with another choice like replacing Web3Modal with Wagmi ( To prevent affecting the main app ) ( Ask Roham )
 
-- **Dynamic NFTs**
+- **Dynamic NFTs** Tell media about this concept on your next meeting
 
 - **Look up disadvantages of using WAGMI as the wallet**
 
 - Learn how to use **Flowbite** & **Headless UI** for a better UI improvement
-
-- **Deploy the image on Polygon mainnet**
 
 - **Resolve the drop down overlap**
 
