@@ -20,6 +20,8 @@ Things to think about !!!!
 
 - **Resolve the drop down overlap**
 
+- **Add type check for inputs**
+
 ************************************************
 
 Questions ???? 
