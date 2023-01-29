@@ -28,6 +28,7 @@ Things to think about !!!!
 Questions ???? 
 
 - **What are React hooks? Try to fully grasp the concept** Very very very important to learn
+- **What is JSX**? Why we use this ending in some of our file names?
 - What is http, https request?
 - What useDebounce( ) does on our script?
 - What is SDK?
