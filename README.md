@@ -14,8 +14,6 @@ Things to think about !!!!
 
 - **Dynamic NFTs** Tell media about this concept on your next meeting
 
-- **Look up disadvantages of using WAGMI as the wallet**
-
 - Learn how to use **Flowbite** & **Headless UI** for a better UI improvement
 
 - **Resolve the drop down overlap**
