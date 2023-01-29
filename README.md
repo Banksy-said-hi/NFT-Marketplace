@@ -22,6 +22,7 @@ Things to think about !!!!
 
 - **Add type check for inputs**
 
+- **Put the environment vairbales in the .env file**
 ************************************************
 
 Questions ???? 
