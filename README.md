@@ -26,7 +26,7 @@ Things to think about !!!!
 
 - **Metadata in Opensea is not showing properly** Although a drop down is not specified, it is shown as "select". It's not cool!
 
-- **
+- **Technichal requirements**
 
 ************************************************
 
