@@ -14,8 +14,6 @@ Things to think about !!!!
 
 - **Dynamic NFTs** Tell media about this concept on your next meeting
 
-- Learn how to use **Flowbite** & **Headless UI** for a better UI improvement
-
 - **Resolve the drop down overlap**
 
 - **Add type check for inputs**
@@ -26,7 +24,7 @@ Things to think about !!!!
 
 - **Metadata in Opensea is not showing properly** Although a drop down is not specified, it is shown as "select". It's not cool!
 
-- **Technichal requirements**
+- **Technichal requirements** (1) Dedicated Gateway (2) Alchemy NFT service
 
 ************************************************
 
