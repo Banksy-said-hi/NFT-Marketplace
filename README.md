@@ -21,6 +21,9 @@ Things to think about !!!!
 - **Add type check for inputs**
 
 - **Put the environment vairbales in the .env file**
+
+- **Add some feature to handle the case when the transaction is rejected or canceled or whatever! Think how you can overcome this concern**
+
 ************************************************
 
 Questions ???? 
