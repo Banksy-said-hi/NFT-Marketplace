@@ -3,7 +3,7 @@ import { useAccount, useConnect, useDisconnect } from 'wagmi';
 import { useEffect, useState } from "react";
 import React from 'react'
 import { f_nftaddress } from "../config";
-import { NFTCard } from "./component/nftCard";
+import { NFTCard } from "../component/nftCard";
 
 // Resolve the React key error before jumping into deveoplment 
 
