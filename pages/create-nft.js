@@ -103,7 +103,6 @@ export default function CreateNFT () {
     const [ imageUrl, setImageUrl ] = useState(null);
     const [ tokenUrl, setTokenUrl ] = useState(null);
 
-    // const [ minting, setMinting ] = useState(false);
     const [ hintMessage, setHintMessage ] = useState("CONNECT YOUR WALLET AND UPLOAD THE IMAGE");
 
     const debouncedQuantity = useDebounce(quantity)
@@ -121,7 +120,7 @@ export default function CreateNFT () {
     })
 
 
-    const { config, error: prepareError, isError: isPrepareError} = usePrepareContractWrite({
+    const { config } = usePrepareContractWrite({
                 address: f_nftaddress,
                 abi: F_NFT.abi,
                 functionName: 'mint',
@@ -129,7 +128,7 @@ export default function CreateNFT () {
                 enabled: Boolean(debouncedQuantity),
             })
     
-    const { data, error, isError, write } = useContractWrite(config)
+    const { data,write } = useContractWrite(config)
     const { isLoading, isSuccess } = useWaitForTransaction({hash: data?.hash});
 
 
@@ -213,32 +212,6 @@ export default function CreateNFT () {
             }
         }, 20000)
     }
-    // async function mint() {
-    //     // if (!quantity) {
-    //     //     console.log("Quantity does not exist")
-    //     // } else if (!tokenUrl) {
-    //     //     console.log("Token URL does not exist")
-    //     //     console.log(tokenUrl)
-    //     //     console.log(quantity)
-    //     // } else {
-    //     //     console.log("Both parameters are provided")
-    //     // }
-    //     console.log(tokenUrl)
-    //     // console.log("You have passed the mint function");
-        
-    //     // .then(() => {
-    //     //     console.log("Minting is done");
-    //     //     setHintMessage("YOUR NFT IS SUCCESSFULLY CREATED")
-    //     //     setMinting(false)
-    //     // })
-    // }
-
-    // async function updateStates() {
-    //     if(isSuccess) {
-    //         setMinting(false)
-    //         setHintMessage("");
-    //     }
-    // }
 
     // Gain some information about how this function works
     const openInNewTab = url => {
@@ -562,7 +535,7 @@ export default function CreateNFT () {
                     {data && 
                     <button className="text-gray-900 bg-gradient-to-r w-full text-lg from-lime-200 via-lime-400 to-lime-500 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800 font-medium rounded-lg px-5 py-2.5 text-center mt-1 mb-1 inline-flex items-center" onClick={() => openInNewTab(`https://polygonscan.com/tx/${data.hash}`)}>
                         Polygon Block Explorer
-                        <svg aria-hidden="true" class="w-5 h-5 ml-2 -mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                        <svg aria-hidden="true" class="w-5 h-5 ml-2 -mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd"></path></svg>
                     </button>
                     }
 

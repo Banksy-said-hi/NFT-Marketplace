@@ -72,14 +72,14 @@ function MyApp({ Component, pageProps }) {
           <div className="flex mt-5">
             <div className="grow flex">
               <Link href="/" className="mr-12 text-cyan-100 hover:text-blue-600">
-                Home
+                Gallery
               </Link>
               <Link href="/create-nft" className="mr-12 text-cyan-100 hover:text-blue-600">
-                Create your NFT
+                Create NFT
               </Link>
-              {/* <Link href="/test" className="mr-12 text-cyan-100 hover:text-blue-600">
-                Test
-              </Link> */}
+              <Link href="/my-nfts" className="mr-12 text-cyan-100 hover:text-blue-600">
+                My NFTs
+              </Link>
             </div>
             <ConnectButton className="grow-0" chainStatus="name" accountStatus="full" />
           </div>

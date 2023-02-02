@@ -1,138 +1,57 @@
-import { ethers } from "ethers";
-import { useConnect, useDisconnect, useAccount } from "wagmi";
-import { useRouter } from "next/router";
-import { useState } from "react";
-import { useContractRead, useContractWrite, usePrepareContractWrite, useWaitForTransaction } from 'wagmi';
-
+import { Network, Alchemy } from "alchemy-sdk";
+import { useAccount, useConnect, useDisconnect } from 'wagmi';
+import { useEffect, useState } from "react";
+import React from 'react'
 import { f_nftaddress } from "../config";
-import F_NFT from "../utils/F_NFT.json";
+import { NFTCard } from "./component/nftCard";
 
 
-export default function Home() {
 
-  const [mintedTokens, setMintedTokens] = useState(null);
+const Home = () => {
 
-  useContractRead({
-    address: f_nftaddress,
-    abi: F_NFT.abi,
-    functionName: 'tokenIds',
-    onError(error) {
-        console.log('Error', error)
-    },
-    onSettled(data, error) {
-        console.log(`Current token id is: ${data}`)
-        setMintedTokens(data.toNumber());
-    },
-  })
+  const { address, isConnected } = useAccount();
+  const [ nfts, setNfts ] = useState(null)
 
-  return (
-    <div>
-      <h1 className="grid place-items-center h-full text-5xl my-20 py-10"><b>{mintedTokens}</b> NFTs have been created so far</h1>
-    </div>
-  );
+
+  // console.log(process.env.ALCHEMY_ID);
+  const settings = {
+    apiKey: 'LyM0bTSwrI9D3Y9d2FbR62Guwf1LAO9B', // Replace with your Alchemy API Key.
+    network: Network.MATIC_MAINNET, // Replace with your network.
+  };
+  const alchemy = new Alchemy(settings);
+
+  useEffect(() => {
+    fetchNfts()
+  }, [])
+
+  const fetchNfts = async () => {
+    console.log("Fetching NFTs ...");
+    const response = await alchemy.nft.getNftsForContract(f_nftaddress);
+    setNfts(response.nfts);
+    console.log(response.nfts);
+    console.log("Done")
+  }
+
+    return (
+      <div className="flex flex-wrap gap-y-12 mt-10 w-full gap-x-10 justify-center">
+        {
+          nfts ? nfts.map(nft => {
+            return (
+              <NFTCard nft={nft} key={nft.tokenId}></NFTCard>
+            )
+          }) :
+          <div className="grid h-screen place-items-center" role="status">
+              <svg aria-hidden="true" className="inline w-20 h-20 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
+                  <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
+              </svg>
+              <span className="sr-only">Loading...</span>
+          </div>
+        }
+      </div>
+
+    )
 }
 
-
-  // const { connectors, connect } = useConnect()
-  // const { address, isConnected } = useAccount();
-  // const { disconnect } = useDisconnect()
-  // const router = useRouter()
-
-  // useEffect(() => {
-  //   if (isConnected) router.replace("/create-fractional-item");
-  // }, [isConnected]);
-
-  // if (isConnected)
-  //   return (
-  //     <div>
-  //       Connected to {address}
-  //     </div>
-  //   )
-
-  // const [ nfts, setNfts ] = useState([]);
-  // const [ loadingState, setLoadingState ] = useState("not-loaded");
-  // const { isOpen, open, close } = useConnectModal()
-  // const { connected } = useConnected()
-
-  // useEffect(() => {
-  //   loadNFTs()
-  // }, []);
-
-  // async function loadNFTs() {
-  //   const provider = new ethers.providers.JsonRpcProvider("https://rpc-mumbai.matic.today");
-
-  //   const tokenContract = new ethers.Contract(nftaddress, NFT.abi, provider);
-  //   const marketContract = new ethers.Contract(nftmarketaddress, Market.abi, provider);
-
-  //   const data = await marketContract.fetchMarketItems();
-  //   const items = await Promise.all(data.map(async i => {
-  //     const tokenUri = await tokenContract.tokenURI(i.tokenId)
-  //     const meta = await axios.get(tokenUri);
-  //     let price = ethers.utils.formatUnits(i.price.toString(), "ether");
-  //     let item = {
-  //       price,
-  //       tokenId: i.tokenId.toNumber(),
-  //       seller: i.seller,
-  //       owner: i.owner,
-  //       image: meta.data.image,
-  //       name: meta.data.name,
-  //       description: meta.data.description
-  //     }
-  //     return item
-  //   }))
-  //   setNfts(items);
-  //   setLoadingState("Loaded");
-  // }
-
-  // async function buyNft(nft) {
-  //   const web3Modal = new Web3Modal()
-  //   const connection = await web3Modal.connect()
-  //   const provider = new ethers.providers.Web3Provider(connection)
-  //   const signer = provider.getSigner()
-  //   const contract = new ethers.Contract(nftmarketaddress, Market.abi, signer)
-  //   // console.log(`Trying to buy the token number ${nft.tokenId} `);
-  //   // console.log(`The price is ${nft.price}`);
-  //   // console.log(nft.price.toString());
-  //   const price = ethers.utils.parseUnits(nft.price.toString(), 'ether')
-  //   // Problem is located here
-  //   const transaction = await contract.createMarketSale(nftaddress, nft.tokenId, {
-  //     value: price
-  //   })
-  //   await transaction.wait()
-  //   loadNFTs()
-  // }
-
-
-  // if (loadingState == "Loaded" && !nfts.length) return (
-  //   <h1 className="px-20 py-10 text-3xl">No items in marketplace</h1>
-  // )
-  // <div className="flex justify-center">
-  //   <div className="px-4" style={{ maxWidth: "1600px"}}>
-  //     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
-  //       {
-  //         nfts.map((nft, i) => (
-  //           <div key={i} className="border shadow rounded-xl overflow-hidden">
-  //             <img src={nft.image}/>
-  //             <div className="p-4">
-  //               <p style={{ height: "64px" }} className="text-2xl font-semibold">{nft.name}</p>
-  //               <div style={{ height: "70px", overflow: "hidden" }}>
-  //                 <p className="text-gray-400">{nft.description}</p>
-  //               </div>
-  //             </div>
-  //             <div className="p-4 bg-black">
-  //               <p className="text-2xl mb-4 font-bold text-white">{nft.price} MATIC</p>
-  //               <button className="w-full bg-pink-500 text-white font-bold py-2 px-12 rounded" onClick={() => buyNft(nft)}>Buy</button>
-  //             </div>
-  //           </div>
-  //         ))
-  //       }
-  //     </div>
-  //   </div>
-  // </div>
-
-
-
-
-
-
+export default Home
 
