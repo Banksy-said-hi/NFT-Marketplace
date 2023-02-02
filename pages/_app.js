@@ -74,10 +74,10 @@ function MyApp({ Component, pageProps }) {
               <Link href="/" className="mr-12 text-cyan-100 hover:text-blue-600">
                 Gallery
               </Link>
-              <Link href="/create-nft" className="mr-12 text-cyan-100 hover:text-blue-600">
+              <Link href="/create-nft.page" className="mr-12 text-cyan-100 hover:text-blue-600">
                 Create NFT
               </Link>
-              <Link href="/my-nfts" className="mr-12 text-cyan-100 hover:text-blue-600">
+              <Link href="/my-nfts.page" className="mr-12 text-cyan-100 hover:text-blue-600">
                 My NFTs
               </Link>
             </div>

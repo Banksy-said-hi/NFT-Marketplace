@@ -3,7 +3,7 @@ import { useAccount, useConnect, useDisconnect } from 'wagmi';
 import { useEffect, useState } from "react";
 import React from 'react'
 import { f_nftaddress } from "../config";
-import { NFTCard } from "../component/nftCard";
+import { NFTCard } from "./components/nftCard";
 
 // Resolve the React key error before jumping into deveoplment 
 
@@ -16,7 +16,7 @@ import { NFTCard } from "../component/nftCard";
 
 // Simple and Sweat
 
-const test = () => {
+const MyNFTs = () => {
 
   const { address, isConnected } = useAccount();
   const [ nfts, setNfts ] = useState(null)
@@ -73,5 +73,5 @@ const test = () => {
     )
 }
 
-export default test
+export default MyNFTs
 
