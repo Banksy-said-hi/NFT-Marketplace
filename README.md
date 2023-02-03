@@ -14,23 +14,18 @@ Things to think about !!!!
 
 - **Dynamic NFTs** Tell media about this concept on your next meeting
 
-- **Resolve the drop down overlap**
-
 - **Add type check for inputs**
 
 - **Put the environment vairbales in the .env file**
 
 - **Add some feature to handle the case when the transaction is rejected or canceled or whatever! Think how you can overcome this concern**
 
-- **Metadata in Opensea is not showing properly** Although a drop down is not specified, it is shown as "select". It's not cool!
-
-- **Technichal requirements** (1) Dedicated Gateway (2) Alchemy NFT service
 
 ************************************************
 
 Questions ???? 
 
-- **What are React hooks? Try to fully grasp the concept** Very very very important to learn
+- **Absolute** and **Relative** keyword of the CSS in Tailwindcss?
 - **What is JSX**? Why we use this ending in some of our file names?
 - What is http, https request?
 - What useDebounce( ) does on our script?
