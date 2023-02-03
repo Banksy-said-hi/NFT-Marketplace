@@ -80,6 +80,9 @@ function MyApp({ Component, pageProps }) {
               <Link href="/my-nfts" className="mr-12 text-cyan-100 hover:text-blue-600">
                 My NFTs
               </Link>
+              <Link href="/test" className="mr-12 text-cyan-100 hover:text-blue-600">
+                test
+              </Link>
             </div>
             <ConnectButton className="grow-0" chainStatus="name" accountStatus="full" />
           </div>

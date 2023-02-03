@@ -100,6 +100,8 @@ export default function CreateNFT () {
     const [ description, setDescription ] = useState(null);
     const [ quantity, setQuantity ] = useState(null);
 
+    const [ metadata, setMetadata ] = useState(null)
+
     const [ imageUrl, setImageUrl ] = useState(null);
     const [ tokenUrl, setTokenUrl ] = useState(null);
 
@@ -156,27 +158,58 @@ export default function CreateNFT () {
     }
 
     // Return statements should be more precise for existense check
-    // After the createmetadata button is clicked, It should be checked that whether jpeg file and all other information are provided
     async function createMetadata() {
-        // setMinting(true);
         setHintMessage("CREATING METADATA...");
-        // if (!country || !type || !field || !style || !technique || !quantity || !description || !artist || !year || !name || !imageUrl) return
-        const metadata = JSON.stringify({ 
-            name, 
-            description, 
-            image: imageUrl,
-            properties: {
-                Field: field.name,
-                Technique: technique.name,
-                Type: type.name,
-                Style: style.name,
-                Artist: artist,
-                Year: year,
-                Country: country
-            }
-        })
+        let metadata;
+        // These if statements should be summarized
+        if (field.name == "Painting") {
+            metadata = JSON.stringify({ 
+                name, 
+                description, 
+                image: imageUrl,
+                properties: {
+                    Field: field.name,
+                    Technique: technique.name,
+                    Type: type.name,
+                    Style: style.name,
+                    Artist: artist,
+                    Year: year,
+                    Country: country
+                }
+            })
+        } else if (field.name == "Sculpture") {
+            metadata = JSON.stringify({ 
+                name, 
+                description, 
+                image: imageUrl,
+                properties: {
+                    Field: field.name,
+                    Artist: artist,
+                    Year: year,
+                    Country: country
+                }
+            })
+        } else if (field.name == "Photography") {
+            metadata = JSON.stringify({ 
+                name, 
+                description, 
+                image: imageUrl,
+                properties: {
+                    Field: field.name,
+                    Type: type.name,
+                    Artist: artist,
+                    Year: year,
+                    Country: country
+                }
+            })
+        }
+
         console.log(`Metadata created: \n\n ${metadata}`);
         setHintMessage("METADATA CREATED");
+        upload(metadata)
+    }   
+
+    async function upload(metadata) {
         try {
             setHintMessage("TRYING TO UPLOAD METADATA TO IPFS")
             const added = await client.add(metadata);
@@ -188,11 +221,8 @@ export default function CreateNFT () {
         } catch (error) {
             console.log("Error happened: ", error);
             setHintMessage("AN ERROR HAPPENED! CHECK CONSOLE")
-            setMinting(false)
         }
-
-
-    }   
+    }
 
 
     async function mint() {
@@ -249,7 +279,7 @@ export default function CreateNFT () {
                         />
 
                         <Listbox value={field} onChange={setField}>
-                            <div className="relative my-1">
+                            <div className="relative my-2">
                                 <Listbox.Button className="relative cursor-default w-full rounded-lg bg-white py-2 pl-3 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
                                     <span className="block truncate">{field.name}</span>
                                     <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
@@ -257,7 +287,7 @@ export default function CreateNFT () {
                                     </span>
                                 </Listbox.Button>
                                 <Transition as={Fragment} leave="transition ease-in duration-100" leaveFrom="opacity-100" leaveTo="opacity-0">
-                                    <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+                                    <Listbox.Options className="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
                                         {fields.map((field, fieldIdx) => (
                                             <Listbox.Option
                                             key={fieldIdx}
@@ -294,7 +324,7 @@ export default function CreateNFT () {
                         {field.name == "Painting" && 
                         <div>
                             <Listbox value={type} onChange={setType}>
-                            <div className="relative my-1">
+                            <div className="relative my-3">
                                 <Listbox.Button className="relative w-full cursor-default rounded-lg bg-white py-2 pl-3 pr-10 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
                                     <span className="block truncate">{type.name}</span>
                                     <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
@@ -310,7 +340,7 @@ export default function CreateNFT () {
                                     leaveFrom="opacity-100"
                                     leaveTo="opacity-0"
                                 >
-                                    <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+                                    <Listbox.Options className="absolute z-20 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
                                         {painting_Types.map((type, typeIdx) => (
                                             <Listbox.Option
                                             key={typeIdx}
@@ -360,7 +390,7 @@ export default function CreateNFT () {
                                         leaveFrom="opacity-100"
                                         leaveTo="opacity-0"
                                     >
-                                        <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+                                        <Listbox.Options className="absolute z-30 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
                                             {painting_Styles.map((style, styleIdx) => (
                                                 <Listbox.Option
                                                 key={styleIdx}
@@ -410,7 +440,7 @@ export default function CreateNFT () {
                                         leaveFrom="opacity-100"
                                         leaveTo="opacity-0"
                                     >
-                                        <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+                                        <Listbox.Options className="absolute z-40 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
                                             {painting_Techniques.map((technique, techniqueIdx) => (
                                                 <Listbox.Option
                                                 key={techniqueIdx}
@@ -467,6 +497,7 @@ export default function CreateNFT () {
                                     <Listbox.Options className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
                                         {photography_Types.map((type, typeIdx) => (
                                             <Listbox.Option
+
                                             key={typeIdx}
                                             className={({ active }) =>
                                                 `relative cursor-default select-none py-2 pl-10 pr-4 ${
@@ -500,7 +531,7 @@ export default function CreateNFT () {
                         }
 
                         <textarea
-                            placeholder="Description" 
+                            placeholder="Additional Information" 
                             className="mt-1 border rounded p-3 ring-1 ring-blue-300 w-full" 
                             onChange={e => setDescription(e.target.value)}
                         /> 

@@ -51,7 +51,7 @@ const MyNFTs = () => {
   // };
 
     return (
-      <div className="flex flex-wrap gap-y-12 mt-4 w-full gap-x-8 justify-center">
+      <div className="flex flex-wrap gap-y-12 my-8 w-full gap-x-8 justify-center">
         {
           nfts ? nfts.map((nft, index) => {
             if (nft.contract.address == f_nftaddress) {
