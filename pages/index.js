@@ -33,7 +33,7 @@ const Home = () => {
   }
 
     return (
-      <div className="flex flex-wrap gap-y-12 my-10 w-full gap-x-10 justify-center">
+      <div className="flex flex-wrap gap-y-5 mt-10 w-full gap-x-10 justify-center">
         {
           nfts ? nfts.map(nft => {
             return (

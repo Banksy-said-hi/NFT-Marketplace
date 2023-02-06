@@ -4,6 +4,7 @@ import { CheckIcon, ChevronUpDownIcon } from '@heroicons/react/20/solid'
 import { create } from 'ipfs-http-client';
 import { useDebounce } from 'use-debounce'
 import { useContractRead, useContractWrite, usePrepareContractWrite, useWaitForTransaction } from 'wagmi';
+import { useRouter } from 'next/router';
 
 import { f_nftaddress } from "../config";
 
@@ -11,6 +12,7 @@ import F_NFT from "../utils/F_NFT.json";
 
 const projectId = "2HflEh1RkD6PNf3zJemWJkOaxeR"
 const projectSecret = "0bd137ef81a88899c21d41b4618a1b94"
+
 
 const auth =
 'Basic ' + Buffer.from(projectId + ':' + projectSecret).toString('base64');
@@ -100,8 +102,6 @@ export default function CreateNFT () {
     const [ description, setDescription ] = useState(null);
     const [ quantity, setQuantity ] = useState(null);
 
-    const [ metadata, setMetadata ] = useState(null)
-
     const [ imageUrl, setImageUrl ] = useState(null);
     const [ tokenUrl, setTokenUrl ] = useState(null);
 
@@ -109,17 +109,19 @@ export default function CreateNFT () {
 
     const debouncedQuantity = useDebounce(quantity)
 
-    useContractRead({
-        address: f_nftaddress,
-        abi: F_NFT.abi,
-        functionName: 'tokenIds',
-        onError(error) {
-            console.log('Error', error)
-        },
-        onSettled(data, error) {
-            console.log(`Current token id is: ${data}`)
-        },
-    })
+    const router = useRouter();
+
+    // useContractRead({
+    //     address: f_nftaddress,
+    //     abi: F_NFT.abi,
+    //     functionName: 'tokenIds',
+    //     onError(error) {
+    //         console.log('Error', error)
+    //     },
+    //     onSettled(data, error) {
+    //         console.log(`Current token id is: ${data}`)
+    //     },
+    // })
 
 
     const { config } = usePrepareContractWrite({
@@ -234,19 +236,11 @@ export default function CreateNFT () {
             setHintMessage("AN ERROR HAPPENED! CHECK CONSOLE FOR MORE INFO")
             console.log(error);
         }
+        setHintMessage("YOU SUCCESSFULLY MINTED YOUR NFT");
         setTimeout(() => {
-            if(isSuccess) {
-                setHintMessage("YOUR NFT IS CREATED")
-            } else if(isLoading) {
-                setHintMessage("YOUR TRANSACTION IS STILL IN PROCESS")
-            }
+            router.push("/");
         }, 20000)
     }
-
-    // Gain some information about how this function works
-    const openInNewTab = url => {
-        window.open(url, '_blank', 'noopener,noreferrer');
-    };
 
 
     return (
@@ -258,27 +252,31 @@ export default function CreateNFT () {
                     }
                     <div hidden={tokenUrl}>
                         <input 
+                            disabled={!imageUrl}
                             placeholder="Name" 
                             className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300 w-full" 
                             onChange={e => setName(e.target.value)}
                         />
                         <input 
+                            disabled={!imageUrl}
                             placeholder="Artist" 
                             className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300 w-full" 
                             onChange={e => setArtist(e.target.value)}
                         />
-                        <input 
+                        <input
+                            disabled={!imageUrl} 
                             placeholder="Year" 
                             className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300 w-full" 
                             onChange={e => setYear(e.target.value)}
                         />
                         <input 
+                            disabled={!imageUrl}
                             placeholder="Country" 
                             className="my-1 border rounded p-3 h-1.5 ring-1 ring-blue-300 w-full" 
                             onChange={e => setCountry(e.target.value)}
                         />
 
-                        <Listbox value={field} onChange={setField}>
+                        <Listbox value={field} onChange={setField} disabled={!imageUrl}>
                             <div className="relative my-2">
                                 <Listbox.Button className="relative cursor-default w-full rounded-lg bg-white py-2 pl-3 text-left shadow-md focus:outline-none focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-300 sm:text-sm">
                                     <span className="block truncate">{field.name}</span>
@@ -531,6 +529,7 @@ export default function CreateNFT () {
                         }
 
                         <textarea
+                            disabled={!imageUrl}
                             placeholder="Additional Information" 
                             className="mt-1 border rounded p-3 ring-1 ring-blue-300 w-full" 
                             onChange={e => setDescription(e.target.value)}
@@ -556,10 +555,10 @@ export default function CreateNFT () {
                     </button>        
                     }
 
-                    {tokenUrl && 
+                    {/* {tokenUrl && 
                     <button className="text-gray-900 bg-gradient-to-r w-full text-lg from-lime-200 via-lime-400 to-lime-500 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800 font-medium rounded-lg px-5 py-2.5 text-center mb-1 inline-flex items-center" onClick={() => openInNewTab(tokenUrl)}>
                         Token's Metadata
-                        <svg aria-hidden="true" class="w-5 h-5 ml-2 -mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                        <svg aria-hidden="true" className="w-5 h-5 ml-2 -mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd"></path></svg>
                     </button>
                     }
 
@@ -568,7 +567,7 @@ export default function CreateNFT () {
                         Polygon Block Explorer
                         <svg aria-hidden="true" class="w-5 h-5 ml-2 -mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd"></path></svg>
                     </button>
-                    }
+                    } */}
 
                 </div>
                 
