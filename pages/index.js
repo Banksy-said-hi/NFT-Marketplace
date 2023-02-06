@@ -3,7 +3,7 @@ import { useAccount, useConnect, useDisconnect } from 'wagmi';
 import { useEffect, useState } from "react";
 import React from 'react'
 import { f_nftaddress } from "../config";
-import { NFTCard } from "./components/nftCard";
+import { NFTCard } from "../components/nftCard";
 
 
 
