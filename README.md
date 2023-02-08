@@ -20,9 +20,8 @@ Things to think about !!!!
 
 - **Add some feature to handle the case when the transaction is rejected or canceled or whatever! Think how you can overcome this concern**
 
-- **User should be asked to connect the wallet once the app is loaded** If connected, continue. If not, please conncect. Sweet!
+- **User should be asked to connect the wallet once the MyNFT section is loaded** If connected, continue. If not, please conncect. Sweet!
 
-- 
 
 
 ************************************************
