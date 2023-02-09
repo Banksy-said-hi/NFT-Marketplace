@@ -5,10 +5,18 @@ export const NFTCard = ({nft}) => {
             <div className="rounded-md">
                 <img className="object-cover h-128 w-full rounded-t-md" src={nft.media[0].gateway}></img>
             </div>
-            <div className="flex flex-col y-gap-2 px-2 py-3 bg-slate-100  h-110">
+
+
+
+            <div className="flex flex-col y-gap-2 px-2 py-1.5 bg-slate-100  h-110">
                 <div className="flex items-center">
-                    <h2 className="text-m text-gray-800"><b>{nft.title}</b></h2>
-                    <p className="text-xs ml-1">by {nft.rawMetadata.properties.Artist}</p>
+                    <h2 className="text-sm text-gray-800"><b>{nft.title}</b></h2>
+                    {
+                        nft.balance && <p className="text-sm text-white bg-teal-300 border border-teal-300 px-1 rounded-md ml-auto">{nft.balance}</p>
+                    }
+                </div>
+                <div>
+                    <p className="text-xs">{nft.rawMetadata.properties.Artist}</p>
                 </div>
                 <div className="flex-grow">
                     <p className="text-gray-600 text-xs">{nft.description?.substr(0, 150)}</p>
@@ -16,6 +24,9 @@ export const NFTCard = ({nft}) => {
             </div>
 
 
+            <div className="w-full bg-teal-200 text-center ">
+                <p className="text-sm"></p>
+            </div>
 
             <div className="flex w-full">
                 <a className="w-1/2 text-xs bg-teal-300 rounded-b-md text-center inline-flex items-center px-6 py-2.5" target={"_blank"} href={nft.tokenUri.raw}>
