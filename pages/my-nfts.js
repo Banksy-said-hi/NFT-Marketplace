@@ -5,15 +5,6 @@ import React from 'react'
 import { f_nftaddress } from "../config";
 import { NFTCard } from "../components/nftCard";
 
-// Resolve the React key error before jumping into deveoplment 
-
-// This component must fetch all of the NFTs an address owns on a specific network
-// And then while rendering, it should filter the nft array to only show nfts that 
-// Have been minted through the platform's smart contract. 
-
-// So if nft.contract.address === "f_nftaddress", images shows up
-// If not, it does not show up
-
 // Simple and Sweat
 
 const MyNFTs = () => {
@@ -42,16 +33,8 @@ const MyNFTs = () => {
     console.log("Done")
   }
 
-  //   // Fetch all the NFTs owned by elanhalpern.eth
-  // const fetchNfts = async () => {
-  //   // Get all NFTs
-  //   const nfts = await alchemy.nft.getNftsForOwner(address);
-  //   // Print NFTs
-  //   console.log(nfts);
-  // };
-
     return (
-      <div className="flex flex-wrap gap-y-12 my-8 w-full gap-x-8 justify-center">
+      <div className="flex flex-wrap gap-y-6 my-10 w-full gap-x-8 justify-center">
         {
           nfts ? nfts.map((nft, index) => {
             if (nft.contract.address == f_nftaddress) {
