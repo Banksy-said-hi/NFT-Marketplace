@@ -16,7 +16,7 @@ Things to think about !!!!
 
 - **Add some feature to handle the case when the transaction is rejected or canceled or whatever! Think how you can overcome this concern**
 
-- 25 hours until Feb 9th
+- 25 hours until Feb 9th + 5 hours Feb 9th
 
 ************************************************
 
