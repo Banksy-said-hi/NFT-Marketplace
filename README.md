@@ -8,8 +8,6 @@ Things to think about !!!!
 
 - NFT.Storage: ( https://nft.storage/docs/how-to/mint-erc-1155/ ) ( Decide between infura, alchemy, nft.storage, Pinata, ... )
 
-- How to fetch all NFTs of an account by Alchemy or any other tool( Alchemy(slack), look up the available solutions ) 
-
 - Learn how to create another branch for the repository when you want to change an important section of the app with another choice like replacing Web3Modal with Wagmi ( To prevent affecting the main app ) ( Ask Roham )
 
 - **Dynamic NFTs** Tell media about this concept on your next meeting
@@ -20,6 +18,9 @@ Things to think about !!!!
 
 - **Add some feature to handle the case when the transaction is rejected or canceled or whatever! Think how you can overcome this concern**
 
+- **User should be asked to connect the wallet once the MyNFT section is loaded** If connected, continue. If not, please conncect. Sweet!
+
+- 25 hours until Feb 9th
 
 ************************************************
 
