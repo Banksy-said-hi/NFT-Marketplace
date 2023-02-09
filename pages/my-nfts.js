@@ -2,7 +2,7 @@ import { Network, Alchemy } from "alchemy-sdk";
 import { useAccount, useConnect, useDisconnect } from 'wagmi';
 import { useEffect, useState } from "react";
 import React from 'react'
-import { f_nftaddress } from "../config";
+import { f_nftaddress_mumbai } from "../config";
 import { NFTCard } from "../components/nftCard";
 
 // Simple and Sweat
@@ -16,7 +16,7 @@ const MyNFTs = () => {
   // console.log(process.env.ALCHEMY_ID);
   const settings = {
     apiKey: 'LyM0bTSwrI9D3Y9d2FbR62Guwf1LAO9B', // Replace with your Alchemy API Key.
-    network: Network.MATIC_MAINNET, // Replace with your network.
+    network: Network.MATIC_MUMBAI, // Replace with your network.
   };
   const alchemy = new Alchemy(settings);
 
@@ -35,9 +35,9 @@ const MyNFTs = () => {
 
     return (
       <div className="flex flex-wrap gap-y-6 my-10 w-full gap-x-8 justify-center">
-        { isConnected ? 
+        {isConnected ? 
           nfts ? nfts.map((nft, index) => {
-            if (nft.contract.address == f_nftaddress) {
+            if (nft.contract.address == f_nftaddress_mumbai) {
               return (
                 <NFTCard nft={nft} key={index}></NFTCard>
               )

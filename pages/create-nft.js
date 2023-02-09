@@ -6,7 +6,7 @@ import { useDebounce } from 'use-debounce'
 import { useContractRead, useContractWrite, usePrepareContractWrite, useWaitForTransaction } from 'wagmi';
 import { useRouter } from 'next/router';
 
-import { f_nftaddress } from "../config";
+import { f_nftaddress, f_nftaddress_mumbai } from "../config";
 
 import F_NFT from "../utils/F_NFT.json";
 
@@ -125,7 +125,7 @@ export default function CreateNFT () {
 
 
     const { config } = usePrepareContractWrite({
-                address: f_nftaddress,
+                address: f_nftaddress_mumbai,
                 abi: F_NFT.abi,
                 functionName: 'mint',
                 args: [ parseInt(debouncedQuantity), tokenUrl, []],

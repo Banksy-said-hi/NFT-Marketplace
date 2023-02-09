@@ -2,7 +2,7 @@ import Link from "next/link";
 import '../styles/globals.css';
 import '@rainbow-me/rainbowkit/styles.css';
 
-import { polygon } from '@wagmi/core/chains';
+import { polygonMumbai } from '@wagmi/core/chains';
 
 import { publicProvider } from "wagmi/providers/public";
 
@@ -29,7 +29,7 @@ import { configureChains, createClient, WagmiConfig } from "wagmi";
 
 
 const { chains, provider } = configureChains(
-  [ polygon ],
+  [ polygonMumbai ],
   [ publicProvider() ]
 )
 
