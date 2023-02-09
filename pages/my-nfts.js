@@ -35,7 +35,7 @@ const MyNFTs = () => {
 
     return (
       <div className="flex flex-wrap gap-y-6 my-10 w-full gap-x-8 justify-center">
-        {
+        { isConnected ? 
           nfts ? nfts.map((nft, index) => {
             if (nft.contract.address == f_nftaddress) {
               return (
@@ -50,6 +50,8 @@ const MyNFTs = () => {
               </svg>
               <span className="sr-only">Loading...</span>
           </div>
+          :
+          <h2 className="text-center">Please connect your wallet first</h2>
         }
       </div>
 
