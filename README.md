@@ -22,7 +22,7 @@ Things to think about !!!!
 
 - **User should be asked to connect the wallet once the MyNFT section is loaded** If connected, continue. If not, please conncect. Sweet!
 
-
+- 25 hours until Feb 9th
 
 ************************************************
 
