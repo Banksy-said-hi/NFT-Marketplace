@@ -16,7 +16,7 @@ Things to think about !!!!
 
 - **Add some feature to handle the case when the transaction is rejected or canceled or whatever! Think how you can overcome this concern**
 
-- You have enabled experimental feature (appDir) in next.config.js. **What is this statement** resolve it
+- You have enabled experimental feature (appDir) in next.config.js. **What is this statement?** resolve it
 
 - 25 hours until Feb 9th + 5 hours Feb 9th
 
