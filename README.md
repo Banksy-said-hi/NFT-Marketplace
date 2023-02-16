@@ -23,6 +23,10 @@ Things to think about !!!!
 - Put external variables (drop down values) in another file, Implement alphebatic order on drop down
 
 - **Add wallet connect warning to _App.js** to ask users to connect wallets at the start
+
+- You'll need this **https://headlessui.com/react/dialog**
+
+_ Also **MaterialUI**
 ************************************************
 
 Questions ???? 
