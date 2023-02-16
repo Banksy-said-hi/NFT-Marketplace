@@ -10,7 +10,7 @@ Things to think about !!!!
 
 - **Dynamic NFTs** Tell media about this concept on your next meeting
 
-- **Add type check for inputs**
+- **Add type check for inputs**, only integers in number related ones,
 
 - **Put the environment vairbales in the .env file**
 
