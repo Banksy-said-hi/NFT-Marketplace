@@ -8,20 +8,25 @@ Things to think about !!!!
 
 - NFT.Storage: ( https://nft.storage/docs/how-to/mint-erc-1155/ ) ( Decide between infura, alchemy, nft.storage, Pinata, ... )
 
-- Learn how to create another branch for the repository when you want to change an important section of the app with another choice like replacing Web3Modal with Wagmi ( To prevent affecting the main app ) ( Ask Roham )
-
 - **Dynamic NFTs** Tell media about this concept on your next meeting
 
-- **Add type check for inputs**
+- **Add type check for inputs**, only integers in number related ones,
 
 - **Put the environment vairbales in the .env file**
 
 - **Add some feature to handle the case when the transaction is rejected or canceled or whatever! Think how you can overcome this concern**
 
-- **User should be asked to connect the wallet once the MyNFT section is loaded** If connected, continue. If not, please conncect. Sweet!
+- You have enabled experimental feature (appDir) in next.config.js. **What is this statement?** resolve it
 
-- 25 hours until Feb 9th
+- 25 hours until Feb 9th + 5 hours Feb 9th + 6 hours Feb 13th
 
+- Put external variables (drop down values) in another file, Implement alphebatic order on drop down
+
+- **Add wallet connect warning to _App.js** to ask users to connect wallets at the start
+
+- You'll need this **https://headlessui.com/react/dialog**
+
+_ Also **MaterialUI**
 ************************************************
 
 Questions ???? 
@@ -29,7 +34,7 @@ Questions ????
 - **Absolute** and **Relative** keyword of the CSS in Tailwindcss?
 - **What is JSX**? Why we use this ending in some of our file names?
 - What is http, https request?
-- What useDebounce( ) does on our script?
+- **What useDebounce( ) does on our script?**
 - What is SDK?
 - difference between let, const, var in JS
 - What is RPC Endpoint? What is api?
