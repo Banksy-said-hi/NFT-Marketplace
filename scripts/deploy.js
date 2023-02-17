@@ -15,15 +15,15 @@ async function main() {
   // console.log("*************************************");
   // console.log(`NFT Marketplace is deployed on the address below: \n \n ${nftmarket.address} \n `);
 
-  // console.log("*************************************");
-  // const NFT = await ethers.getContractFactory("NFT");
-  // const nft = await NFT.deploy(nftmarket.address);
-  // await nft.deployed();
-  // console.log(`NFT minting smart contract is deployed on the address below: \n \n ${nft.address} \n `);
+  console.log("*************************************");
+  const Marketplace = await ethers.getContractFactory("Marketplace");
+  const marketplace = await Marketplace.deploy();
+  await marketplace.deployed();
+  console.log(`Marketplace smart contract is deployed on the address below: \n \n ${marketplace.address} \n `);
 
   console.log("*************************************");
   const F_NFT = await ethers.getContractFactory("F_NFT");
-  const f_nft = await F_NFT.deploy();
+  const f_nft = await F_NFT.deploy(marketplace.address);
   await f_nft.deployed();
   console.log(`Fractional NFT minting smart contract is deployed on the address below: \n \n ${f_nft.address} \n `);
 

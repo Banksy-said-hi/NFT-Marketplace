@@ -2,36 +2,18 @@ import Link from "next/link";
 import '../styles/globals.css';
 import '@rainbow-me/rainbowkit/styles.css';
 
-import { polygonMumbai } from '@wagmi/core/chains';
-
-import { publicProvider } from "wagmi/providers/public";
-
-import { ConnectButton } from '@rainbow-me/rainbowkit';
-
-import { connectorsForWallets, RainbowKitProvider } from '@rainbow-me/rainbowkit';
-
-import { ledgerWallet } from '@rainbow-me/rainbowkit/wallets';
-
-import {
-  injectedWallet,
-  metaMaskWallet,
-  walletConnectWallet,
-} from '@rainbow-me/rainbowkit/wallets';
-
 import { configureChains, createClient, WagmiConfig } from "wagmi";
 
+import { polygonMumbai } from '@wagmi/core/chains';
+import { publicProvider } from "wagmi/providers/public";
+import { ConnectButton } from '@rainbow-me/rainbowkit';
+import { connectorsForWallets, RainbowKitProvider } from '@rainbow-me/rainbowkit';
+import { ledgerWallet } from '@rainbow-me/rainbowkit/wallets';
+import { injectedWallet,metaMaskWallet, walletConnectWallet } from '@rainbow-me/rainbowkit/wallets';
 
-// import { alchemyProvider } from 'wagmi/providers/alchemy';
-// import { LedgerConnector } from '@wagmi/connectors/ledger'
-
-// Add a url for the polygon Mumbai network according to the 
-// RainbowKit documentation
 
 
-const { chains, provider } = configureChains(
-  [ polygonMumbai ],
-  [ publicProvider() ]
-)
+const { chains, provider } = configureChains([ polygonMumbai ],[ publicProvider() ])
 
 const connectors = connectorsForWallets([
   {
@@ -55,12 +37,7 @@ const connectors = connectorsForWallets([
   }
 ])
 
-
-const wagmiClient = createClient({
-  autoConnect: true,
-  connectors,
-  provider
-})
+const wagmiClient = createClient( {autoConnect: true, connectors,provider })
 
 
 function MyApp({ Component, pageProps }) {
@@ -80,9 +57,9 @@ function MyApp({ Component, pageProps }) {
               <Link href="/my-nfts" className="mr-12 text-cyan-100 hover:text-blue-600">
                 My NFTs
               </Link>
-              {/* <Link href="/test" className="mr-12 text-cyan-100 hover:text-blue-600">
+              <Link href="/test" className="mr-12 text-cyan-100 hover:text-blue-600">
                 test
-              </Link> */}
+              </Link>
             </div>
             <ConnectButton className="grow-0" chainStatus="name" accountStatus="full" />
           </div>

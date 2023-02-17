@@ -3,8 +3,10 @@ import { Listbox, Transition, Dialog } from '@headlessui/react';
 import { CheckIcon, ChevronUpDownIcon } from '@heroicons/react/20/solid'
 import { create } from 'ipfs-http-client';
 import { useDebounce } from 'use-debounce'
-import { useContractRead, useContractWrite, usePrepareContractWrite, useWaitForTransaction } from 'wagmi';
+import { useContractWrite, usePrepareContractWrite, useWaitForTransaction } from 'wagmi';
 import { useRouter } from 'next/router';
+import { Menu } from '@headlessui/react';
+
 
 import { f_nftaddress, f_nftaddress_mumbai } from "../config";
 
@@ -42,7 +44,6 @@ const painting_Types = [
     { name: 'Allegory Painting'},
 ] 
 
-// Implement alphebatic order on drop down
 const painting_Styles = [
     { name: 'Renaissance'},
     { name: 'Mannerism'},
@@ -111,28 +112,29 @@ export default function CreateNFT () {
 
     const router = useRouter();
 
-    // useContractRead({
-    //     address: f_nftaddress,
-    //     abi: F_NFT.abi,
-    //     functionName: 'tokenIds',
-    //     onError(error) {
-    //         console.log('Error', error)
-    //     },
-    //     onSettled(data, error) {
-    //         console.log(`Current token id is: ${data}`)
-    //     },
-    // })
-
-
     const { config } = usePrepareContractWrite({
-                address: f_nftaddress_mumbai,
-                abi: F_NFT.abi,
-                functionName: 'mint',
-                args: [ parseInt(debouncedQuantity), tokenUrl, []],
-                enabled: Boolean(debouncedQuantity),
-            })
+        address: f_nftaddress_mumbai,
+        abi: F_NFT.abi,
+        functionName: 'mint',
+        args: [ parseInt(debouncedQuantity), tokenUrl, []],
+        enabled: Boolean(debouncedQuantity),
+    })
     
-    const { data,write } = useContractWrite(config)
+    const { data, write } = useContractWrite({
+        ...config, 
+        onError(error) {
+            console.log('Error', error)
+        },
+        onSuccess(data) {
+            console.log('Success', data)
+        },
+        onSettled() {
+            setTimeout(() => {
+                router.push("/my-nfts")
+            }, 8000)
+        }
+    })
+
     const { isLoading, isSuccess } = useWaitForTransaction({hash: data?.hash});
 
 
@@ -159,7 +161,6 @@ export default function CreateNFT () {
         }
     }
 
-    // Return statements should be more precise for existense check
     async function createMetadata() {
         setHintMessage("CREATING METADATA...");
         let metadata;
@@ -205,7 +206,6 @@ export default function CreateNFT () {
                 }
             })
         }
-
         console.log(`Metadata created: \n\n ${metadata}`);
         setHintMessage("METADATA CREATED");
         upload(metadata)
@@ -228,23 +228,18 @@ export default function CreateNFT () {
 
 
     async function mint() {
-        console.log("Minting...")
-        setHintMessage("MINTING...");
         try {
+            console.log("Minting...")
+            setHintMessage("MINTING...");
             write?.()
         } catch (error) {
             setHintMessage("AN ERROR HAPPENED! CHECK CONSOLE FOR MORE INFO")
             console.log(error);
         }
-        setHintMessage("YOU SUCCESSFULLY MINTED YOUR NFT");
-        setTimeout(() => {
-            router.push("/");
-        }, 20000)
     }
 
 
     return (
-        <div>
             <div className="flex bg-cyan-100">
                 <div className="flex flex-col ml-10 mr-5 my-10 w-3/5">
                     {!isSuccess && 
@@ -588,6 +583,5 @@ export default function CreateNFT () {
                 </div>
                 }
             </div>
-        </div>
     )
 }

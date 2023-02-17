@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.9;
 
-contract Marketplace {
-    function moveNfts() public {
-        msg.sender
-    }
+import "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol";
+
+contract Marketplace is ERC1155Holder {
+    string public text = "Salam raees";
 }

@@ -15,7 +15,11 @@ contract F_NFT is ERC1155 {
 
     string public name = "KHAASTEH";
 
-    constructor() ERC1155("") {}
+    address public marketplace;
+
+    constructor(address _marketplace) ERC1155("") {
+        marketplace = _marketplace;
+    }
 
     function mint(
         uint256 _amount,
@@ -34,5 +38,10 @@ contract F_NFT is ERC1155 {
         uint256 _tokenId
     ) public view override returns (string memory) {
         return (uris[_tokenId]);
+    }
+
+    function list(uint _tokenId) public {
+        uint amount = balanceOf(msg.sender, _tokenId);
+        safeTransferFrom(msg.sender, marketplace, _tokenId, amount, "");
     }
 }

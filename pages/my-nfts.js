@@ -1,9 +1,14 @@
-import { Network, Alchemy } from "alchemy-sdk";
+// import { Network, Alchemy } from "alchemy-sdk";
 import { useAccount, useConnect, useDisconnect } from 'wagmi';
 import { useEffect, useState } from "react";
 import React from 'react'
-import { f_nftaddress_mumbai } from "../config";
+import { f_nftaddress_mumbai, marketplace_mumbai } from "../config";
 import { NFTCard } from "../components/nftCard";
+import Moralis  from 'moralis';
+import { EvmChain } from '@moralisweb3/common-evm-utils';
+import MyModal from './test';
+
+
 
 // Simple and Sweat
 
@@ -12,36 +17,64 @@ const MyNFTs = () => {
   const { address, isConnected } = useAccount();
   const [ nfts, setNfts ] = useState(null)
 
+  // console.log(address)
+  // // console.log(process.env.ALCHEMY_ID);
+  // const settings = {
+  //   apiKey: 'LyM0bTSwrI9D3Y9d2FbR62Guwf1LAO9B', // Replace with your Alchemy API Key.
+  //   network: Network.MATIC_MUMBAI, // Replace with your network.
+  // };
 
-  // console.log(process.env.ALCHEMY_ID);
-  const settings = {
-    apiKey: 'LyM0bTSwrI9D3Y9d2FbR62Guwf1LAO9B', // Replace with your Alchemy API Key.
-    network: Network.MATIC_MUMBAI, // Replace with your network.
-  };
-  const alchemy = new Alchemy(settings);
+  // const alchemy = new Alchemy(settings);
 
   useEffect(() => {
     fetchNfts()
   }, [])
 
   const fetchNfts = async () => {
-    console.log(`Fetching NFTs for ${address}...`);
-    const response = await alchemy.nft.getNftsForOwner(address);
+    try {  
+      console.log(`Fetching NFTs for the connected address...`);
+      const chain = EvmChain.MUMBAI;
+      
+      if(!Moralis.Core.isStarted) {
+        await Moralis.start({apiKey: 'S2G6FIbQHlDdSnQrNEf0n8l3hBUgbM6vtrQDvnn81SohpinvCgAMwBy90ZKXytpd'});
+      }
+      
+      const response = await Moralis.EvmApi.nft.getWalletNFTs({
+          address,
+          chain,
+      });
+      console.log(`All nfts: ${response?.result.length}`);
+      // console.log(response?.result)
 
-    setNfts(response.ownedNfts);
-    console.log(response.ownedNfts);
-    console.log("Done")
+      const array = response.result.filter((nft) => checkNft(nft))
+      console.log(`NFTs in collection: ${array.length}`);
+      console.log("Done")
+      setNfts(array);
+    } catch (e) {
+      console.error(e);
+    }  
   }
 
+  const checkNft = (nft) => {
+    if(nft.tokenAddress._value.toLowerCase() == f_nftaddress_mumbai.toLowerCase()) {
+      return nft
+    }
+  }
+
+  
     return (
       <div className="flex flex-wrap gap-y-6 my-10 w-full gap-x-8 justify-center">
-        {isConnected ? 
-          nfts ? nfts.map((nft, index) => {
-            if (nft.contract.address == f_nftaddress_mumbai) {
+        { nfts && nfts.map((nft, index) => {
               return (
                 <NFTCard nft={nft} key={index}></NFTCard>
               )
-            }
+          })
+        }
+        {/* {isConnected ? 
+          nfts ? nfts.map((nft, index) => {
+              return (
+                <NFTCard nft={nft} key={index}></NFTCard>
+              )
           }) :
           <div className="grid h-screen place-items-center" role="status">
               <svg aria-hidden="true" className="inline w-20 h-20 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -51,12 +84,16 @@ const MyNFTs = () => {
               <span className="sr-only">Loading...</span>
           </div>
           :
-          <h2 className="text-center">Please connect your wallet first</h2>
-        }
+          <div>
+            <h2 className="text-center">Please connect your wallet first</h2>
+          </div>
+        }  */}
+        {/* <MyModal text="salam"></MyModal> */}
       </div>
 
     )
-}
+} 
+
 
 export default MyNFTs
 
