@@ -34,7 +34,7 @@ Questions ????
 - **Absolute** and **Relative** keyword of the CSS in Tailwindcss?
 - **What is JSX**? Why we use this ending in some of our file names?
 - What is http, https request?
-- What useDebounce( ) does on our script?
+- **What useDebounce( ) does on our script?**
 - What is SDK?
 - difference between let, const, var in JS
 - What is RPC Endpoint? What is api?
