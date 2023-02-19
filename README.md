@@ -24,9 +24,8 @@ Things to think about !!!!
 
 - **Add wallet connect warning to _App.js** to ask users to connect wallets at the start
 
-- You'll need this **https://headlessui.com/react/dialog**
+- You'll need this **https://headlessui.com/react/dialog**Also **MaterialUI**, **flowbite**
 
-_ Also **MaterialUI**
 ************************************************
 
 Questions ???? 
