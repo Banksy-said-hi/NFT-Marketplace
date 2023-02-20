@@ -18,15 +18,16 @@ Things to think about !!!!
 
 - You have enabled experimental feature (appDir) in next.config.js. **What is this statement?** resolve it
 
-- 25 hours until Feb 9th + 5 hours Feb 9th + 6 hours Feb 13th
+- 25 hours until Feb 9th + 5 hours Feb 9th + 6 hours Feb 13th + 20 hours Feb 18th + 5 hours Feb 20th
 
 - Put external variables (drop down values) in another file, Implement alphebatic order on drop down
 
 - **Add wallet connect warning to _App.js** to ask users to connect wallets at the start
 
-- You'll need this **https://headlessui.com/react/dialog**
+- You'll need this **https://headlessui.com/react/dialog**Also **MaterialUI**, **flowbite**
 
-_ Also **MaterialUI**
+- Check the possibility of Tether payment for nft buying
+
 ************************************************
 
 Questions ???? 
