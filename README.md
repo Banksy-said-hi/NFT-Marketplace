@@ -26,6 +26,8 @@ Things to think about !!!!
 
 - You'll need this **https://headlessui.com/react/dialog**Also **MaterialUI**, **flowbite**
 
+- Check the possibility of Tether payment for nft buying
+
 ************************************************
 
 Questions ???? 
