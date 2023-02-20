@@ -5,19 +5,16 @@ import { create } from 'ipfs-http-client';
 import { useDebounce } from 'use-debounce'
 import { useContractWrite, usePrepareContractWrite, useWaitForTransaction } from 'wagmi';
 import { useRouter } from 'next/router';
-import { Menu } from '@headlessui/react';
 
 
-import { f_nftaddress, f_nftaddress_mumbai } from "../config";
+import { f_nftaddress, f_nftaddress_mumbai, fields, photography_Types,  painting_Styles, painting_Techniques, painting_Types } from "../config";
 
 import F_NFT from "../utils/F_NFT.json";
 
 const projectId = "2HflEh1RkD6PNf3zJemWJkOaxeR"
 const projectSecret = "0bd137ef81a88899c21d41b4618a1b94"
 
-
-const auth =
-'Basic ' + Buffer.from(projectId + ':' + projectSecret).toString('base64');
+const auth = 'Basic ' + Buffer.from(projectId + ':' + projectSecret).toString('base64');
 
 const client = create({
     host: 'infura-ipfs.io',
@@ -28,66 +25,7 @@ const client = create({
     },
 });
 
-const fields = [
-    { name: 'Painting' },
-    { name: 'Sculpture' },
-    { name: 'Photography' },
-]
 
-const painting_Types = [
-    { name: 'Portrait Painting'},
-    { name: 'Landscape Painting'},
-    { name: 'Still Life'},
-    { name: 'Abstract Painting'},
-    { name: 'History Painting'},
-    { name: 'Religious Painting'},
-    { name: 'Allegory Painting'},
-] 
-
-const painting_Styles = [
-    { name: 'Renaissance'},
-    { name: 'Mannerism'},
-    { name: 'Baroque'},
-    { name: 'Neoclassicism'},
-    { name: 'Surrealism'},
-    { name: 'Oil Painting'},
-    { name: 'Pastel Painting'},
-    { name: 'Pencil Sketch'},
-    { name: 'Symbolism'},
-    { name: 'Art Nouveau'},
-    { name: 'Fauvism'},
-    { name: 'Expressionism'},
-    { name: 'Abstract Expressionism'},
-    { name: 'Cubism'},
-    { name: 'Constrcutivism'},
-    { name: 'Futurism'},
-    { name: 'Dadaism'},
-    { name: 'Photorealism'},
-    { name: 'Minimalism'},
-] 
-
-const painting_Techniques = [
-    { name: 'Arcrylic Painting'},
-    { name: 'Digital Painting'},
-    { name: 'Graffiti'},
-    { name: 'Miniature Painting'},
-    { name: 'Romanticism'},
-    { name: 'Realism'},
-    { name: 'Impressionism'},
-    { name: 'Pointillism/ Divisionism'},
-    { name: 'Pop Art'},
-    { name: 'ETC'},
-]
-
-const photography_Types = [
-    { name: 'Landscape Photography'},
-    { name: 'Portrait Photography'},
-    { name: 'Documentary Photography'},
-    { name: 'Street Photography'},
-    { name: 'Still Life Photography'},
-    { name: 'Abstract Photography'},
-    { name: 'Surreal Photography'},
-] 
 
 export default function CreateNFT () {
 
@@ -131,7 +69,7 @@ export default function CreateNFT () {
         onSettled() {
             setTimeout(() => {
                 router.push("/my-nfts")
-            }, 8000)
+            }, 15000)
         }
     })
 
@@ -240,11 +178,21 @@ export default function CreateNFT () {
 
 
     return (
-            <div className="flex bg-cyan-100">
-                <div className="flex flex-col ml-10 mr-5 my-10 w-3/5">
-                    {!isSuccess && 
-                    <div className="grid place-items-center border-4 border-black text-sm bg-slate-900 text-white rounded px-2 py-2 mb-8 w-full" hidden={isSuccess}>{hintMessage}</div>
-                    }
+        <div>
+            {isLoading &&
+            <div className="text-center mt-52">
+                <h1 className="px-auto py-auto">Please wait! Your transaction is in process</h1>
+            </div> 
+            }
+            {isSuccess &&
+            <div className="text-center mt-52">
+                <h1>Congrats! Your NFT is minted successfully</h1>
+                <h2>You will be directed to My NFTs page</h2>
+            </div>
+            }
+            {!isSuccess & !isLoading &&
+            <div className="flex">
+                <div className="flex flex-col ml-10 my-10 w-2/5">
                     <div hidden={tokenUrl}>
                         <input 
                             disabled={!imageUrl}
@@ -529,7 +477,6 @@ export default function CreateNFT () {
                             className="mt-1 border rounded p-3 ring-1 ring-blue-300 w-full" 
                             onChange={e => setDescription(e.target.value)}
                         /> 
-
                     </div>
 
 
@@ -549,39 +496,27 @@ export default function CreateNFT () {
                         Create Metadata
                     </button>        
                     }
-
-                    {/* {tokenUrl && 
-                    <button className="text-gray-900 bg-gradient-to-r w-full text-lg from-lime-200 via-lime-400 to-lime-500 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800 font-medium rounded-lg px-5 py-2.5 text-center mb-1 inline-flex items-center" onClick={() => openInNewTab(tokenUrl)}>
-                        Token's Metadata
-                        <svg aria-hidden="true" className="w-5 h-5 ml-2 -mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd"></path></svg>
-                    </button>
-                    }
-
-                    {data && 
-                    <button className="text-gray-900 bg-gradient-to-r w-full text-lg from-lime-200 via-lime-400 to-lime-500 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800 font-medium rounded-lg px-5 py-2.5 text-center mt-1 mb-1 inline-flex items-center" onClick={() => openInNewTab(`https://polygonscan.com/tx/${data.hash}`)}>
-                        Polygon Block Explorer
-                        <svg aria-hidden="true" class="w-5 h-5 ml-2 -mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd"></path></svg>
-                    </button>
-                    } */}
-
                 </div>
                 
-                {
-                imageUrl ? 
-                <div className="mr-10 ml-5 my-10">
-                    <img className="object-scale-down" src={imageUrl}/>
-                </div> : 
-                <div className="flex items-center justify-center ml-5 mr-10 my-10 w-full">
-                    <label className="flex flex-col items-center justify-center h-full w-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600">
-                        <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                            <svg aria-hidden="true" className="w-10 h-10 mb-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
-                            <p className="mb-2 text-sm text-gray-500 dark:text-gray-400"><span className="font-semibold">Click to upload</span> or drag and drop</p>
-                            <p className="text-xs text-gray-500 dark:text-gray-400">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
-                        </div>
-                        <input id="dropzone-file" type="file" className="hidden" onChange={onChange}/>
-                    </label>
-                </div>
-                }
+
+                <div className="w-3/5 h-4/5 mr-10 ml-10 mt-5">
+                    {imageUrl ? 
+                    <img className="object-fill" src={imageUrl}/> :
+                    <div className="flex items-center justify-center ml-5 mr-10 my-10 w-full h-full">
+                        <label className="flex flex-col items-center justify-center h-full w-full border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-bray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600">
+                            <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                                <svg aria-hidden="true" className="w-10 h-10 mb-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                <p className="mb-2 text-sm text-gray-500 dark:text-gray-400"><span className="font-semibold">Click to upload</span> or drag and drop</p>
+                                <p className="text-xs text-gray-500 dark:text-gray-400">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
+                            </div>
+                            <input id="dropzone-file" type="file" className="hidden" onChange={onChange}/>
+                        </label>
+                    </div>
+                    }
+                </div> 
+
             </div>
+            }
+        </div>
     )
 }

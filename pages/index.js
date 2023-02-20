@@ -1,4 +1,7 @@
 import { useAccount, useConnect, useDisconnect } from 'wagmi';
+import { useContractRead } from 'wagmi'
+
+
 import { ConnectButton } from '@rainbow-me/rainbowkit';
 
 import React from 'react'
@@ -11,12 +14,18 @@ import { EvmChain } from '@moralisweb3/common-evm-utils';
 import { f_nftaddress_mumbai, f_nftaddress_polygon, marketplace_mumbai } from "../config";
 import { NFTCard } from "../components/nftCard";
 
+import Marketplace from "../utils/Marketplace.json";
+import F_NFT from "../utils/F_NFT.json";
+
 
 
 const Home = () => {
 
-  const { address, isConnected } = useAccount();
   const [ nfts, setNfts ] = useState(null)
+
+  const { address, isConnected } = useAccount();
+
+
 
   let [isOpen, setIsOpen] = useState(false)
 
@@ -35,6 +44,7 @@ const Home = () => {
     setIsOpen(true)
   }
 
+
   const fetchNfts = async () => {
     console.log("Fetching NFTs ...");
     try {
@@ -47,6 +57,7 @@ const Home = () => {
         address: marketplace_mumbai,
         chain: EvmChain.MUMBAI,
       });
+      console.log(response.result)
       setNfts(response.result);
       console.log("Done")
     } catch(e) {
@@ -119,7 +130,7 @@ const Home = () => {
             </svg>
             <span className="sr-only">Loading...</span>
         </div>
-      }
+      } 
     </div>
   )
 }
